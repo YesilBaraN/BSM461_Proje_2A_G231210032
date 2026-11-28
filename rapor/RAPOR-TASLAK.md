@@ -7,7 +7,7 @@
 
 ## 1. Kapak
 - Grup kodu: **G231210032** · Şube: **2. Öğretim A (2A)** · Şablon: **2 — satış/stok** (grup onayladı)
-- Üyeler: [BEKLİYOR: ad soyad] — G231210376 · G231210078 · G231210032
+- Üyeler: Ahmet Görkem Yavuz (G231210032) · Baran Yeşilyurt (G231210078) · Ertuğrul Kabaoğlu (G231210376)
 - Depo: https://github.com/YesilBaraN/BSM461_Proje_2A_G231210032 (şu an gizli; teslimde açık yapılacak) · Teslim commit: [BEKLİYOR: `git rev-parse teslim`]
 - Senaryo kartı (`kanit/senaryo.txt`): mağaza zinciri · **900 olay/s** · tepe **2×** · uyarı **≤600 s** · geç veri **%5, ≤30 dk** ·
   kayıp **≤%0,1** · saklama **1095 gün** · servis p99 **≤200 ms**.
