@@ -103,6 +103,7 @@
 - **Yeni bulgu:** 540 s watermark stoku 500 üründen 446'sında yanlış veriyor (1 uyarı kararı). **KARAR (grup, 28.11.2026, "Evet, işle"): stok ayrı Spark işinde 1800 s watermark** (ciro 540 s). Doğrulandı: `kanit/akis-deneyi-ayri.txt`, `bagimsiz-dogrulama-ayri.txt` (stok farkı 0, ciro kaybı %3,45, hata 0). Rapor, sunum, README, görev paylaşımı güncellendi.
 - **Düzeltilenler:** betik başlıklarındaki "TASLAK, çalıştırılmadı" ibareleri; raporda yanlış pushdown iddiası; T2 explain açıklaması; Z11 deneylerinde "neye bakınca / gerçek sistemde"; veri kusuru örnekleri (Tablo 18); `akis_satis.py` MERGE ilk yazmasında hata yutup tabloyu ezme riski; README'nin başına sıralı "Sıfırdan çalıştırma"; eski taslaklar `belgeler/taslaklar/` altına taşındı.
 - **Sıfırdan deneme #3:** git klonu + yalnız README komutları (16 komut) hepsi başarılı (WSL'de `/opt/bsm461_test3`, test hacimleri silindi).
+- **Sıfırdan deneme #4 (28.11 20:00, commit `a21859d`, iki akış işli README):** git klonu + 17 komut hepsi `rc=0`; iki akış işi başladı, hata 0; akış doğrulaması: çift sayım 0, stok farkı 0 (481 ürün, eşik altı 8 = 8), ciroda sayıma girmeyen %3,11 (2 dakikalık kısa koşu). `dogrulama_toplu.py` çalıştı (`rc=0`) ama karşılaştırma satırları günlükte kırpıldı. Kayıt: WSL `/root/fresh4.log`; test hacimleri silindi.
 - Soru-cevap: `buyuk-veri/soru-cevap.md` (depoda **değil**).
 - Açıklanan eski gözlem: 6000/s koşusunda stok_kritik = 0, çünkü stok ortalamada artıyor (giriş %6 × ~110 adet, satış %90 × ~3 adet); hata değil.
 
