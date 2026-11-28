@@ -224,7 +224,7 @@
 <p><b>Stok sorusunda geç veri (ölçüldü, önemli sınır).</b> Tekilleştirme adımı watermark kullandığı için watermark'tan geç olaylar stoka da girmez; stok birikimli olduğu için hata <b>kalıcıdır</b>. Akışın yazdığı tabloları aynı koşunun ham tablosundan yeniden hesapladık (<code>analiz/dogrulama_akis.py</code>):</p>
 <div class="tb">Tablo 11a. Akış sonucu ve ham veriden yeniden hesap (<code>kanit/bagimsiz-dogrulama-akis.txt</code>)</div>
 <table>
-  <tr><th>Koşu (watermark)</th><th class="s">Çift sayılan pencere</th><th class="s">Stoku farklı ürün (500'de)</th><th class="s">Toplam mutlak fark (adet)</th><th class="s">Eşik kararı yanlış ürün</th></tr>
+  <tr><th style="width:27%">Koşu (watermark)</th><th class="s">Çift sayılan pencere</th><th class="s">Stoku farklı ürün (500'de)</th><th class="s">Toplam mutlak fark (adet)</th><th class="s">Eşik kararı yanlış ürün</th></tr>
   <tr><td>es1800 (1800 s)</td><td class="s">0</td><td class="s">0</td><td class="s">0</td><td class="s">0</td></tr>
   <tr><td>es540 (540 s)</td><td class="s">0</td><td class="s">472</td><td class="s">45.266</td><td class="s">1</td></tr>
   <tr><td>w540 (540 s)</td><td class="s">0</td><td class="s">446</td><td class="s">35.233</td><td class="s">1</td></tr>
@@ -292,9 +292,9 @@
   <tr><td>Aynı checkpoint ile yeniden başlatma</td><td><code>ham</code> 30 s içinde yetişti; <code>ciro</code> ve <code>stok</code> birikmiş veriyi tek yığında okuyup yine OOM verdi.</td></tr>
   <tr><td><code>--maks-ofset 30000</code> ile (bellek aynı, 1 GB)</td><td>OOM yok; sorgular yetişti, sayıma girmeyen %3,88 (model %4,15).</td></tr>
 </table>
-<p>Ders: lag bir gecikme sorunu olmaktan çıkıp bellek sorununa döner. Veri Kafka'da durduğu sürece kurtarma mümkündür; bu yüzden Kafka saklama süresi en kötü kurtarma süresinden uzun olmalıdır.</p>
+<p>Ders: lag bir gecikme sorunu olmaktan çıkıp bellek sorununa döner. Veri Kafka'da durduğu sürece kurtarma mümkündür; bu yüzden Kafka saklama süresi en kötü kurtarma süresinden uzun olmalıdır. <b>Neye bakınca gördük:</b> Kafka uç ofseti ile işlenen ofset farkını 15 s'de bir yazan örnekleyici (<code>araclar/akis_lag.py</code>) ve sürücü günlüğü. <b>Gerçek sistemde:</b> lag ve bellek alarmı, <code>maxOffsetsPerTrigger</code> baştan ayarlı, küme ve otomatik yeniden başlatma.</p>
 <h2>Deney 3 — Geç veri, yeniden başlatma ve yarım yazma</h2>
-<p>Geç veri oranı %5'ten %30'a çıkarılınca sayıma girmeyen %4,18'den %24,75'e yükseldi (Tablo 11); sistem hata vermez, eksiklik ancak ham tabloyla karşılaştırınca görülür. <code>kill -9</code> sonrası yeniden başlatma kayıp üretmedi (Bölüm 8). Yarım yazma sonucu Tablo 6'dadır.</p>
+<p><b>Geç veri:</b> oran %5'ten %30'a çıkarılınca sayıma girmeyen %4,18'den %24,75'e yükseldi (Tablo 11). Sistem hata vermez; eksiklik ancak ham tabloyla karşılaştırınca görülür ve stok sonucunu bozar (Tablo 11a). Gerçek sistemde geç olay sayacı, alarm ve ham veriden mutabakat işi kurarız. <b>Yeniden başlatma:</b> <code>kill -9</code> sonrası ham tablo sayıları ve sayım oranı kayıp olmadığını gösterdi (Bölüm 8). <b>Yarım yazma:</b> klasörü yeniden okuyunca görülür (Tablo 6); üretimde yalnız tablo biçimiyle yazarız.</p>
 <p><b>Ders tuzaklarıyla ilişki:</b> “yeniden denerim, olur biter” yerine idempotent tasarım [3]; küçük dosyalar için birleştirme ve tablo biçimi [4]; sıcak anahtar için broadcast ya da tuzlama [5]; küçük veride Spark'ın sabit bedeli normaldir [6].</p>
 
 <!-- 12. YZ BEYANI -->

@@ -20,7 +20,7 @@ okumak, savunmayı öğrenmek, katkınızı yazmak. Bu dağılım bir **öneridi
    docker compose exec spark spark-submit is/dogrula_spark.py
    ```
    Çıktıda ❌ olmamalı (ilk Spark koşusu kütüphane indirir, birkaç dakika sürer).
-3. Veriyi üret (aynı grup kodu → aynı veri):
+3. Bütün adımlar sırasıyla `README.md` → "Sıfırdan çalıştırma" bölümünde. En azından veriyi üret (aynı grup kodu → aynı veri):
    ```
    docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --toplu 3000000 --gun 14
    docker compose exec -e MAKINE=<adin> spark spark-submit is/toplu_satis.py --join broadcast

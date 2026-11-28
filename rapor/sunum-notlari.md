@@ -50,3 +50,8 @@ Yazma sürerken `kill -9`; kesmeyi bir betik yaptı. Teslimden önce her üye bi
 **Yapay zekâyı nerede kullandınız?** Rapor §12'deki tabloyu aynen söyleyin.
 
 **Pano MongoDB'den mi okuyor?** Hayır. Grafikler S3'teki sonuçlardan okur; MongoDB erişim desenli sorgular için ve p99'u ölçtük.
+
+**540 s watermark stok sonucunu nasıl etkiliyor?** *(en kritik soru)*
+500 üründen 446’sında stok ham veriden hesapla farklı (toplam 35.233 adet), 1 üründe uyarı kararı yanlış; 1800 s’de fark 0.
+Stok birikimli olduğu için hata kalıcı. Öneri: stok sorgusuna ayrı uzun watermark ya da ham tablodan dönemsel yeniden hesap; uygulamadık.
+(`kanit/bagimsiz-dogrulama-akis.txt`)

@@ -95,6 +95,15 @@
 | 28.11.2026 | Claude Code | Kişisel veri temizliği, ilk commit, gizli GitHub deposu ve gönderim (kullanıcı istedi) | tamamı |
 | 28.11.2026 | Claude Code | Ders notları ve yönergenin okunması; Spark UI ve ortam görüntülerinin alınması; resmî belgelerden kaynak doğrulama; rapor (`rapor.html`/PDF), sunum, sunum notları; grafik ve şema düzeltmeleri; ters kontrol | taslağın tamamı; grup incelemesi bekliyor |
 | 28.11.2026 | Claude Code | `--durum-gunlugu` seçeneği, 540/1800 s eşleşmiş watermark koşusu, görev paylaşımı belgesi | tamamı |
+| 28.11.2026 | Claude Code | Proje denetimi, bağımsız doğrulama betikleri, düzeltmeler, sıfırdan deneme, soru-cevap belgesi | tamamı |
+
+## Denetim — 28.11.2026 (yönerge karşılaştırması, bağımsız doğrulama, sıfırdan deneme)
+- **Doğrulama:** toplu sonuçlar ham JSON'dan DuckDB ile birebir (fark 0); akışta 5 koşuda çift sayım 0, 1800 s koşusunda ciro ve stok ham veriyle birebir (`kanit/bagimsiz-dogrulama-*.txt`).
+- **Yeni bulgu:** 540 s watermark stoku 500 üründen 446'sında yanlış veriyor (1 uyarı kararı). Rapora sınır ve öneri olarak yazıldı; **grup kararı:** stok için ayrı uzun watermark ya da mutabakat işi uygulanacak mı?
+- **Düzeltilenler:** betik başlıklarındaki "TASLAK, çalıştırılmadı" ibareleri; raporda yanlış pushdown iddiası; T2 explain açıklaması; Z11 deneylerinde "neye bakınca / gerçek sistemde"; veri kusuru örnekleri (Tablo 18); `akis_satis.py` MERGE ilk yazmasında hata yutup tabloyu ezme riski; README'nin başına sıralı "Sıfırdan çalıştırma"; eski taslaklar `belgeler/taslaklar/` altına taşındı.
+- **Sıfırdan deneme #3:** git klonu + yalnız README komutları (16 komut) hepsi başarılı (WSL'de `/opt/bsm461_test3`, test hacimleri silindi).
+- Soru-cevap: `buyuk-veri/soru-cevap.md` (depoda **değil**).
+- Açıklanan eski gözlem: 6000/s koşusunda stok_kritik = 0, çünkü stok ortalamada artıyor (giriş %6 × ~110 adet, satış %90 × ~3 adet); hata değil.
 
 ## Sıradaki adım — teslim 11.12.2026 Cuma 23.59 (güncelleme 28.11.2026)
 **Hazır:** `rapor/BSM461_Proje_2A_G231210032.pdf` (gövde 14 sayfa + ekler), `…_sunum.pdf` (7 slayt), `rapor/sunum-notlari.md`,
