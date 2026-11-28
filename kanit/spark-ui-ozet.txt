@@ -1,0 +1,12 @@
+SPARK UI GÖZLEMLERİ — 28.11.2026, gerçek koşu (is/toplu_satis.py --yalniz-olcum), grup G231210032, tek makine
+Görüntüler başsız Edge ile http://127.0.0.1:4040 sayfalarından alındı.
+
+A) broadcast koşusu · kanit/spark-ui-gorev-dagilimi.png (Stage 416; tarama + broadcast join + kısmi toplama)
+   görev: 12 · girdi: 12,9 MiB / 2.714.822 kayıt · shuffle yazma: 6,8 KiB / 96 kayıt
+   görev süresi (min / medyan / maks): 0,4 s / 0,6 s / 0,6 s
+   girdi kaydı (min / medyan / maks): 142.857 / 206.479 / 311.042
+B) sortmerge koşusu · kanit/spark-ui-sortmerge-carpiklik.png (Stage 603; urun_id'ye göre karıştırılmış join aşaması)
+   görev: 7 (AQE birleştirmesi) · shuffle okuma: 15,8 MiB / 2.551.778 kayıt · shuffle yazma: 4,0 KiB / 56 kayıt
+   görev başına okunan kayıt (min / medyan / maks): 163.486 / 266.170 / 939.114   → maks ÷ medyan = 3,53
+   görev süresi (min / medyan / maks): 86 ms / 142 ms / 341 ms                    → maks ÷ medyan = 2,40
+Aşama listesi: kanit/spark-ui-asamalar.png

@@ -1,0 +1,11 @@
+A2 STOK ÖZETİ — w540 koşusu sonu (s3a://tablolar/akis_satis/w540/stok), eşik 20 adet
+izlenen ürün: 500 · eşik altı: 14 · negatif: 11
+en düşük 8 ürün (urun_id, baslangic_stok, net_degisim, stok, hareket):
+   182 54 -169 -115 92
+   212 44 -141 -97 75
+   204 68 -146 -78 72
+   265 85 -158 -73 54
+   291 87 -157 -70 56
+   277 49 -99 -50 54
+   468 76 -116 -40 38
+   434 98 -126 -28 41

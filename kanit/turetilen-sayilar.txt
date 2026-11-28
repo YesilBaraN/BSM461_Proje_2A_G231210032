@@ -1,0 +1,15 @@
+RAPORDA KULLANILAN TÜRETİLMİŞ SAYILAR — her biri aşağıdaki ölçüm dosyalarından aritmetikle elde edilmiştir
+Z1  900 olay/s x 86.400 s = 77.760.000 olay/gün (kanit/z1-hesap.txt)
+Z1  ölçülen kırılma hızı / kart tepe hızı = 5.611 / 1.800 = 3,1  (kanit/kirilma-deneyi-tepe-yuk-6000.txt: Kafka ucu 15 s'de 84.170 mesaj)
+Z3  toplu veride tekrar payı = 5.940 / 3.000.000 = %0,198 (olcumler.csv Z10)
+Z4  OPTIMIZE hız oranı: 1,42/0,46 = 3,1 ve 2,15/0,55 = 3,9 (olcumler.csv Z5)
+Z5  broadcast ortalaması (iki koşu): T1 (2,28+2,24)/2 = 2,26 s ; T2 (1,81+1,79)/2 = 1,80 s
+Z5  sortmerge / broadcast: T1 3,54/2,26 = 1,57 ; T2 2,10/1,80 = 1,17
+Z5  Spark UI sortmerge: görev başına kayıt maks/medyan = 939.114/266.170 = 3,53 ; süre 341/142 = 2,40 (kanit/spark-ui-ozet.txt)
+Z8  kayıp / sınır: %4,18 / %0,1 = 41,8 ; %3,52 / %0,1 = 35,2
+T1  toplam ciro (8 kategori) = 9.086.157.000 TL (bin TL'ye yuvarlı) ; kozmetik payı 2.330.165/9.086.157 = %25,6
+T1  brüt kâr / ciro: spor 750,3/1.572,8 = %47,7 ; kozmetik 676,3/2.330,2 = %29,0 ; elektronik 206,9/692,9 = %29,9
+T1  iade oranı aralığı: %4,42 – %4,51 (kanit/grafik-bulgular.txt)
+T2  Pazartesi–Perşembe ortalaması (499,1+554,2+552,9+554,0)/4 = 540,0 milyon TL ; Cuma 940,9 / 540,0 = 1,74
+T2  m² başına günlük ciro: en yüksek 64.766 TL (mağaza 4), en düşük 39.733 TL (mağaza 1) ; oran 1,63
+Z8  oranların yüzdeye çevrilmesi (olcumler.csv Z8 'sayima_girmeyen_olay' notu): 0,2475 = %24,75 ; 0,0388 = %3,88 ; gec030 geç oranı 0,3017 = %30,17

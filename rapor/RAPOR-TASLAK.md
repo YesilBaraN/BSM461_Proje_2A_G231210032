@@ -1,5 +1,7 @@
 # BSM 461 Dönem Projesi Raporu — TASLAK (ölçümler işlendi, kararlar onay bekliyor)
 
+> **28.11.2026:** Bu taslağın yerini `rapor/rapor.html` ve ondan üretilen `rapor/BSM461_Proje_2A_G231210032.pdf` aldı. Buradaki `[BEKLİYOR]` notları eskidir.
+
 > **Durum (21.11.2026, Claude):** Bu dosya `RAPOR-ISKELET.md`'nin ölçüm satırlarıyla doldurulmuş hâlidir. Her sayı `kanit/olcumler.csv`
 > ya da adı geçen `kanit/…` dosyasından alındı. **`ÖNERİ (onay bekliyor):`** ile başlayan her "çünkü/karar" cümlesi grubun onayıyla
 > kesinleşir ya da değiştirilir; onaysız kesin cümle yoktur. `[BEKLİYOR: …]` = grup ya da kullanıcı girdisi eksik (ders notu,

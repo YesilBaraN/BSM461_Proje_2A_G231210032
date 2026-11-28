@@ -93,9 +93,21 @@
 | 21.11.2026 | Claude Code | Taslakların deneme verisiyle doğrulanması (sayılar rapora girmez) | tamamı |
 | 21.11.2026 | Claude Code | Onay sonrası: `rapor/RAPOR-TASLAK.md` ve `rapor/explain-yorumu.md` (planlar okundu, süreler CSV'den) · Grup kodu belli olunca depo adı, senaryo kartı, G3–G7 gerçek ölçümleri, Z11 deneyleri (Kafka durdurma, tepe yük, OOM kurtarma), `--maks-ofset` ve `akis_lag.py`, veri sözlüğü ve dört soru taslakları, DEVAM.md | komutları Claude çalıştırdı ve sonuçları okudu; **hiçbir mimari karar verilmedi**, yorumlar ÖNERİ |
 | 28.11.2026 | Claude Code | Kişisel veri temizliği, ilk commit, gizli GitHub deposu ve gönderim (kullanıcı istedi) | tamamı |
+| 28.11.2026 | Claude Code | Ders notları ve yönergenin okunması; Spark UI ve ortam görüntülerinin alınması; resmî belgelerden kaynak doğrulama; rapor (`rapor.html`/PDF), sunum, sunum notları; grafik ve şema düzeltmeleri; ters kontrol | taslağın tamamı; grup incelemesi bekliyor |
 
-## Sıradaki adım
-1. **Grup:** karar gerekçelerini ("çünkü" cümleleri, özellikle stok eşiği) kendi sözlerinizle yazın; üyelerin isimlerini ve numaralarını raporun kapağına ekle. Ders notlarını klasöre koy (Z1, Z11).
-2. **Kullanıcı işleri:** `kanit/ortam.png` (docker compose ps ekran görüntüsü); Spark UI görüntüleri (`kanit/spark-ui-*.png`, iş çalışırken `localhost:4040`; ör. `docker compose exec spark spark-submit is/toplu_satis.py --join broadcast` sırasında); kesme deneyini **izle ve bir kez kendin tekrarla** (`delta_deney.py --adim yavas-yaz`, ardından `--adim kontrol`); GitHub, PDF, SABIS, `git tag teslim`.
-3. **Claude (sonraki oturum):** `rapor/RAPOR-TASLAK.md`deki `[BEKLİYOR]` yerlerini grup girdisiyle doldur (katkı beyanı, ders notları, kaynakça, gerekçe cümleleri); Spark UI görüntüleri gelince Şekil 2–3; sayfa ve punto kontrolü (PDF). **Ters kontrol 22.11.2026 yapıldı** (`ters_kontrol` betiği, 120 sayı adayı): 9 sayı kanıtta birebir yok ve hepsi açıklanabilir (tarih parçası, sabit 86.400, üye numaraları, JSON oranı 1,000, "2,10" ↔ CSV "2.1", CSV oranlarından türetilen yüzdeler 24,75 / 3,88 / 30,17). Bulunamayan 4 sayı için kanıt dosyası eklendi: `kanit/z8-model-hesap.txt`, `kanit/delta-gecmis.txt`, `kanit/akis-ciro-w540-ozet.txt`. Kapsam sınırı: yalnız binlik noktalı, ondalıklı ve 4+ haneli sayılar tarandı; kısa tam sayılar (dosya sayıları vb.) elle kontrol edilmeli. Yeni rapor sürümünde yeniden çalıştır.
-4. Hâlâ yapılabilecek isteğe bağlı ölçümler: Delta zstd yazma (kodek snappy seçildi; zstd karşılaştırması yalnız Parquet için ölçüldü), Kafka bölüm sayısı 1/3/6 karşılaştırması.
+## Sıradaki adım — teslim 11.12.2026 Cuma 23.59 (güncelleme 28.11.2026)
+**Hazır:** `rapor/BSM461_Proje_2A_G231210032.pdf` (gövde 14 sayfa + ekler), `…_sunum.pdf` (7 slayt), `rapor/sunum-notlari.md`,
+`kanit/` (ortam.png, spark-ui-*.png, ölçümler, deneyler). Kaynaklar: `rapor/rapor.html`, `rapor/sunum.html`; PDF: `rapor/pdf_uret.ps1`.
+
+**Yalnız grubun yapabileceği işler (Claude yapmadı, yapılmış gibi yazmadı):**
+1. **Katkı beyanı** (rapor §13, Tablo 17): her üye gerçekten yaptığını yazıp imzalar. Boş kalırsa ya da bir üyenin katkısı görünmezse bireysel not etkilenir.
+2. **Raporu üçünüz okuyun** ve savunamayacağınız cümleyi değiştirin. Gerekçe cümleleri, garanti tablosu, CAP/PACELC, veri modeli ve üretim önerileri **Claude taslağıdır** (§12'de beyan edildi). En zayıf nokta: watermark 540 s gerekçesi (`update` kipinde 1800 s alternatifi ölçülmedi) — `sunum-notlari.md`.
+3. **Kesme deneyini bir kez kendiniz yapın** (raporda "betikle yapıldı" yazıyor; siz yaparsanız cümleyi güncelleyebilirsiniz).
+4. **README'yi sıfırdan, en az kod yazan üye denesin** (yönerge Adım 17). `down -v` bütün veriyi siler.
+5. Ortam kanıtı en az bir üyenin bilgisayarında çalışmalı (✅ bu bilgisayarda); yönerge üçünün de denemesini ister.
+6. Sunum provası ve yedek ekran kaydı.
+7. **Teslim:** depoyu **açık** yapın → son commit → `git tag teslim` → `git push origin teslim` → `git rev-parse teslim` →
+   `powershell -ExecutionPolicy Bypass -File rapor\pdf_uret.ps1 -Commit <kimlik>` → iki PDF'i SABIS'e bir üye yükler.
+   (Kapaktaki kimlik etiketlenen commit'indir; PDF'i etiketten sonra yeniden üretip yalnız SABIS'e yükleyin, etiketi taşımayın.)
+
+**İsteğe bağlı:** watermark 1800 s (`update`) koşusu; Delta zstd yazma; Kafka bölüm 1/3/6; stok sorgusunda geç verinin etkisi; 6000/s koşusunda stok_kritik = 0 gözlemi.

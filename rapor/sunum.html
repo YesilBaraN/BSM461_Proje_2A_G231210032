@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>BSM 461 Sunum — G231210032</title>
+<style>
+  @page { size: 338mm 190mm; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #111; }
+  .s { width: 338mm; height: 190mm; box-sizing: border-box; padding: 10mm 14mm; position: relative; overflow: hidden; break-after: page; }
+  h1 { font-size: 28pt; color: #1f4e79; margin: 0 0 4mm; border-bottom: 2pt solid #1f4e79; padding-bottom: 2mm; }
+  ul { font-size: 19pt; line-height: 1.35; margin: 2mm 0; padding-left: 9mm; }
+  li { margin: 1.5mm 0; }
+  table { border-collapse: collapse; font-size: 18pt; width: 100%; margin: 3mm 0; }
+  th, td { border: 1pt solid #888; padding: 1.5mm 3mm; text-align: left; }
+  th { background: #dbe7f3; }
+  td.r, th.r { text-align: right; }
+  img { display: block; }
+  .iki { display: flex; gap: 9mm; align-items: flex-start; }
+  .vurgu { background: #f2f7fc; border: 1.2pt solid #1f4e79; padding: 3mm 5mm; font-size: 19pt; margin-top: 3mm; }
+  .alt { position: absolute; left: 14mm; right: 14mm; bottom: 5mm; font-size: 11pt; color: #666; display: flex; justify-content: space-between; }
+  code { font-family: Consolas, monospace; font-size: .86em; }
+  pre { font: 12.5pt/1.35 Consolas, monospace; background: #f4f4f4; border: 1pt solid #ccc; padding: 3mm 5mm; margin: 2mm 0; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<section class="s">
+  <h1>Satış ve stok takibi hattı — omurga</h1>
+  <img src="../kanit/sekil1-omurga.png" alt="Omurga şeması" style="height:142mm; margin:0 auto;">
+  <div class="alt"><span>BSM 461 · Grup G231210032 (2A) · Ahmet Görkem Yavuz · Baran Yeşilyurt · Ertuğrul Kabaoğlu</span><span>0–2 dk · 1</span></div>
+</section>
+
+<section class="s">
+  <h1>Karar 1 — Watermark: kayıp mı, süre mi?</h1>
+  <ul>
+    <li>Kart: uyarı ≤ <b>600 s</b> · geç veri <b>%5, ≤30 dk</b> · kayıp ≤ <b>%0,1</b></li>
+    <li>Kayıp sınırı için model watermark ≥ <b>1735 s</b> istiyor → sınırlar çelişiyor</li>
+  </ul>
+  <table>
+    <tr><th>Koşu (180.000 olay)</th><th class="r">Geç oran</th><th class="r">Watermark</th><th class="r">Sayıma girmeyen (ölçüm)</th><th class="r">Model</th></tr>
+    <tr><td>kart</td><td class="r">%5</td><td class="r">300 s</td><td class="r">%4,18</td><td class="r">%4,153</td></tr>
+    <tr><td>geç veri artırılmış</td><td class="r">%30</td><td class="r">300 s</td><td class="r">%24,75</td><td class="r">%24,915</td></tr>
+    <tr><td><b>seçilen</b></td><td class="r">%5</td><td class="r"><b>540 s</b></td><td class="r"><b>%3,52</b></td><td class="r">%3,475</td></tr>
+  </table>
+  <div class="vurgu"><b>Seçim:</b> cevap 600 s içinde <u>kesinleşsin</u> → pencere 60 s + watermark 540 s. Bedeli: kayıp sınırı aşılıyor.<br>
+  <b>Alternatif:</b> geçici cevap yeterli sayılırsa <code>update</code> kipinde watermark 1800 s (ölçmedik; durum büyür, sonuç 30 dk değişebilir).</div>
+  <div class="alt"><span>kanit/akis-deneyi-*.txt · z8-model-hesap.txt</span><span>2–5 dk · 2</span></div>
+</section>
+
+<section class="s">
+  <h1>Karar 2 — Tablo biçimi (Delta) ve depolama</h1>
+  <div class="iki">
+    <div style="flex:1">
+      <table>
+        <tr><th>Yazma sürerken <code>kill -9</code></th><th>Sonuç</th></tr>
+        <tr><td>Delta</td><td>2.714.822 satır, sürüm 1: <b>değişmedi</b></td></tr>
+        <tr><td>Çıplak Parquet</td><td><b>okunamıyor</b></td></tr>
+      </table>
+      <ul><li>Zaman yolculuğu: sürüm 0 → 2.988.082 satır</li><li><code>OPTIMIZE</code>: 104 → 13 dosya; 1,42 → 0,46 s</li></ul>
+    </div>
+    <div style="flex:1">
+      <table>
+        <tr><th>Biçim (3 M satır)</th><th class="r">Oran</th><th class="r">Sorgu</th></tr>
+        <tr><td>JSON</td><td class="r">1,000</td><td class="r">2,85 s</td></tr>
+        <tr><td><b>Parquet snappy</b></td><td class="r">0,121</td><td class="r">0,43 s</td></tr>
+        <tr><td>Parquet zstd</td><td class="r">0,064</td><td class="r">0,23 s</td></tr>
+        <tr><td>Parquet gzip</td><td class="r">0,074</td><td class="r">0,25 s</td></tr>
+      </table>
+      <ul><li>snappy: ek ayar yok; bedeli 1095 günde ~1,4 TB (zstd ~0,76 TB)</li></ul>
+    </div>
+  </div>
+  <div class="alt"><span>kanit/kesme-*.txt · delta-gecmis.txt · olcumler.csv (Z2, Z4)</span><span>2–5 dk · 3</span></div>
+</section>
+
+<section class="s">
+  <h1>Sistem çalışırken — akış hattı</h1>
+  <div class="iki">
+    <div style="flex:0 0 134mm">
+      <pre>docker compose exec spark spark-submit \
+  is/akis_satis.py --etiket demo \
+  --watermark-s 540 --baslangic latest
+
+docker compose exec araclar python \
+  araclar/uretici.py --grup G231210032 \
+  --sablon satis --hiz 100 --sure 90</pre>
+      <ul><li>Spark UI: <code>localhost:4040</code> → Structured Streaming</li><li>Üç sorgu: ham · ciro (A1) · stok (A2)</li><li>A2: 500 üründen 14'ü eşik (20) altında</li></ul>
+    </div>
+    <div style="flex:1"><img src="../kanit/grafik-akis-ciro-w540.png" alt="A1 ciro" style="width:100%"></div>
+  </div>
+  <div class="alt"><span>Canlı gösterim aksarsa bu grafik ve ekran kaydı kullanılır</span><span>5–7 dk · 4</span></div>
+</section>
+
+<section class="s">
+  <h1>Nerede kırılır? — tepe yük deneyi</h1>
+  <table>
+    <tr><th>Deney</th><th>Ne gördük</th></tr>
+    <tr><td>2000 olay/s</td><td>Lag 4–24 bin arasında salındı, üretim bitince 15 s'de 0: <b>dayandı</b></td></tr>
+    <tr><td>~5600 olay/s</td><td>Lag 96.189'a çıktı → <code>OutOfMemoryError</code> (sürücü 1 GB)</td></tr>
+    <tr><td>Yeniden başlat</td><td><code>ciro</code>/<code>stok</code> birikmiş veriyi tek yığında okuyup yine düştü</td></tr>
+    <tr><td><code>--maks-ofset 30000</code></td><td>Aynı bellekte toparlandı; sayıma girmeyen %3,88</td></tr>
+  </table>
+  <ul>
+    <li>Neye bakınca: Kafka ucu − işlenen ofset (lag) ve sürücü günlüğü</li>
+    <li>Gerçek sistemde: yığın sınırı, lag alarmı, süpervizör, küme</li>
+    <li>Kafka 60 s kapalı: üretici dayandı, akış işi öldü; elle başlatınca kayıp yok</li>
+  </ul>
+  <div class="alt"><span>kanit/kirilma-deneyi-*.txt</span><span>7–9 dk · 5</span></div>
+</section>
+
+<section class="s">
+  <h1>Analizden bulgu — en kalabalık mağaza en verimli değil</h1>
+  <img src="../kanit/grafik-t2-magaza-gun.png" alt="Gün ve mağaza" style="height:112mm; margin:0 auto;">
+  <ul>
+    <li>Cuma, Pazartesi–Perşembe ortalamasının <b>1,74 katı</b>; mağaza 6 ve 1 cironun <b>%21,4</b>'ü</li>
+    <li>m² başına günlük ciro: mağaza 4 <b>64.766 TL</b>, mağaza 1 <b>39.733 TL</b></li>
+  </ul>
+  <div class="alt"><span>kanit/grafik-bulgular.txt</span><span>9–10 dk · 6</span></div>
+</section>
+
+<section class="s">
+  <h1>Yedek — join stratejisi ve çarpıklık</h1>
+  <div class="iki">
+    <div style="flex:1"><img src="../kanit/spark-ui-sortmerge-carpiklik.png" alt="Çarpıklık" style="width:100%; max-height:112mm; object-fit:cover; object-position:top"></div>
+    <div style="flex:0 0 125mm">
+      <table>
+        <tr><th>Sorgu</th><th class="r">Sortmerge</th><th class="r">Broadcast</th></tr>
+        <tr><td>T1</td><td class="r">3,54 s</td><td class="r">2,26 s</td></tr>
+        <tr><td>T2</td><td class="r">2,10 s</td><td class="r">1,80 s</td></tr>
+      </table>
+      <ul><li>En dolu görev medyanın <b>3,53 katı</b> kayıt okuyor (<code>urun_id</code>)</li><li>Broadcast büyük tablonun shuffle'ını kaldırıyor</li><li>İlk tekrar soğuk; T2 farkı küçük</li></ul>
+    </div>
+  </div>
+  <div class="alt"><span>kanit/spark-ui-ozet.txt · olcumler.csv (Z5)</span><span>soru-cevap · 7</span></div>
+</section>
+</body>
+</html>

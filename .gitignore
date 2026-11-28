@@ -6,3 +6,6 @@ spark-warehouse/
 # Deneme (geçici grup koduyla alınmış) çıktılar ve yedekler teslime girmez
 kanit_deneme/
 _yedek/
+
+# PDF uretimi icin gecici dosyalar
+rapor/_gecici_*

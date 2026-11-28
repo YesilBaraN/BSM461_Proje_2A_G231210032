@@ -2,3 +2,5 @@ A1 ciro, kararlı dönem 20:03-20:31 UTC (w540 koşusu, kanit/akis-ciro-w540.csv
 pencere sayısı: 29
 ortalama dakikalık ciro: 17500065 TL
 mağaza 1 + mağaza 6 payı: 21.2%
+dakikalık toplam ciro min: 16936183 TL
+dakikalık toplam ciro maks: 18218124 TL

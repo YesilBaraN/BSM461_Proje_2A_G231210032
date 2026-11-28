@@ -319,3 +319,9 @@ _İkinci denemede (düzeltilmiş README, `--profile servis` açık) kurulumdan M
 Ek ölçüm ve şekil komutları: `docker compose exec -e MAKINE=<ad> spark spark-submit is/delta_optimize.py --sablon satis` (Delta `OPTIMIZE` önce/sonra,
 asıl tabloya dokunmaz; `--yalniz-kontrol` ile aynı sorgular asıl tabloda yeniden ölçülür) ve
 `docker compose exec araclar python analiz/sekil_omurga.py` (Şekil 1, `kanit/sekil1-omurga.png`).
+
+## Rapor, sunum ve kanıt görüntüleri
+- Rapor kaynağı `rapor/rapor.html`, sunum `rapor/sunum.html`. PDF üretimi (Windows + Microsoft Edge):
+  `powershell -ExecutionPolicy Bypass -File rapor\pdf_uret.ps1 -Commit <teslim-commit-kimligi>`
+- Ters kontrol (raporda olup kanıtta olmayan sayı): `bash analiz/ters_kontrol.sh rapor/rapor.html`
+- Spark UI görüntüleri (`kanit/spark-ui-*.png`) iş çalışırken `http://localhost:4040` sayfalarından alınmıştır; sayılar `kanit/spark-ui-ozet.txt`.

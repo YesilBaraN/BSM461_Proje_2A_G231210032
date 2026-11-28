@@ -1,0 +1,39 @@
+GRAFİK ÇIKTILARI — analiz/grafikler.py (T1, T2 sonuç Parquet'lerinden; 3 M satır)
+  kategori  satis_adet  iade_adet         ciro     brut_kar  iade_orani
+  kozmetik     2637211     117059 2.330165e+09 676344637.22      0.0444
+      spor     1279032      56495 1.572769e+09 750295068.62      0.0442
+   oyuncak      668157      29856 1.066678e+09 364665649.89      0.0447
+ kırtasiye      602285      27157 9.650165e+08 326274940.29      0.0451
+      gıda      744750      32986 9.525849e+08 316402676.10      0.0443
+     giyim      569452      25389 8.183888e+08 334231501.24      0.0446
+elektronik     1076670      47567 6.929430e+08 206948365.35      0.0442
+        ev      486438      21501 6.876123e+08 243656383.56      0.0442
+→ en yüksek ciro: kozmetik · en yüksek iade oranı: kırtasiye (%4.51)
+
+gun_no
+1    499085185.0
+2    554187023.0
+3    552906656.0
+4    553978689.0
+5    940861579.0
+6    832099448.0
+7    609960109.0
+→ en yoğun gün: Cum (hafta içi ortalamasının 1.74 katı)
+ magaza_id     sehir  metrekare         ciro
+         6     Adana       1351 973814569.10
+         1 Eskişehir       1748 972346644.51
+        11  İstanbul       1001 650122992.30
+        20   Sakarya       1144 649751972.60
+        17   Kocaeli       1079 649642042.84
+         2 Eskişehir        964 646926684.98
+→ ilk iki mağaza toplam cironun %21.4'i
+
+T2 · m² başına günlük ortalama ciro (14 gün; TL/m²/gün) — en yüksek 3 ve en düşük 3
+ magaza_id   sehir  metrekare  m2_gunluk_ciro
+         4   Adana        360         64766.0
+        12   İzmir        367         63390.0
+         9 Sakarya        395         58531.0
+   ...
+20   Sakarya 1144 40569.0
+ 7     Adana  578 40032.0
+ 1 Eskişehir 1748 39733.0
