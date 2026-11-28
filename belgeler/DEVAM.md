@@ -13,7 +13,7 @@
   Modelde kayıp sınırı için watermark ≥ **1735 s**, uyarı sınırı **600 s** → çekişme (Z8 tartışma konusu).
 - Şablon: **2 (satış/stok) — ONAYLANDI** (21.11.2026, kullanıcı sohbette). Dört soru (A1 ciro/pencere, A2 kritik stok, T1 kategori, T2 mağaza×gün) da **onaylandı**.
 - Makine: BARAN, 15,7 GB RAM (WSL2 ≈ 7,6 GB Docker belleği). Ölçümlerde `MAKINE=BARAN-16GB`.
-- Depo: `buyuk-veri/BSM461_Proje_2A_G231210032/` (`git init` yapıldı, **commit yok**). Üst klasörde (`buyuk-veri/`) kit ve taslak orijinalleri duruyor, dokunulmadı.
+- Depo: `buyuk-veri/BSM461_Proje_2A_G231210032/` (GitHub: **gizli** depo https://github.com/YesilBaraN/BSM461_Proje_2A_G231210032 (28.11.2026 ilk gönderim, dal `main`; teslimde **açık** yapılacak)). Üst klasörde (`buyuk-veri/`) kit ve taslak orijinalleri duruyor, dokunulmadı.
 
 ## Ortam
 - Docker Desktop **yok**; WSL2 Ubuntu 26.04 içinde Docker Engine 29.1.3 + compose 2.40.3. Komutlar: `wsl -d Ubuntu -u root -- bash -c "cd /opt/bsm461 && docker compose …"`.
@@ -92,6 +92,7 @@
 | 21.11.2026 | Claude Code | G1: WSL'e Docker Engine, depo klasörü, kitin ayağa kaldırılması, s3 sağlık kontrolü düzeltmesi | tamamı |
 | 21.11.2026 | Claude Code | Taslakların deneme verisiyle doğrulanması (sayılar rapora girmez) | tamamı |
 | 21.11.2026 | Claude Code | Onay sonrası: `rapor/RAPOR-TASLAK.md` ve `rapor/explain-yorumu.md` (planlar okundu, süreler CSV'den) · Grup kodu belli olunca depo adı, senaryo kartı, G3–G7 gerçek ölçümleri, Z11 deneyleri (Kafka durdurma, tepe yük, OOM kurtarma), `--maks-ofset` ve `akis_lag.py`, veri sözlüğü ve dört soru taslakları, DEVAM.md | komutları Claude çalıştırdı ve sonuçları okudu; **hiçbir mimari karar verilmedi**, yorumlar ÖNERİ |
+| 28.11.2026 | Claude Code | Kişisel veri temizliği, ilk commit, gizli GitHub deposu ve gönderim (kullanıcı istedi) | tamamı |
 
 ## Sıradaki adım
 1. **Grup:** karar gerekçelerini ("çünkü" cümleleri, özellikle stok eşiği) kendi sözlerinizle yazın; üyelerin isimlerini ve numaralarını raporun kapağına ekle. Ders notlarını klasöre koy (Z1, Z11).
