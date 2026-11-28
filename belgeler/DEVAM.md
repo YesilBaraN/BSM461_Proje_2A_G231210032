@@ -94,6 +94,7 @@
 | 21.11.2026 | Claude Code | Onay sonrası: `rapor/RAPOR-TASLAK.md` ve `rapor/explain-yorumu.md` (planlar okundu, süreler CSV'den) · Grup kodu belli olunca depo adı, senaryo kartı, G3–G7 gerçek ölçümleri, Z11 deneyleri (Kafka durdurma, tepe yük, OOM kurtarma), `--maks-ofset` ve `akis_lag.py`, veri sözlüğü ve dört soru taslakları, DEVAM.md | komutları Claude çalıştırdı ve sonuçları okudu; **hiçbir mimari karar verilmedi**, yorumlar ÖNERİ |
 | 28.11.2026 | Claude Code | Kişisel veri temizliği, ilk commit, gizli GitHub deposu ve gönderim (kullanıcı istedi) | tamamı |
 | 28.11.2026 | Claude Code | Ders notları ve yönergenin okunması; Spark UI ve ortam görüntülerinin alınması; resmî belgelerden kaynak doğrulama; rapor (`rapor.html`/PDF), sunum, sunum notları; grafik ve şema düzeltmeleri; ters kontrol | taslağın tamamı; grup incelemesi bekliyor |
+| 28.11.2026 | Claude Code | `--durum-gunlugu` seçeneği, 540/1800 s eşleşmiş watermark koşusu, görev paylaşımı belgesi | tamamı |
 
 ## Sıradaki adım — teslim 11.12.2026 Cuma 23.59 (güncelleme 28.11.2026)
 **Hazır:** `rapor/BSM461_Proje_2A_G231210032.pdf` (gövde 14 sayfa + ekler), `…_sunum.pdf` (7 slayt), `rapor/sunum-notlari.md`,
@@ -101,7 +102,7 @@
 
 **Yalnız grubun yapabileceği işler (Claude yapmadı, yapılmış gibi yazmadı):**
 1. **Katkı beyanı** (rapor §13, Tablo 17): her üye gerçekten yaptığını yazıp imzalar. Boş kalırsa ya da bir üyenin katkısı görünmezse bireysel not etkilenir.
-2. **Raporu üçünüz okuyun** ve savunamayacağınız cümleyi değiştirin. Gerekçe cümleleri, garanti tablosu, CAP/PACELC, veri modeli ve üretim önerileri **Claude taslağıdır** (§12'de beyan edildi). En zayıf nokta: watermark 540 s gerekçesi (`update` kipinde 1800 s alternatifi ölçülmedi) — `sunum-notlari.md`.
+2. **Raporu üçünüz okuyun** ve savunamayacağınız cümleyi değiştirin. Gerekçe cümleleri, garanti tablosu, CAP/PACELC, veri modeli ve üretim önerileri **Claude taslağıdır** (§12'de beyan edildi). Watermark 540 s gerekçesi 1800 s ölçümüyle desteklendi (kart hızındaki 1,75 GB bir hesaptır) — `sunum-notlari.md`.
 3. **Kesme deneyini bir kez kendiniz yapın** (raporda "betikle yapıldı" yazıyor; siz yaparsanız cümleyi güncelleyebilirsiniz).
 4. **README'yi sıfırdan, en az kod yazan üye denesin** (yönerge Adım 17). `down -v` bütün veriyi siler.
 5. Ortam kanıtı en az bir üyenin bilgisayarında çalışmalı (✅ bu bilgisayarda); yönerge üçünün de denemesini ister.
@@ -110,4 +111,6 @@
    `powershell -ExecutionPolicy Bypass -File rapor\pdf_uret.ps1 -Commit <kimlik>` → iki PDF'i SABIS'e bir üye yükler.
    (Kapaktaki kimlik etiketlenen commit'indir; PDF'i etiketten sonra yeniden üretip yalnız SABIS'e yükleyin, etiketi taşımayın.)
 
-**İsteğe bağlı:** watermark 1800 s (`update`) koşusu; Delta zstd yazma; Kafka bölüm 1/3/6; stok sorgusunda geç verinin etkisi; 6000/s koşusunda stok_kritik = 0 gözlemi.
+**28.11 akşam:** 540/1800 s eşleşmiş koşu yapıldı (rapor §8, Tablo 11); görev paylaşımı `rapor/gorev-paylasimi.md`.
+
+**İsteğe bağlı:** Delta zstd yazma; Kafka bölüm 1/3/6; stok sorgusunda geç verinin etkisi; 6000/s koşusunda stok_kritik = 0 gözlemi.

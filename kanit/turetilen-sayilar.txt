@@ -13,3 +13,6 @@ T1  iade oranı aralığı: %4,42 – %4,51 (kanit/grafik-bulgular.txt)
 T2  Pazartesi–Perşembe ortalaması (499,1+554,2+552,9+554,0)/4 = 540,0 milyon TL ; Cuma 940,9 / 540,0 = 1,74
 T2  m² başına günlük ciro: en yüksek 64.766 TL (mağaza 4), en düşük 39.733 TL (mağaza 1) ; oran 1,63
 Z8  oranların yüzdeye çevrilmesi (olcumler.csv Z8 'sayima_girmeyen_olay' notu): 0,2475 = %24,75 ; 0,0388 = %3,88 ; gec030 geç oranı 0,3017 = %30,17
+Z8  eşleşmiş koşu (100 olay/s): durum satırı ≈ hız x 2 x watermark → 100 x 1080 = 108.000 (ölçülen ~104.000–107.000, W=540); W=1800 için 360.000 (koşu 2400 s olduğundan ulaşılmadı; ölçülen sonda 239.993)
+Z8  satır başına bellek: 27.920.224/104.277 = 268 bayt (W=540) ; 65.311.104/239.993 = 272 bayt (W=1800) → ≈270 bayt
+Z8  HESAP, kart hızı 900 olay/s: W=540 → 900 x 1.080 = 972.000 satır x 270 bayt ≈ 262 MB/sorgu ; W=1800 → 3.240.000 satır ≈ 875 MB/sorgu ; iki durumlu sorgu: ≈ 0,52 GB ↔ ≈ 1,75 GB (Spark sürücüsü 1 GB)

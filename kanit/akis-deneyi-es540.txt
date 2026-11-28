@@ -1,0 +1,106 @@
+ESLESMIS KOSU — watermark 540 s; ayni anda ikinci is (W=1800) ayni konuyu okudu; uretici --hiz 100 --sure 2400
+%4|1795876750.316|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+→ Kafka 'satislar' · acks=all · idempotent=açık
+→ Kafka 'satislar' konusuna saniyede ~100 olay · geç oranı 0.05 (en fazla 30 dk) · Ctrl+C ile dur
+✓ toplam 240.000 olay
+### durum (state) gunlugu
+DURUM t=60 sorgu=ciro satir=0 bellek_bayt=3840 watermark=1970-01-01T00:00:00.000Z
+DURUM t=60 sorgu=stok satir=0 bellek_bayt=5504 watermark=1970-01-01T00:00:00.000Z
+DURUM t=120 sorgu=ciro satir=1081 bellek_bayt=257288 watermark=1970-01-01T00:00:00.000Z
+DURUM t=120 sorgu=stok satir=1419 bellek_bayt=324720 watermark=1970-01-01T00:00:00.000Z
+DURUM t=180 sorgu=ciro satir=6005 bellek_bayt=1459464 watermark=2026-11-28T14:30:56.538Z
+DURUM t=180 sorgu=stok satir=6100 bellek_bayt=2044296 watermark=2026-11-28T14:30:48.515Z
+DURUM t=240 sorgu=ciro satir=12331 bellek_bayt=2930896 watermark=2026-11-28T14:31:56.733Z
+DURUM t=240 sorgu=stok satir=13975 bellek_bayt=5201712 watermark=2026-11-28T14:32:05.753Z
+DURUM t=300 sorgu=ciro satir=18874 bellek_bayt=5060032 watermark=2026-11-28T14:33:09.933Z
+DURUM t=300 sorgu=stok satir=17637 bellek_bayt=4735160 watermark=2026-11-28T14:32:40.860Z
+DURUM t=360 sorgu=ciro satir=23623 bellek_bayt=8742696 watermark=2026-11-28T14:34:00.109Z
+DURUM t=360 sorgu=stok satir=25268 bellek_bayt=10139680 watermark=2026-11-28T14:34:06.118Z
+DURUM t=420 sorgu=ciro satir=30353 bellek_bayt=7045328 watermark=2026-11-28T14:35:06.318Z
+DURUM t=420 sorgu=stok satir=30828 bellek_bayt=7041544 watermark=2026-11-28T14:35:00.297Z
+DURUM t=480 sorgu=ciro satir=34607 bellek_bayt=8188376 watermark=2026-11-28T14:35:52.462Z
+DURUM t=480 sorgu=stok satir=36511 bellek_bayt=8515024 watermark=2026-11-28T14:35:54.466Z
+DURUM t=540 sorgu=ciro satir=42300 bellek_bayt=9865824 watermark=2026-11-28T14:37:14.725Z
+DURUM t=540 sorgu=stok satir=42385 bellek_bayt=9980216 watermark=2026-11-28T14:37:00.682Z
+DURUM t=600 sorgu=ciro satir=46853 bellek_bayt=17275032 watermark=2026-11-28T14:37:56.866Z
+DURUM t=600 sorgu=stok satir=47973 bellek_bayt=18940576 watermark=2026-11-28T14:37:57.868Z
+DURUM t=660 sorgu=ciro satir=53586 bellek_bayt=14762816 watermark=2026-11-28T14:39:06.117Z
+DURUM t=660 sorgu=stok satir=53276 bellek_bayt=14526168 watermark=2026-11-28T14:38:54.058Z
+DURUM t=720 sorgu=ciro satir=58511 bellek_bayt=16197336 watermark=2026-11-28T14:39:56.310Z
+DURUM t=720 sorgu=stok satir=59147 bellek_bayt=16255392 watermark=2026-11-28T14:39:52.298Z
+DURUM t=780 sorgu=ciro satir=64824 bellek_bayt=18569816 watermark=2026-11-28T14:41:05.549Z
+DURUM t=780 sorgu=stok satir=64424 bellek_bayt=18288992 watermark=2026-11-28T14:40:52.512Z
+DURUM t=840 sorgu=ciro satir=70777 bellek_bayt=19983456 watermark=2026-11-28T14:42:09.753Z
+DURUM t=840 sorgu=stok satir=70203 bellek_bayt=20039280 watermark=2026-11-28T14:41:50.688Z
+DURUM t=900 sorgu=ciro satir=76492 bellek_bayt=21239088 watermark=2026-11-28T14:43:09.977Z
+DURUM t=900 sorgu=stok satir=75826 bellek_bayt=21168744 watermark=2026-11-28T14:42:49.920Z
+DURUM t=960 sorgu=ciro satir=82306 bellek_bayt=22746168 watermark=2026-11-28T14:44:10.214Z
+DURUM t=960 sorgu=stok satir=81923 bellek_bayt=22585848 watermark=2026-11-28T14:43:51.115Z
+DURUM t=1020 sorgu=ciro satir=87615 bellek_bayt=24002232 watermark=2026-11-28T14:45:09.418Z
+DURUM t=1020 sorgu=stok satir=88303 bellek_bayt=23989272 watermark=2026-11-28T14:44:58.378Z
+DURUM t=1080 sorgu=ciro satir=92213 bellek_bayt=21595280 watermark=2026-11-28T14:45:53.576Z
+DURUM t=1080 sorgu=stok satir=93997 bellek_bayt=21863472 watermark=2026-11-28T14:46:00.592Z
+DURUM t=1140 sorgu=ciro satir=98544 bellek_bayt=23502352 watermark=2026-11-28T14:47:02.861Z
+DURUM t=1140 sorgu=stok satir=97900 bellek_bayt=23475384 watermark=2026-11-28T14:46:41.787Z
+DURUM t=1200 sorgu=ciro satir=104544 bellek_bayt=24634112 watermark=2026-11-28T14:48:03.051Z
+DURUM t=1200 sorgu=stok satir=103585 bellek_bayt=24146352 watermark=2026-11-28T14:47:42.997Z
+DURUM t=1260 sorgu=ciro satir=105012 bellek_bayt=24425616 watermark=2026-11-28T14:49:03.265Z
+DURUM t=1260 sorgu=stok satir=106246 bellek_bayt=24587864 watermark=2026-11-28T14:48:47.230Z
+DURUM t=1320 sorgu=ciro satir=105010 bellek_bayt=24780872 watermark=2026-11-28T14:50:08.487Z
+DURUM t=1320 sorgu=stok satir=106625 bellek_bayt=24881536 watermark=2026-11-28T14:49:51.446Z
+DURUM t=1380 sorgu=ciro satir=105305 bellek_bayt=25178832 watermark=2026-11-28T14:50:55.650Z
+DURUM t=1380 sorgu=stok satir=106122 bellek_bayt=25717024 watermark=2026-11-28T14:51:05.672Z
+DURUM t=1440 sorgu=ciro satir=105080 bellek_bayt=26014888 watermark=2026-11-28T14:52:08.057Z
+DURUM t=1440 sorgu=stok satir=105956 bellek_bayt=26175576 watermark=2026-11-28T14:51:40.791Z
+DURUM t=1500 sorgu=ciro satir=105485 bellek_bayt=26227216 watermark=2026-11-28T14:52:58.223Z
+DURUM t=1500 sorgu=stok satir=105652 bellek_bayt=26134056 watermark=2026-11-28T14:53:01.227Z
+DURUM t=1560 sorgu=ciro satir=104979 bellek_bayt=25849264 watermark=2026-11-28T14:54:05.443Z
+DURUM t=1560 sorgu=stok satir=106417 bellek_bayt=26599736 watermark=2026-11-28T14:53:59.415Z
+DURUM t=1620 sorgu=ciro satir=104445 bellek_bayt=26476784 watermark=2026-11-28T14:55:09.713Z
+DURUM t=1620 sorgu=stok satir=106149 bellek_bayt=26953200 watermark=2026-11-28T14:54:52.622Z
+DURUM t=1680 sorgu=ciro satir=104529 bellek_bayt=25952800 watermark=2026-11-28T14:55:57.900Z
+DURUM t=1680 sorgu=stok satir=105934 bellek_bayt=26158224 watermark=2026-11-28T14:55:57.900Z
+DURUM t=1740 sorgu=ciro satir=105228 bellek_bayt=26039080 watermark=2026-11-28T14:57:02.130Z
+DURUM t=1740 sorgu=stok satir=105597 bellek_bayt=26513168 watermark=2026-11-28T14:57:01.124Z
+DURUM t=1800 sorgu=ciro satir=105322 bellek_bayt=25704584 watermark=2026-11-28T14:57:54.296Z
+DURUM t=1800 sorgu=stok satir=105959 bellek_bayt=26054752 watermark=2026-11-28T14:57:55.298Z
+DURUM t=1860 sorgu=ciro satir=104345 bellek_bayt=25556008 watermark=2026-11-28T14:59:03.550Z
+DURUM t=1860 sorgu=stok satir=106522 bellek_bayt=26331136 watermark=2026-11-28T14:58:33.435Z
+DURUM t=1920 sorgu=ciro satir=105119 bellek_bayt=25974872 watermark=2026-11-28T14:59:49.721Z
+DURUM t=1920 sorgu=stok satir=106336 bellek_bayt=26369416 watermark=2026-11-28T15:00:00.760Z
+DURUM t=1980 sorgu=ciro satir=104659 bellek_bayt=26620592 watermark=2026-11-28T15:00:59.960Z
+DURUM t=1980 sorgu=stok satir=105785 bellek_bayt=26825504 watermark=2026-11-28T15:00:59.960Z
+DURUM t=2040 sorgu=ciro satir=104294 bellek_bayt=26789496 watermark=2026-11-28T15:02:06.195Z
+DURUM t=2040 sorgu=stok satir=106092 bellek_bayt=27453584 watermark=2026-11-28T15:01:35.103Z
+DURUM t=2100 sorgu=ciro satir=105034 bellek_bayt=26936824 watermark=2026-11-28T15:03:05.396Z
+DURUM t=2100 sorgu=stok satir=106089 bellek_bayt=27162000 watermark=2026-11-28T15:02:43.299Z
+DURUM t=2160 sorgu=ciro satir=105207 bellek_bayt=27775184 watermark=2026-11-28T15:04:05.637Z
+DURUM t=2160 sorgu=stok satir=106067 bellek_bayt=27390968 watermark=2026-11-28T15:03:48.571Z
+DURUM t=2220 sorgu=ciro satir=105057 bellek_bayt=27983640 watermark=2026-11-28T15:05:00.837Z
+DURUM t=2220 sorgu=stok satir=106116 bellek_bayt=28062680 watermark=2026-11-28T15:04:49.806Z
+DURUM t=2280 sorgu=ciro satir=104809 bellek_bayt=27901504 watermark=2026-11-28T15:05:52.028Z
+DURUM t=2280 sorgu=stok satir=106230 bellek_bayt=28106192 watermark=2026-11-28T15:05:50.016Z
+DURUM t=2340 sorgu=ciro satir=104916 bellek_bayt=27545848 watermark=2026-11-28T15:06:58.282Z
+DURUM t=2340 sorgu=stok satir=106425 bellek_bayt=27898416 watermark=2026-11-28T15:06:55.269Z
+DURUM t=2400 sorgu=ciro satir=105003 bellek_bayt=27170800 watermark=2026-11-28T15:08:07.532Z
+DURUM t=2400 sorgu=stok satir=106539 bellek_bayt=27479712 watermark=2026-11-28T15:07:40.440Z
+DURUM t=2460 sorgu=ciro satir=105012 bellek_bayt=28177808 watermark=2026-11-28T15:09:04.728Z
+DURUM t=2460 sorgu=stok satir=106745 bellek_bayt=28049008 watermark=2026-11-28T15:08:48.669Z
+DURUM t=2520 sorgu=ciro satir=104763 bellek_bayt=29014752 watermark=2026-11-28T15:09:52.894Z
+DURUM t=2520 sorgu=stok satir=106180 bellek_bayt=29216608 watermark=2026-11-28T15:09:52.894Z
+DURUM t=2580 sorgu=ciro satir=103458 bellek_bayt=27742880 watermark=2026-11-28T15:10:17.983Z
+DURUM t=2580 sorgu=stok satir=104277 bellek_bayt=27920224 watermark=2026-11-28T15:10:17.983Z
+### hata sayisi (OutOfMemory|StreamingQueryException): 0
+### olcum
+  [ölçüm] Z8 · ham_gelen_olay = 239974 olay  (tekrar 1) etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 239499 olay  (tekrar 1) etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 475 olay  (tekrar 1) etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · gec_olay = 12111 olay  (tekrar 1) gecikme > 30 s · oran 0.0505 · etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 45.2 / 1799.9 s  (tekrar 1) etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 240000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -501 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 231133 olay  (tekrar 1) etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 8366 olay  (tekrar 1) tekil − sayılan · oran 0.0349 · kayıp sınırınızla karşılaştırın · etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 15 ürün  (tekrar 1) etiket=es540 watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 10 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın

@@ -325,3 +325,4 @@ asıl tabloya dokunmaz; `--yalniz-kontrol` ile aynı sorgular asıl tabloda yeni
   `powershell -ExecutionPolicy Bypass -File rapor\pdf_uret.ps1 -Commit <teslim-commit-kimligi>`
 - Ters kontrol (raporda olup kanıtta olmayan sayı): `bash analiz/ters_kontrol.sh rapor/rapor.html`
 - Spark UI görüntüleri (`kanit/spark-ui-*.png`) iş çalışırken `http://localhost:4040` sayfalarından alınmıştır; sayılar `kanit/spark-ui-ozet.txt`.
+Ek ölçüm: `is/akis_satis.py --durum-gunlugu 60` her 60 s sorgu başına durum satırı ve belleğini yazar. Eşleşmiş watermark koşusu (540 ve 1800 s aynı anda): ikinci işe `--conf spark.ui.enabled=false` verilir; çıktı `kanit/akis-deneyi-es540.txt`, `es1800.txt`.

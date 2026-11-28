@@ -21,8 +21,11 @@ kendi cümlelerinizle söyleyebilmelisiniz. Süre kesindir: 10. dakikada sunum k
 **Watermark'ı neden 540 s seçtiniz? Kayıp sınırını aşıyorsunuz.**
 Pencere ancak watermark onu geçince kesinleşir; "cevap 600 s içinde" koşulunu kesinleşmiş sonuç olarak yorumladık (60 + 540). %3,52 sayıma girmiyor, sınırın 35 katı: bunu biliyoruz.
 
-**`update` kipinde sonuç zaten erken çıkıyor; neden 1800 s yapmadınız?** *(en zayıf nokta, hazırlıklı olun)*
-Doğru: geçici cevap yeterli sayılsaydı 1800 s hem erken uyarı verir hem kayıp sınırına uyardı. Bedeli daha büyük durum ve 30 dakika boyunca değişebilen sonuç. Kesin sayı istediğimiz için seçmedik; ve bunu ölçmedik. Üretimde ilk ölçeceğimiz şey budur.
+**`update` kipinde sonuç zaten erken çıkıyor; neden 1800 s yapmadınız?** *(en çok sorulabilecek nokta)*
+Ölçtük (aynı veri, iki iş aynı anda): 1800 s'de sayıma girmeyen 0, 540 s'de %3,49. Ama durum ≈ hız × 2 × watermark büyüyor:
+540 s'de ~106 bin satırda (27 MB) sabit, 1800 s'de 40. dakikada 240 bin (65 MB) ve büyüyor. 900 olay/s'de **hesapla** ≈0,52 GB'a karşı
+≈1,75 GB; ikincisi 1 GB sürücüye sığmaz. Ayrıca sonuç 600 s içinde kesinleşsin istiyoruz. Daha büyük kümede 1800 s yeniden düşünülür.
+Dürüst sınır: 1,75 GB ölçüm değil, 100 olay/s ölçümünden orantıdır.
 
 **zstd daha iyi çıkmış, neden snappy?**
 Ek ayar ve doğrulama gerektirmediği için. Bedeli ölçülü: 1095 günde ~1,4 TB'a karşı ~0,76 TB; sorguda 0,43 s'ye karşı 0,23 s. Depolama maliyeti belirleyici olursa zstd'ye geçeriz.

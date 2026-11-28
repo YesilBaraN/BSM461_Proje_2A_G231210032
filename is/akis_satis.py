@@ -44,6 +44,8 @@ ap.add_argument("--etiket", default="varsayilan", help="deney adı: çıktı ve 
 ap.add_argument("--maks-ofset", type=int, default=None,
                 help="her tetikte en fazla bu kadar Kafka mesajı oku (maxOffsetsPerTrigger). Vermezsen sınırsız: "
                      "biriken lag tek yığında okunur → bellek yetmezse OOM (kanit/kirilma-deneyi-tepe-yuk-6000*.txt)")
+ap.add_argument("--durum-gunlugu", type=int, default=0,
+                help="saniye; >0 ise her bu kadar saniyede her sorgunun durum (state) satır sayısını ve belleğini yazar")
 a = ap.parse_args()
 
 KOK = f"s3a://tablolar/akis_satis/{a.etiket}"
@@ -134,4 +136,18 @@ if "stok" in a.sorgular:                                      # A2
 
 print(f"çalışan sorgular: {a.sorgular} · watermark {a.watermark_s} s · pencere {a.pencere_s} s · tetik {a.tetik_s} s "
       f"· çıktı {KOK} · Spark UI: http://localhost:4040 (Structured Streaming sekmesi)")
-spark.streams.awaitAnyTermination()
+if a.durum_gunlugu > 0:                                       # watermark büyüdükçe durum ne kadar büyüyor?
+    import time
+    adlar = [s for s in ("ham", "ciro", "stok") if s in a.sorgular]     # sorgular listesiyle aynı sıra
+    baslama = time.time()
+    while not spark.streams.awaitAnyTermination(a.durum_gunlugu):
+        for ad, q in zip(adlar, sorgular):
+            ilerleme = q.lastProgress
+            islecler = (ilerleme or {}).get("stateOperators") or []
+            if islecler:
+                print(f"DURUM t={int(time.time() - baslama)} sorgu={ad} "
+                      f"satir={sum(o['numRowsTotal'] for o in islecler)} "
+                      f"bellek_bayt={sum(o['memoryUsedBytes'] for o in islecler)} "
+                      f"watermark={ilerleme.get('eventTime', {}).get('watermark')}", flush=True)
+else:
+    spark.streams.awaitAnyTermination()

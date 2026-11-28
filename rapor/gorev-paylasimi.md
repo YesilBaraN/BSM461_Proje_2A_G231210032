@@ -1,0 +1,84 @@
+# Görev paylaşımı — grup G231210032 · teslim 11 Aralık 2026 Cuma 23.59
+
+Kod, ölçümler, rapor taslağı ve sunum hazır. Kalan işler **yalnız sizin yapabileceğiniz** işler: kendi bilgisayarınızda çalıştırmak,
+okumak, savunmayı öğrenmek, katkınızı yazmak. Bu dağılım bir **öneridir**; değiştirebilirsiniz.
+
+> Katkı beyanına yalnız gerçekten yaptığınız işi yazın. Yönerge: sorular kişiye yöneltilebilir ve o kısmı yapmayan üye de cevaplayabilmelidir.
+> Yapay zekâ kullanım beyanı (rapor §12) raporda kalmalıdır.
+
+## Arkadaşlara gönderilecek mesaj
+> BSM461 projesi depoda: https://github.com/YesilBaraN/BSM461_Proje_2A_G231210032
+> Davet: https://github.com/YesilBaraN/BSM461_Proje_2A_G231210032/invitations
+> Önce `rapor/gorev-paylasimi.md` dosyasındaki kendi bölümünü oku. 4 Aralık'a kadar kendi bilgisayarında kurulum + görevlerin, 11'inde teslim.
+
+## Herkesin yapacağı (son gün: 4 Aralık)
+1. Daveti kabul et, depoyu al: `git clone https://github.com/YesilBaraN/BSM461_Proje_2A_G231210032.git`
+2. Docker Desktop kur, Docker'a en az 5 GB bellek ver. Depo klasöründe (PowerShell):
+   ```
+   docker compose --profile servis up -d
+   docker compose exec araclar python araclar/dogrula.py
+   docker compose exec spark spark-submit is/dogrula_spark.py
+   ```
+   Çıktıda ❌ olmamalı (ilk Spark koşusu kütüphane indirir, birkaç dakika sürer).
+3. Veriyi üret (aynı grup kodu → aynı veri):
+   ```
+   docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --toplu 3000000 --gun 14
+   docker compose exec -e MAKINE=<adin> spark spark-submit is/toplu_satis.py --join broadcast
+   ```
+   Not: `MAKINE=<adin>` ile alınan yeni satırlar `kanit/olcumler.csv`'ye eklenir; commit etmeden önce `git checkout -- kanit/` ile geri alın
+   (rapordaki sayılar 21–28 Kasım ölçümleridir).
+4. Raporun tamamını oku; anlamadığın ya da katılmadığın cümleyi işaretle.
+
+## Ahmet Görkem Yavuz — mimari, ölçek, servis, bulgular
+- **Rapor bölümleri:** §3 Mimari (Z0), §4 Ölçek (Z1), §9 Servis deposu ve pano (Z6, Z9), §10 Veri kalitesi (Z10).
+- **Kendin çalıştır:**
+  ```
+  docker compose exec -e MAKINE=<adin> araclar python araclar/mongo_yukle.py
+  docker compose exec araclar python analiz/grafikler.py
+  ```
+- **Savunman gereken:** neden tepeye göre planlandı; 11,9 TB nasıl hesaplandı; neden MongoDB, gömme modeli; garanti tablosunun 7 satırı.
+- **Sunum:** slayt 1 (0–2 dk) ve slayt 6 (9–10 dk).
+
+## Baran Yeşilyurt — depolama ve toplu hat
+- **Rapor bölümleri:** §5 Depolama (Z2, Z4, Z7), §7 Toplu hat (Z5).
+- **Kendin çalıştır — yarıda kesme deneyi** (rapordaki “kesme bir betikle yapıldı” cümlesini bundan sonra güncelleyebilirsin):
+  ```
+  docker compose exec spark spark-submit is/delta_deney.py --sablon satis --adim kontrol
+  docker compose exec spark spark-submit is/delta_deney.py --sablon satis --adim yavas-yaz --bicim delta
+  # "YAZIYOR" görünce İKİNCİ terminalde:
+  docker compose exec spark pkill -9 -f delta_deney
+  docker compose exec spark spark-submit is/delta_deney.py --sablon satis --adim kontrol
+  ```
+  Aynısını `--bicim parquet` ile tekrarla (ilk çalıştırma yalnız kopya oluşturur; komutu yeniden ver).
+- **İş çalışırken** `http://localhost:4040` sayfasını aç; aşama ve görev süresi dağılımını kendin gör.
+- **Savunman gereken:** snappy ↔ zstd; her `Exchange` neden orada; broadcast ↔ sortmerge; küçük dosya ve `OPTIMIZE`.
+- **Sunum:** slayt 2 ve 3 (2–5 dk).
+
+## Ertuğrul Kabaoğlu — akış, bölümleme, kırılma
+- **Rapor bölümleri:** §6 Bölümleme (Z3), §8 Akış hattı (Z8), §11 Kırılma (Z11 · 20 puan).
+- **Kendin çalıştır** (üç terminal):
+  ```
+  docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic satislar --partitions 3
+  docker compose exec spark spark-submit is/akis_satis.py --etiket demo --watermark-s 540 --baslangic latest
+  docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --hiz 100 --sure 300
+  ```
+  Üretim sürerken bir kez `docker compose stop kafka`, 60 sn sonra `docker compose start kafka`; akış işine ne olduğunu not et.
+- **Savunman gereken:** neden 540 s (ve 1800 s alternatifi); “tam bir kez”in sınırı; C/A ve PACELC; OOM ve `--maks-ofset`.
+- **Sunum:** slayt 4 ve 5 (5–9 dk). Yedek ekran kaydını sen al.
+
+## Birlikte
+| Ne zaman | İş |
+|---|---|
+| 4 Aralık | Herkes kurulumunu ve görevlerini bitirmiş; raporda işaretlenen cümleler konuşulur |
+| 7 Aralık | **README sıfırdan denemesi**: en az kod yazan üye depoyu boş klasöre indirip yalnız README'yle çalıştırır |
+| 8 Aralık | Sunum provası (10 dakikayı geçmeyin); birbirinize `sunum-notlari.md`'deki soruları sorun |
+| 9 Aralık | Katkı beyanı (§13) doldurulur ve imzalanır |
+| 10 Aralık | **Teslim** (son güne bırakmayın), aşağıdaki sırayla |
+
+## Teslim sırası
+1. GitHub'da depoyu **açık (public)** yapın: Settings → Danger Zone → Change visibility.
+2. Son hâli commit edip gönderin. `rapor/rapor.html` içinde §13'ü doldurun.
+3. `git tag teslim` → `git push origin teslim` → `git rev-parse teslim`
+4. `powershell -ExecutionPolicy Bypass -File rapor\pdf_uret.ps1 -Commit <3. adımdaki kimlik>`
+5. İmzalı katkı beyanıyla **iki PDF'i** (`…_G231210032.pdf`, `…_G231210032_sunum.pdf`) bir üye SABIS'e yükler.
+6. Depo sunumlar bitene kadar açık kalır; silinmez, gizlenmez.
