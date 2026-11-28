@@ -56,14 +56,15 @@ okumak, savunmayı öğrenmek, katkınızı yazmak. Bu dağılım bir **öneridi
 
 ## Ertuğrul Kabaoğlu — akış, bölümleme, kırılma
 - **Rapor bölümleri:** §6 Bölümleme (Z3), §8 Akış hattı (Z8), §11 Kırılma (Z11 · 20 puan).
-- **Kendin çalıştır** (üç terminal):
+- **Kendin çalıştır** (dört terminal; ilk ikisi akış işleri):
   ```
   docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic satislar --partitions 3
-  docker compose exec spark spark-submit is/akis_satis.py --etiket demo --watermark-s 540 --baslangic latest
+  docker compose exec spark spark-submit is/akis_satis.py --etiket demo --sorgular ham ciro --watermark-s 540 --baslangic latest
+  docker compose exec spark spark-submit --driver-memory 2g --conf spark.ui.enabled=false is/akis_satis.py --etiket demo --sorgular stok --watermark-s 1800 --baslangic latest
   docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --hiz 100 --sure 300
   ```
   Üretim sürerken bir kez `docker compose stop kafka`, 60 sn sonra `docker compose start kafka`; akış işine ne olduğunu not et.
-- **Savunman gereken:** neden 540 s (ve 1800 s alternatifi); “tam bir kez”in sınırı; C/A ve PACELC; OOM ve `--maks-ofset`.
+- **Savunman gereken:** ciro için neden 540 s, stok için neden ayrı işte 1800 s; “tam bir kez”in sınırı; C/A ve PACELC; OOM ve `--maks-ofset`.
 - **Sunum:** slayt 4 ve 5 (5–9 dk). Yedek ekran kaydını sen al.
 
 ## Birlikte

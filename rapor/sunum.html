@@ -20,7 +20,7 @@
   .vurgu { background: #f2f7fc; border: 1.2pt solid #1f4e79; padding: 3mm 5mm; font-size: 19pt; margin-top: 3mm; }
   .alt { position: absolute; left: 14mm; right: 14mm; bottom: 5mm; font-size: 11pt; color: #666; display: flex; justify-content: space-between; }
   code { font-family: Consolas, monospace; font-size: .86em; }
-  pre { font: 12.5pt/1.35 Consolas, monospace; background: #f4f4f4; border: 1pt solid #ccc; padding: 3mm 5mm; margin: 2mm 0; white-space: pre-wrap; }
+  pre { font: 11.5pt/1.25 Consolas, monospace; background: #f4f4f4; border: 1pt solid #ccc; padding: 3mm 5mm; margin: 2mm 0; white-space: pre-wrap; }
 </style>
 </head>
 <body>
@@ -46,7 +46,7 @@
   </table>
   <div class="vurgu"><b>Seçim:</b> cevap 600 s içinde <u>kesinleşsin</u> → pencere 60 s + watermark 540 s. Bedeli: kayıp sınırı aşılıyor.<br>
   <b>1800 s'nin bedeli:</b> durum ≈ hız × 2 × watermark. Ölçülen: 106 bin satır (27 MB) ↔ 240 bin satır (65 MB), büyüyor. Kart hızında hesap: ≈0,52 GB ↔ ≈1,75 GB (sürücü 1 GB).</div>
-  <div class="vurgu"><b>Sınır (ölçüldü):</b> 540 s'de stok 500 üründen <b>446</b>'sında ham veriden farklı, 1 üründe uyarı kararı yanlış; 1800 s'de fark 0. Öneri: stok sorgusuna ayrı uzun watermark ya da dönemsel yeniden hesap.</div>
+  <div class="vurgu"><b>Stok için ayrı karar:</b> 540 s'de stok 500 üründen <b>446</b>'sında yanlıştı → stok ayrı işte <b>1800 s</b>: ölçülen fark <b>0</b> (ciro 540 s'de %3,45). Bedel: ikinci iş; kart hızında hesapla ≈875 MB durum, sürücü 2 GB.</div>
   <div class="alt"><span>kanit/akis-deneyi-*.txt · z8-model-hesap.txt</span><span>2–5 dk · 2</span></div>
 </section>
 
@@ -79,14 +79,20 @@
   <h1>Sistem çalışırken — akış hattı</h1>
   <div class="iki">
     <div style="flex:0 0 134mm">
-      <pre>docker compose exec spark spark-submit \
-  is/akis_satis.py --etiket demo \
+      <pre># 1: ham + ciro
+docker compose exec spark spark-submit \
+  is/akis_satis.py --etiket demo --sorgular ham ciro \
   --watermark-s 540 --baslangic latest
-
+# 2: stok (ayrı terminal)
+docker compose exec spark spark-submit \
+  --driver-memory 2g --conf spark.ui.enabled=false \
+  is/akis_satis.py --etiket demo --sorgular stok \
+  --watermark-s 1800 --baslangic latest
+# 3: üretici
 docker compose exec araclar python \
   araclar/uretici.py --grup G231210032 \
   --sablon satis --hiz 100 --sure 90</pre>
-      <ul><li>Spark UI: <code>localhost:4040</code> → Structured Streaming</li><li>Üç sorgu: ham · ciro (A1) · stok (A2)</li><li>A2: 500 üründen 14'ü eşik (20) altında</li></ul>
+      <ul><li>Spark UI <code>localhost:4040</code> (ciro işi)</li><li>A2: 500 üründen 24'ü eşik (20) altında</li></ul>
     </div>
     <div style="flex:1"><img src="../kanit/grafik-akis-ciro-w540.png" alt="A1 ciro" style="width:100%"></div>
   </div>

@@ -34,7 +34,7 @@ W, H = 2.35, 1.5
 ax.text(0.2, 6.25, "AKIŞ HATTI (Z8)", fontsize=10, fontweight="bold", color="#555")
 kutu(0.2, 4.3, W, H, "Üretici (akış)", ["uretici.py · Python 3.12", "confluent-kafka 2.6.1", "acks=all, idempotent", "olay: JSON"], "uretici")
 kutu(3.1, 4.3, W, H, "Apache Kafka 4.0.0", ["KRaft, tek düğüm, RF=1", "konu: satislar", "3 bölüm · anahtar urun_id"], "kafka")
-kutu(6.0, 4.3, W, H, "Spark 3.5.3", ["Structured Streaming (local)", "ham · ciro (60 s pencere)", "stok · watermark 540 s", "update + foreachBatch MERGE"], "spark")
+kutu(6.0, 4.3, W, H, "Spark 3.5.3", ["Structured Streaming, iki iş", "ham · ciro: watermark 540 s", "stok (ayrı iş): 1800 s", "update + foreachBatch MERGE"], "spark")
 ok(0.2 + W, 5.05, 3.1, 5.05, "①")
 ok(3.1 + W, 5.05, 6.0, 5.05, "②")
 

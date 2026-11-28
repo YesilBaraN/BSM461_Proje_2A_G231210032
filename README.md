@@ -45,15 +45,22 @@ docker compose exec araclar python analiz/dogrulama_toplu.py
 ```bash
 docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic satislar --partitions 3 --replication-factor 1
 ```
-**Birinci terminal** — akış işi (açık kalır; Spark UI: http://localhost:4040):
+Akış **iki ayrı iş** olarak çalışır (aynı etiket, ayrı checkpoint): `ham` + `ciro` watermark 540 s ile (uyarı süresi), `stok`
+watermark 1800 s ile (stok birikimli olduğu için geç olay atılmamalı; 1800 s kartın en büyük gecikmesidir).
+
+**Birinci terminal** — ham ve ciro (açık kalır; Spark UI: http://localhost:4040):
 ```bash
-docker compose exec spark spark-submit is/akis_satis.py --etiket demo --watermark-s 540 --pencere-s 60 --baslangic latest
+docker compose exec spark spark-submit is/akis_satis.py --etiket demo --sorgular ham ciro --watermark-s 540 --pencere-s 60 --baslangic latest
 ```
-**İkinci terminal** — akış işi başladıktan ~60 sn sonra üretici:
+**İkinci terminal** — stok (sürücü belleği 2 GB; kart hızında durum büyür):
+```bash
+docker compose exec spark spark-submit --driver-memory 2g --conf spark.ui.enabled=false is/akis_satis.py --etiket demo --sorgular stok --watermark-s 1800 --baslangic latest
+```
+**Üçüncü terminal** — iki iş başladıktan ~60 sn sonra üretici:
 ```bash
 docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --hiz 100 --sure 120
 ```
-Üretici bitince ~60 sn bekleyin, birinci terminalde `Ctrl+C` yapın (iş sürüyorsa: `docker compose exec spark pkill -f akis_satis`), sonra sayın ve doğrulayın:
+Üretici bitince ~60 sn bekleyin, akış terminallerinde `Ctrl+C` yapın (işler sürüyorsa: `docker compose exec spark pkill -f akis_satis`), sonra sayın ve doğrulayın:
 ```bash
 docker compose exec -e MAKINE=benim-pc spark spark-submit is/akis_olc.py --etiket demo --gonderilen 12000 --watermark-s 540 --pencere-s 60
 docker compose exec spark spark-submit analiz/dogrulama_akis.py --etiketler demo
@@ -396,3 +403,5 @@ asıl tabloya dokunmaz; `--yalniz-kontrol` ile aynı sorgular asıl tabloda yeni
 - Ters kontrol (raporda olup kanıtta olmayan sayı): `bash analiz/ters_kontrol.sh rapor/rapor.html`
 - Spark UI görüntüleri (`kanit/spark-ui-*.png`) iş çalışırken `http://localhost:4040` sayfalarından alınmıştır; sayılar `kanit/spark-ui-ozet.txt`.
 Ek ölçüm: `is/akis_satis.py --durum-gunlugu 60` her 60 s sorgu başına durum satırı ve belleğini yazar. Eşleşmiş watermark koşusu (540 ve 1800 s aynı anda): ikinci işe `--conf spark.ui.enabled=false` verilir; çıktı `kanit/akis-deneyi-es540.txt`, `es1800.txt`.
+
+Kararın doğrulaması (iki işli akış): `kanit/akis-deneyi-ayri.txt`, `kanit/bagimsiz-dogrulama-ayri.txt`, `kanit/a2-stok-ayri.txt`.

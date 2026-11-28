@@ -1,0 +1,5 @@
+A2 STOK — iki isli duzen (stok W=1800), s3a://tablolar/akis_satis/ayri/stok, esik 20
+izlenen urun: 500 · esik alti: 24 · negatif: 17
+  en dusuk: urun 170 stok -43
+  en dusuk: urun 128 stok -39
+  en dusuk: urun 256 stok -35

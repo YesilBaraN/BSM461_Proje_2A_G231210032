@@ -8,7 +8,7 @@ kendi cümlelerinizle söyleyebilmelisiniz. Süre kesindir: 10. dakikada sunum k
 |---|---|---|---|
 | 0–2 | 1 omurga | Görkem | Olay → Kafka → Spark (akış ve toplu) → S3/Delta → MongoDB / Python grafikleri; her kutunun sürümü slaytta |
 | 2–5 | 2 ve 3 karar | Baran | Watermark 540 s ve bedeli; Delta ve yarıda kesme |
-| 5–7 | 4 canlı | Ertuğrul | İki komut, Spark UI'da üç sorgu |
+| 5–7 | 4 canlı | Ertuğrul | İki akış işi + üretici, Spark UI'da ciro işi |
 | 7–9 | 5 kırılma | Ertuğrul | 2000 dayandı, ~5600 OOM, maks-ofset ile kurtardık |
 | 9–10 | 6 bulgu | Görkem | Cuma 1,74 kat; en kalabalık mağaza m² başına en verimsiz |
 
@@ -53,5 +53,5 @@ Yazma sürerken `kill -9`; kesmeyi bir betik yaptı. Teslimden önce her üye bi
 
 **540 s watermark stok sonucunu nasıl etkiliyor?** *(en kritik soru)*
 500 üründen 446’sında stok ham veriden hesapla farklı (toplam 35.233 adet), 1 üründe uyarı kararı yanlış; 1800 s’de fark 0.
-Stok birikimli olduğu için hata kalıcı. Öneri: stok sorgusuna ayrı uzun watermark ya da ham tablodan dönemsel yeniden hesap; uygulamadık.
+Stok birikimli olduğu için hata kalıcıydı. **Karar ve uygulama:** stok ayrı bir işte 1800 s ile çalışıyor; ölçülen fark 0 (`kanit/akis-deneyi-ayri.txt`), ciro 540 s'de kaldı. Bedeli ikinci iş ve daha büyük durum (kart hızında hesapla ≈875 MB, sürücü 2 GB).
 (`kanit/bagimsiz-dogrulama-akis.txt`)

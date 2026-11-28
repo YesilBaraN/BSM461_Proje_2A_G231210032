@@ -1,0 +1,24 @@
+KARAR DOGRULAMASI — iki ayri akis isi, ayni etiket: (1) ham+ciro watermark 540 s; (2) stok watermark 1800 s, surucu 2g. uretici --hiz 100 --sure 900
+%4|1795881918.691|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+→ Kafka 'satislar' · acks=all · idempotent=açık
+→ Kafka 'satislar' konusuna saniyede ~100 olay · geç oranı 0.05 (en fazla 30 dk) · Ctrl+C ile dur
+✓ toplam 90.000 olay
+### hata sayisi is1/is2 (OutOfMemory|StreamingQueryException): 0 / 0
+### durum gunlugu (son satirlar)
+DURUM t=1020 sorgu=ciro satir=85764 bellek_bayt=21314456 watermark=2026-11-28T16:10:53.720Z
+DURUM t=1080 sorgu=ciro satir=86646 bellek_bayt=23371744 watermark=2026-11-28T16:11:21.853Z
+DURUM t=1020 sorgu=stok satir=90871 bellek_bayt=33546016 watermark=2026-11-28T15:50:04.774Z
+DURUM t=1080 sorgu=stok satir=90803 bellek_bayt=27017984 watermark=2026-11-28T15:50:21.853Z
+### olcum
+  [ölçüm] Z8 · ham_gelen_olay = 89970 olay  (tekrar 1) etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 89803 olay  (tekrar 1) etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 167 olay  (tekrar 1) etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · gec_olay = 4521 olay  (tekrar 1) gecikme > 30 s · oran 0.0503 · etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 39.4 / 1799.6 s  (tekrar 1) etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 90000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -197 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 86706 olay  (tekrar 1) etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 3097 olay  (tekrar 1) tekil − sayılan · oran 0.0345 · kayıp sınırınızla karşılaştırın · etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 24 ürün  (tekrar 1) etiket=ayri watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 17 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
