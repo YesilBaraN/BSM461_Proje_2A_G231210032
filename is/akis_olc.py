@@ -1,19 +1,16 @@
 # -*- coding: utf-8 -*-
 """Z8 DENEY ÖLÇÜMÜ — akış koşusu bittikten sonra çıktı tablolarını sayar (toplu okuma).
 
-  docker compose exec -e MAKINE=<ad> spark spark-submit is/akis_olc.py --etiket gec015 \
-      --gonderilen 30000 --watermark-s 120 --pencere-s 60
+  docker compose exec -e MAKINE=<ad> spark spark-submit is/akis_olc.py --etiket kart \
+      --gonderilen 180000 --watermark-s 300 --pencere-s 60
 
---gonderilen : üreticinin son satırında yazdığı "✓ toplam N olay" (tekrarlar bu sayıya DAHİL DEĞİL).
+--gonderilen : üreticinin son satırında yazdığı "✓ toplam N olay" (tekrarlar bu sayıya dahil değil).
 Ölçtükleri (kanit/olcumler.csv):
   • ham tablosuna düşen olay, farklı (siparis_id, olay_zamani) sayısı → tekrar eden olay
-  • üreticinin gönderdiğinden eksik/fazla (kusurlu kayıt + tekrar farkını açıklamak sizin işiniz)
+  • üreticinin gönderdiğinden eksik/fazla (kusurlu kayıt ve tekrar farkı)
   • gecikmesi 30 s'yi aşan ("geç") olay sayısı ve oranı; gecikmenin p50 / p95 / en büyüğü
-  • ciro tablosundaki olay_sayisi toplamı → watermark yüzünden SAYIMA GİRMEYEN olay = tekil − sayılan
-  • modelin öngördüğü kayıp (senaryo_hesap.py) ile karşılaştırmak için aynı satıra not
-Watermark deneyi: aynı süre ve hızla iki koşu (--etiket farklı), biri kartınızdaki oranla, biri
---gec-orani 0.3 ile; ikisini de bu betikle ölçün.
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı.
+  • ciro tablosundaki olay_sayisi toplamı → watermark yüzünden sayıma girmeyen olay = tekil − sayılan
+Modelin öngördüğü kayıp: araclar/senaryo_hesap.py (kanit/z8-model-hesap.txt).
 """
 import argparse
 from pyspark.sql import SparkSession, functions as F

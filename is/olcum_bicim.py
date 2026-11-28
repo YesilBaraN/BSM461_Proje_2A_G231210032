@@ -1,15 +1,14 @@
 # -*- coding: utf-8 -*-
 """Z2 + Z4 ÖLÇÜMÜ — JSON ↔ Parquet boyutu, üç kodek, aynı sorgunun süresi, dosya sayısı.
 
-Bütün şablonlarda çalışır. Önce toplu veri üretin (Adım 6), sonra:
+Önce toplu veri üretin, sonra:
   docker compose exec -e MAKINE=<ad> spark spark-submit is/olcum_bicim.py --sablon satis
 
 Ne ölçer (hepsi kanit/olcumler.csv'ye yazılır):
   • ham JSON: toplam bayt, dosya sayısı, satır sayısı, olay başına bayt  (Z1 hesabının girdisi)
   • snappy / zstd / gzip Parquet: toplam bayt, dosya sayısı, yazma süresi, sıkıştırma oranı
   • aynı sorgu (anahtara göre say) JSON'da ve her Parquet'te, 3'er kez: ortalama ve en kötü süre
-Parquet kopyaları s3a://islenmis/_olcum/<şablon>/<kodek>/ altına yazılır (asıl tablonuza dokunmaz).
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı.
+Parquet kopyaları s3a://islenmis/_olcum/<şablon>/<kodek>/ altına yazılır (asıl tabloya dokunmaz).
 """
 import argparse, time
 from pyspark.sql import SparkSession

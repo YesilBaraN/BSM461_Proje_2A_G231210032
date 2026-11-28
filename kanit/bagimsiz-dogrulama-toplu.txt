@@ -1,0 +1,19 @@
+BAĞIMSIZ DOĞRULAMA — toplu hat (DuckDB, ham JSON'dan) ↔ Spark sonuçları
+ham 3000000 · temiz 2988082 · kusurlu 5986   (Spark: 3000000 · 2988082 · 5986)
+T1: 8 kategori · adet farkı toplamı 0 · en büyük ciro farkı 0.00 TL
+T2: 140 satır (DuckDB 140) · en büyük ciro farkı 0.00 TL
+
+VERİ KUSURU ÖRNEKLERİ (ham veriden)
+-- eksik/boş alan
+             olay_zamani siparis_id  magaza_id  urun_id  adet  birim_fiyat   tur      tarih
+2026-11-07T06:06:01.487Z S000246969        2.0       38   NaN       648.91 satis 2026-11-07
+2026-11-07T06:07:07.598Z S000005082        NaN       10   4.0      1742.50 satis 2026-11-07
+-- tekrar (aynı olay iki kez)
+             olay_zamani siparis_id  magaza_id  urun_id  adet  birim_fiyat   tur      tarih  kopya
+2026-11-07T06:01:05.262Z S000072191         11        3     2      1284.48 satis 2026-11-07      2
+2026-11-07T06:02:13.414Z S000156282         14        4     3       502.42 satis 2026-11-07      2
+-- çarpık anahtar (en sık 3 ürün)
+ urun_id   olay  yuzde
+       1 648791  21.63
+       2 290773   9.69
+       3 183669   6.12

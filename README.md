@@ -1,3 +1,73 @@
+# BSM 461 Dönem Projesi — Gerçek zamanlı satış ve stok takibi (grup G231210032, 2A)
+
+Üretici → Apache Kafka → Spark (akış ve toplu) → S3 uyumlu depoda Delta Lake / Parquet → MongoDB → Python grafikleri.
+Rapor: `rapor/BSM461_Proje_2A_G231210032.pdf` · Sunum: `rapor/BSM461_Proje_2A_G231210032_sunum.pdf` · Ölçümler: `kanit/`
+
+## Sıfırdan çalıştırma
+
+**Gereken:** Docker Desktop (ya da Docker Engine + Compose), Docker'a en az 5 GB bellek (öneri 7 GB), 20 GB boş disk,
+ilk kurulumda internet. Python kurmanız gerekmez. Komutlar depo klasöründe, sırayla çalıştırılır (PowerShell ya da bash).
+İlk `spark-submit` Maven kütüphanelerini indirir (denememizde ~8 dakika).
+Docker Desktop'sız Windows (WSL içinde Docker Engine) için komutları WSL kabuğunda çalıştırın.
+
+`MAKINE=benim-pc` ölçümün alındığı bilgisayarın adıdır. Bu komutlar `kanit/` altındaki ölçüm ve grafik dosyalarını
+günceller; rapordaki özgün ölçümleri korumak için işiniz bitince `git checkout -- kanit/` yazın.
+
+<!-- SIFIRDAN:BASLA -->
+**1. Ortamı kaldır ve doğrula** (çıktıda ❌ olmamalı)
+```bash
+docker compose --profile servis up -d --build
+docker compose exec araclar python araclar/dogrula.py
+docker compose exec spark spark-submit is/dogrula_spark.py
+```
+
+**2. Toplu veri üret** (3 milyon olay, 14 gün; aynı grup kodu aynı veriyi üretir)
+```bash
+docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --toplu 3000000 --gun 14
+```
+
+**3. Depolama ölçümleri** (Z2, Z3, Z4)
+```bash
+docker compose exec -e MAKINE=benim-pc spark spark-submit is/olcum_bicim.py --sablon satis
+docker compose exec -e MAKINE=benim-pc spark spark-submit is/olcum_carpiklik.py --sablon satis --adaylar urun_id magaza_id siparis_id
+```
+
+**4. Toplu hat, tablo biçimi, servis deposu ve grafikler** (Z5, Z7, Z6, Z9, Z10) — bu sırayla
+```bash
+docker compose exec -e MAKINE=benim-pc spark spark-submit is/toplu_satis.py --join broadcast
+docker compose exec -e MAKINE=benim-pc spark spark-submit is/delta_deney.py --sablon satis --adim ikinci-yazma
+docker compose exec -e MAKINE=benim-pc araclar python araclar/mongo_yukle.py
+docker compose exec araclar python analiz/grafikler.py
+docker compose exec araclar python analiz/dogrulama_toplu.py
+```
+
+**5. Akış hattı** (Z8). Önce konu oluşturulur; boş Kafka'da konu yokken akış işi başlamaz.
+```bash
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic satislar --partitions 3 --replication-factor 1
+```
+**Birinci terminal** — akış işi (açık kalır; Spark UI: http://localhost:4040):
+```bash
+docker compose exec spark spark-submit is/akis_satis.py --etiket demo --watermark-s 540 --pencere-s 60 --baslangic latest
+```
+**İkinci terminal** — akış işi başladıktan ~60 sn sonra üretici:
+```bash
+docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --hiz 100 --sure 120
+```
+Üretici bitince ~60 sn bekleyin, birinci terminalde `Ctrl+C` yapın (iş sürüyorsa: `docker compose exec spark pkill -f akis_satis`), sonra sayın ve doğrulayın:
+```bash
+docker compose exec -e MAKINE=benim-pc spark spark-submit is/akis_olc.py --etiket demo --gonderilen 12000 --watermark-s 540 --pencere-s 60
+docker compose exec spark spark-submit analiz/dogrulama_akis.py --etiketler demo
+```
+<!-- SIFIRDAN:BITIR -->
+
+Not: `--etiket demo` daha önce kullanıldıysa yeni bir etiket verin (checkpoint eski koşudan devam eder).
+Deney komutları (watermark, yeniden başlatma, kırılma, `OPTIMIZE`) aşağıdaki “Bu grubun deneyleri” bölümündedir.
+Durdurma: `docker compose --profile servis down` (veri kalır). `down -v` **bütün veriyi siler**.
+
+---
+
+_Aşağısı dersin başlangıç kitinin özgün README'si ve grubun eklediği notlardır._
+
 # BSM 461 Dönem Projesi — Başlangıç Kiti
 
 Bu kit, dönem projesinde kullanacağınız bütün altyapıyı **tek komutla** bilgisayarınızda ayağa kaldırır:

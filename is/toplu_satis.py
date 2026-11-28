@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ŞABLON 2 (satış/stok) TOPLU HAT TASLAĞI — Z5 + Z7 + Z10.
+"""ŞABLON 2 (satış/stok) TOPLU HAT — Z5 + Z7 + Z10.
 
   ham JSON → kalite sayımı → karantina / temiz → boyut tablolarıyla join → iki toplu soru → Delta + Parquet
 
@@ -7,16 +7,12 @@
   docker compose exec -e MAKINE=<ad> spark spark-submit is/toplu_satis.py --join broadcast
   docker compose exec -e MAKINE=<ad> spark spark-submit is/toplu_satis.py --join sortmerge --yalniz-olcum
 
-İki toplu soru (grup değiştirebilir; ikisi birbirinin tekrarı değil — biri sıralama, öteki desen):
+İki toplu soru:
   T1  Kategori bazında satış: adet, ciro, iade oranı, brüt kâr  → en çok satan / en çok iade edilen
   T2  Mağaza × haftanın günü ciro, m² başına ciro               → mağaza karşılaştırması ve haftalık desen
 
---join broadcast | sortmerge : Z5'in "ölçümlü performans kararı". İki kipte de explain() kanit/ altına
-yazılır ve T1 sorgusu --tekrar kez (varsayılan 3) ölçülür. Beklenti (ölçmeden yazmayın): broadcast,
-join'in Exchange düğümlerini kaldırır.
-
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı. İlk koşuda hata beklenir; düzeltmeleri README'ye değil
-DEVAM.md "Düzeltmeler" başlığına yazın.
+--join broadcast | sortmerge : Z5'in ölçümlü performans kararı. Her kipte T1 ve T2 planları kanit/explain-*.txt
+dosyalarına yazılır, iki sorgu da --tekrar kez (varsayılan 3) ölçülür. Ölçümler: kanit/olcumler.csv.
 """
 import argparse, contextlib, io, os
 from pyspark.sql import SparkSession, functions as F

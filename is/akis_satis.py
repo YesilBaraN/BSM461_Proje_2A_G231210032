@@ -1,32 +1,27 @@
 # -*- coding: utf-8 -*-
-"""ŞABLON 2 (satış/stok) AKIŞ HATTI TASLAĞI — Z8.
+"""ŞABLON 2 (satış/stok) AKIŞ HATTI — Z8.
 
   Kafka 'satislar' → ayrıştır → kusurluyu ayır → tekilleştir → üç sorgu → Delta (S3)
 
 Üç sorgu, üçünün de ayrı checkpoint'i var:
   ham    Her geçerli olayı olduğu gibi Delta'ya ekler (islem_zamani ile). Watermark'tan BAĞIMSIZ sayaç:
-         "kaç olay geldi, kaçı geç geldi" buradan ölçülür (watermark deneyinin paydası).
-  ciro   A1 · Mağaza başına pencereli ciro ve olay sayısı (sıralama/eğilim sorusu).
-  stok   A2 · Ürün başına anlık stok = başlangıç + girişler + iadeler − satışlar; eşiğin altına düşenler
-         (eşik sorusu). Penceresiz, durum tutan toplama.
+         "kaç olay geldi, kaçı geç geldi" buradan ölçülür (watermark deneyinin paydası). Tekrarlar durur.
+  ciro   A1 · Mağaza başına pencereli ciro ve olay sayısı.
+  stok   A2 · Ürün başına anlık stok = başlangıç + girişler + iadeler − satışlar; eşiğin altına düşenler.
 
-Çalıştırma (üretici ayrı terminalde):
-  docker compose exec araclar python araclar/uretici.py --grup <kod> --sablon satis --hiz 50 --sure 600
-  docker compose exec -e MAKINE=<ad> spark spark-submit is/akis_satis.py --watermark-s 120 --pencere-s 60
+Çalıştırma (konu önceden oluşturulmuş olmalı; üretici ayrı terminalde — bkz. README):
+  docker compose exec spark spark-submit is/akis_satis.py --etiket demo --watermark-s 540 --pencere-s 60 --baslangic latest
+  docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --hiz 100 --sure 300
 
-Teslim garantisi tasarımı (raporda SİZ gerekçelendireceksiniz; deneyle kanıtlayın):
+Teslim garantisi (etkin olarak tam bir kez; kanıt: kanit/kirilma-deneyi-yeniden-baslatma.txt):
   • Kaynak: Kafka ofsetleri checkpoint'te → yeniden başlayınca kaldığı yerden (tek başına: en az bir kez).
   • Tekrar: üretici bazı olayları iki kez gönderir → (siparis_id, olay_zamani) ile watermark içinde ayıklanır.
-    DİKKAT: siparis_id tek başına anahtar OLAMAZ — üretici her başlatıldığında S000000001'den yeniden sayar.
-  • Yazma: 'ham' Delta'ya ekler (her mikro-yığın tek atomik commit; Delta txn kimliğiyle aynı yığın iki kez
-    yazılmaz). 'ciro' ve 'stok' foreachBatch içinde MERGE yapar: anahtara göre ÜZERİNE YAZAR → aynı yığın
-    yeniden işlense de sonuç değişmez (idempotent).
+    siparis_id tek başına anahtar olamaz: üretici her başlatıldığında S000000001'den yeniden sayar.
+  • Yazma: 'ham' Delta'ya ekler (her mikro-yığın tek atomik commit). 'ciro' ve 'stok' foreachBatch içinde
+    MERGE yapar: anahtara göre üzerine yazar → aynı yığın yeniden işlense de sonuç değişmez.
 
-🔴 PC'de İLK DOĞRULANACAK ŞEY (ARASTIRMA.md §8.4): Spark 3.5, "tekilleştirme + toplama" zincirini 'update'
-   kipinde kabul ediyor mu? Etmiyorsa hata iletisi açıktır; o zaman --tekil yazarken ile çalıştırın
-   (tekilleştirme akıştan çıkar, 'ham' tablosundan sonradan DISTINCT ile yapılır) ve farkı raporda yazın.
-
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı.
+Sınır: tekilleştirme adımı watermark kullandığı için watermark'tan geç olaylar 'ciro' ve 'stok' sonuçlarına girmez.
+Seçenekler: --maks-ofset (yığın sınırı), --durum-gunlugu (durum satırı ve belleği), --tekil yazarken.
 """
 import argparse
 from pyspark.sql import SparkSession, functions as F
@@ -73,8 +68,8 @@ olay = (ham.select(F.from_json(F.col("value").cast("string"), SEMA).alias("o"),
 gecerli = olay.filter(F.col("olay_ts").isNotNull() & F.col("siparis_id").isNotNull() & F.col("urun_id").isNotNull()
                       & F.col("magaza_id").isNotNull() & F.col("adet").isNotNull() & F.col("birim_fiyat").isNotNull()
                       & F.col("tur").isin("satis", "iade", "stok_girisi"))
-# TODO (Z10): kusurlu akış kayıtları şimdilik düşüyor; sayısını 'ham' ile üreticinin "gönderilen" farkından
-#             ölçün ya da ayrı bir 'karantina' sorgusu ekleyin.
+# Kusurlu akış kayıtları sonuçlara alınmaz; sayıları üreticinin "gönderilen" sayısı ile ham tablosunun tekil
+# olay sayısı farkından ölçülür (akis_olc.py: tekil_eksi_gonderilen). Ayrı bir akış karantinası tutulmaz.
 
 su_isaretli = gecerli.withWatermark("olay_ts", f"{a.watermark_s} seconds")
 tekil = su_isaretli.dropDuplicatesWithinWatermark(["siparis_id", "olay_zamani"]) if a.tekil == "akis" else su_isaretli
@@ -87,9 +82,11 @@ def merge_yazici(yol, anahtarlar):
     def yaz(yigin, yigin_no):
         if yigin.rdd.isEmpty():
             return
-        try:
-            yigin.sparkSession.read.format("delta").load(yol).limit(0).count()
-        except Exception:                                    # noqa: BLE001  tablo henüz yok
+        # Tablo yalnız işlem günlüğü (_delta_log) GERÇEKTEN yoksa oluşturulur. Geçici bir okuma hatasında üzerine yazmak,
+        # update kipinde yalnız değişen satırları taşıyan yığınla bütün tabloyu ezerdi; bu yüzden hata yutulmaz.
+        s = yigin.sparkSession
+        gunluk = s._jvm.org.apache.hadoop.fs.Path(yol + "/_delta_log")
+        if not gunluk.getFileSystem(s._jsc.hadoopConfiguration()).exists(gunluk):
             yigin.write.format("delta").mode("overwrite").save(yol)
             return
         yigin.createOrReplaceTempView("_yigin")

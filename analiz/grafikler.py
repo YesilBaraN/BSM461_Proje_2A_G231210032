@@ -1,15 +1,11 @@
 # -*- coding: utf-8 -*-
 """Z10 — iki toplu sorunun grafikleri (Şablon 2). Sonuç Parquet'lerini S3'ten okur, PNG'leri kanit/ altına yazar.
 
-Araçlar kapsayıcısında matplotlib YOK. İki yoldan biri (hangisini seçtiyseniz README'ye yazın):
-  a) kalıcı:  araclar/Dockerfile'daki pip satırına  matplotlib==3.9.2  ekleyin →  docker compose build araclar && docker compose up -d
-  b) geçici:  docker compose exec araclar pip install matplotlib      (kapsayıcı yeniden oluşunca gider)
-Sonra:
   docker compose exec araclar python analiz/grafikler.py
 
-Her grafiğin altına rapora BİR CÜMLELİK bulgu yazılır; betik sayıları ekrana basar ki cümleyi sayıyla kurun.
-Bulguyu üreticinin kodundan değil bu çıktıdan yazın.
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı.
+matplotlib araclar/Dockerfile'a eklenmiştir (README: "Bu depoda kitten farklar").
+Betik grafiklerin sayısal çıktısını da ekrana basar; rapordaki bulgu cümleleri bu sayılardandır
+(kanit/grafik-bulgular.txt).
 """
 import os, sys
 sys.path.insert(0, "/kit/araclar")

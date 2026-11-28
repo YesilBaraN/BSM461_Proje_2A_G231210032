@@ -1,0 +1,11 @@
+BAĞIMSIZ DOĞRULAMA — akış (ham tablosundan toplu yeniden hesap ↔ akışın yazdığı ciro ve stok)
+[es1800] ciro: pencere×mağaza 1368 · akış > ham (ÇİFT SAYIM) 0 · olay sayısı eşit 1368 · ciro farklı 0 · tekil 239499 · sayılan 239499
+[es1800] stok: ürün 500 · akış ≠ ham hesabı 0 ürün · toplam mutlak fark 0 adet · eşik(20) altı: ham hesabı 16, akış 16 · kararı değişen ürün 0
+[es540] ciro: pencere×mağaza 1368 · akış > ham (ÇİFT SAYIM) 0 · olay sayısı eşit 258 · ciro farklı 1099 · tekil 239499 · sayılan 231133
+[es540] stok: ürün 500 · akış ≠ ham hesabı 472 ürün · toplam mutlak fark 45266 adet · eşik(20) altı: ham hesabı 16, akış 15 · kararı değişen ürün 1
+[w540] ciro: pencere×mağaza 1166 · akış > ham (ÇİFT SAYIM) 0 · olay sayısı eşit 249 · ciro farklı 908 · tekil 179606 · sayılan 173275
+[w540] stok: ürün 500 · akış ≠ ham hesabı 446 ürün · toplam mutlak fark 35233 adet · eşik(20) altı: ham hesabı 13, akış 14 · kararı değişen ürün 1
+[yb] ciro: pencere×mağaza 852 · akış > ham (ÇİFT SAYIM) 0 · olay sayısı eşit 168 · ciro farklı 672 · tekil 89803 · sayılan 86129
+[yb] stok: ürün 500 · akış ≠ ham hesabı 377 ürün · toplam mutlak fark 22384 adet · eşik(20) altı: ham hesabı 24, akış 26 · kararı değişen ürün 4
+[kd] ciro: pencere×mağaza 741 · akış > ham (ÇİFT SAYIM) 0 · olay sayısı eşit 162 · ciro farklı 568 · tekil 59867 · sayılan 57477
+[kd] stok: ürün 500 · akış ≠ ham hesabı 334 ürün · toplam mutlak fark 15479 adet · eşik(20) altı: ham hesabı 24, akış 19 · kararı değişen ürün 5

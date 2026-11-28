@@ -5,9 +5,9 @@ Spark işleri /kit içinde çalışır ve bu klasör bilgisayarınıza bağlıd�
 deponuzdaki kanit/olcumler.csv dosyasına düşer. spark-submit is/<iş>.py ile çalışan iş bu dosyayı
 `import olcum` ile bulur (betiğin klasörü Python yolundadır).
 
-MAKINE ortam değişkeni: ölçümün alındığı bilgisayar (ör. "Baran-16GB-i5"). Yönerge her ölçümde
-makineyi ister. Örnek:  docker compose exec -e MAKINE=Baran-16GB spark spark-submit is/olcum_bicim.py ...
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı.
+MAKINE ortam değişkeni: ölçümün alındığı bilgisayar (yönerge her ölçümde makineyi ister).
+Örnek:  docker compose exec -e MAKINE=<ad> spark spark-submit is/olcum_bicim.py --sablon satis
+OLCUM_DOSYA ortam değişkeni verilirse satırlar o dosyaya yazılır (deneme koşuları için).
 """
 import csv, datetime, os, time
 

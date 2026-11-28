@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Z7 DENEYLERİ — ikinci yazma, sürüm geçmişi, zaman yolculuğu, yarıda kesme (atomik yazma).
 
-Bütün şablonlarda çalışır (tablo: s3a://tablolar/<şablon>, toplu iş yazmış olmalı).
+Tablo: s3a://tablolar/<şablon> (önce toplu iş yazmış olmalı).
 
   # 1) İkinci yazma + geçmiş + zaman yolculuğu (tek komut):
   docker compose exec spark spark-submit is/delta_deney.py --sablon satis --adim ikinci-yazma
@@ -9,17 +9,14 @@ Bütün şablonlarda çalışır (tablo: s3a://tablolar/<şablon>, toplu iş yaz
   # 2) Yarıda kesme deneyi — İKİ terminal:
   #    a) Önce durumu kaydet:
   docker compose exec spark spark-submit is/delta_deney.py --sablon satis --adim kontrol
-  #    b) Büyük yazmayı başlat ve "YAZIYOR" satırını görünce Ctrl+C (ya da öteki terminalden:
-  #       docker compose exec spark pkill -9 -f delta_deney ):
+  #    b) Büyük yazmayı başlat; "YAZIYOR" satırını görünce öteki terminalden:
+  #       docker compose exec spark pkill -9 -f delta_deney
   docker compose exec spark spark-submit is/delta_deney.py --sablon satis --adim yavas-yaz --bicim delta
   #    c) Tablo bozuldu mu?
   docker compose exec spark spark-submit is/delta_deney.py --sablon satis --adim kontrol
-  #    d) Aynısını çıplak Parquet klasörüyle tekrarlayın:  --bicim parquet   (a–c)
+  #    d) Aynısını çıplak Parquet klasörüyle tekrarlayın: --bicim parquet (ilk çalıştırma yalnız kopyayı oluşturur)
 
-Beklenen (ÖLÇMEDEN yazmayın): Delta'da yarım iş commit olmaz; sürüm ve satır sayısı (a) ile aynı kalır,
-geride yalnızca kimsenin okumadığı yetim Parquet dosyaları kalır. Çıplak Parquet'te `overwrite` önce eski
-dosyaları siler; yarıda kesilince klasör boş ya da eksik kalır, _SUCCESS yoktur.
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı.
+Ölçülen sonuç: kanit/kesme-delta.txt, kanit/kesme-parquet.txt, kanit/delta-gecmis.txt.
 """
 import argparse
 from pyspark.sql import SparkSession, functions as F

@@ -6,15 +6,12 @@
 
 Neden Spark'tan değil buradan? Kitteki Spark'ta MongoDB bağlayıcısı yok; araçlar kapsayıcısında pymongo ve
 DuckDB (S3 eklentisi gömülü) hazır. Toplu sonuç küçük olduğu için (onlarca-yüzlerce satır) bu yol yeterli.
-Akış sonucunu doğrudan Mongo'ya yazmak isterseniz ARASTIRMA.md §7'deki bağlayıcı satırını
-spark-defaults.conf'a ekleyin ve README'de belirtin.
 
-Veri modeli (ÖNERİ — kararı grup verir, gerekçeyi erişim deseni tablosuna dayandırır):
+Veri modeli:
   kategori_ozet   {_id: kategori, satis_adet, iade_adet, ciro, brut_kar, iade_orani}
   magaza_ozet     {_id: magaza_id, sehir, metrekare, gunler: [{gun_no, ciro, gunluk_ort_ciro, ...}]}   ← gömme
 Mağaza panosu tek mağazanın 7 gününü birlikte okur → gömme tek okumada getirir; referans 7 okuma isterdi.
 Yazma idempotent: _id'ye göre replace_one(upsert=True) → betik iki kez çalışsa da belge sayısı değişmez.
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı.
 """
 import csv, datetime, os, sys, time
 

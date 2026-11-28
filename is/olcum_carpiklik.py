@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """Z3 ÖLÇÜMÜ — aday bölüm anahtarlarının dengesi ve tuzlamanın önce/sonra etkisi.
 
-Bütün şablonlarda çalışır:
   docker compose exec -e MAKINE=<ad> spark spark-submit is/olcum_carpiklik.py --sablon satis \
       --adaylar urun_id magaza_id siparis_id --bolum 8 --tuz 8
 
@@ -9,9 +8,8 @@ Her aday anahtar için:
   • farklı değer sayısı, en büyük anahtarın toplamdaki payı (%)
   • 8 bölüme hash ile dağıtınca: en dolu bölüm ÷ ortalama   (1,00 = kusursuz denge)
   • aynı ölçü, anahtara 0..tuz-1 arası rastgele tuz eklenince   (önce / sonra)
-Not: Spark'ın hash'i ile Kafka üreticisinin bölümleyicisi aynı değildir; Kafka konusundaki dengeyi
-ayrıca bölüm başına ofsetle ölçün (ARASTIRMA.md §6, kafka-get-offsets.sh).
-TASLAK: bu ortamda (Docker yok) çalıştırılmadı.
+Spark'ın hash'i ile Kafka üreticisinin bölümleyicisi aynı değildir; Kafka konusundaki denge ayrıca
+bölüm başına ofsetle ölçülmüştür (kanit/kafka-bolum-dengesi.txt).
 """
 import argparse
 from pyspark.sql import SparkSession, functions as F
