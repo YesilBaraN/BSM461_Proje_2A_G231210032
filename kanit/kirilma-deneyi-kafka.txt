@@ -1,0 +1,42 @@
+[19:45:56] B: Kafka durdurma deneyi, etiket=kd, hiz=100, sure=600
+[19:49:26] docker compose stop kafka
+ Container bsm461-kafka  Stopping
+ Container bsm461-kafka  Stopped
+[19:50:28] docker compose start kafka
+ Container bsm461-kafka  Starting
+ Container bsm461-kafka  Started
+[19:51:14] akış işi ÖLMÜŞ → operatör aynı etiketle yeniden başlatıyor
+[19:56:57] üretici çıktısı (son satırlar):
+  55.000 olay gönderildi
+  56.000 olay gönderildi
+  57.000 olay gönderildi
+  58.000 olay gönderildi
+  59.000 olay gönderildi
+✓ toplam 60.000 olay
+gonderilen=60000
+--- akış işi günlüğünden hata satırları (1. çalışma)
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+16:50:33 ERROR MicroBatchExecution: Query [id = f74d76fb-4cf5-436b-a26c-703748b20771, runId = 5b5046eb-22d9-4498-8a6c-508b8cbd9679] terminated with error
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+  [ölçüm] Z8 · ham_gelen_olay = 59979 olay  (tekrar 1) etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 59867 olay  (tekrar 1) etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 112 olay  (tekrar 1) etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · gec_olay = 2979 olay  (tekrar 1) gecikme > 30 s · oran 0.0497 · etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 0.0 / 1798.7 s  (tekrar 1) etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 60000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -133 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 57477 olay  (tekrar 1) etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 2390 olay  (tekrar 1) tekil − sayılan · oran 0.0399 · kayıp sınırınızla karşılaştırın · etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 19 ürün  (tekrar 1) etiket=kd watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 8 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
+[19:59:35] B bitti

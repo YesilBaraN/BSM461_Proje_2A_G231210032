@@ -1,0 +1,5 @@
+NAME             STATUS
+bsm461-araclar   Up 2 minutes
+bsm461-kafka     Up 5 minutes (healthy)
+bsm461-s3        Up 3 minutes (healthy)
+bsm461-spark     Up 2 minutes

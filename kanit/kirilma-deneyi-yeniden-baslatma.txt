@@ -1,0 +1,17 @@
+[19:26:51] A: yeniden başlatma deneyi, etiket=yb, hiz=100, sure=900
+[19:32:51] akış işi kill -9 ile öldürülüyor (üretici çalışmaya devam ediyor)
+[19:33:36] aynı etiketle (aynı checkpoint) yeniden başlatılıyor
+[19:42:53] üretici bitti, gonderilen=90000
+  [ölçüm] Z8 · ham_gelen_olay = 89970 olay  (tekrar 1) etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 89803 olay  (tekrar 1) etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 167 olay  (tekrar 1) etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · gec_olay = 4521 olay  (tekrar 1) gecikme > 30 s · oran 0.0503 · etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 39.4 / 1799.6 s  (tekrar 1) etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 90000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -197 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 86129 olay  (tekrar 1) etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 3674 olay  (tekrar 1) tekil − sayılan · oran 0.0409 · kayıp sınırınızla karşılaştırın · etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 26 ürün  (tekrar 1) etiket=yb watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 17 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
+[19:45:56] A bitti

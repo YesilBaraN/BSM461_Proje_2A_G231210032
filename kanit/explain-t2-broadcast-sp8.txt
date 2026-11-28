@@ -1,0 +1,109 @@
+== Physical Plan ==
+AdaptiveSparkPlan (17)
++- Project (16)
+   +- Project (15)
+      +- HashAggregate (14)
+         +- Exchange (13)
+            +- HashAggregate (12)
+               +- HashAggregate (11)
+                  +- Exchange (10)
+                     +- HashAggregate (9)
+                        +- Project (8)
+                           +- BroadcastHashJoin Inner BuildRight (7)
+                              :- Project (3)
+                              :  +- Filter (2)
+                              :     +- Scan parquet  (1)
+                              +- BroadcastExchange (6)
+                                 +- Filter (5)
+                                    +- Scan csv  (4)
+
+
+(1) Scan parquet 
+Output [5]: [magaza_id#2250, tur#2254, tr_ts#2257, tutar#2258, tarih#2255]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PushedFilters: [IsNotNull(tur), EqualTo(tur,satis), IsNotNull(magaza_id)]
+ReadSchema: struct<magaza_id:int,tur:string,tr_ts:timestamp,tutar:double>
+
+(2) Filter
+Input [5]: [magaza_id#2250, tur#2254, tr_ts#2257, tutar#2258, tarih#2255]
+Condition : ((isnotnull(tur#2254) AND (tur#2254 = satis)) AND isnotnull(magaza_id#2250))
+
+(3) Project
+Output [4]: [magaza_id#2250, tarih#2255, tr_ts#2257, tutar#2258]
+Input [5]: [magaza_id#2250, tur#2254, tr_ts#2257, tutar#2258, tarih#2255]
+
+(4) Scan csv 
+Output [3]: [magaza_id#2278, sehir#2279, metrekare#2280]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/magazalar.csv]
+PushedFilters: [IsNotNull(magaza_id)]
+ReadSchema: struct<magaza_id:int,sehir:string,metrekare:int>
+
+(5) Filter
+Input [3]: [magaza_id#2278, sehir#2279, metrekare#2280]
+Condition : isnotnull(magaza_id#2278)
+
+(6) BroadcastExchange
+Input [3]: [magaza_id#2278, sehir#2279, metrekare#2280]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=665]
+
+(7) BroadcastHashJoin
+Left keys [1]: [magaza_id#2250]
+Right keys [1]: [magaza_id#2278]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [6]: [magaza_id#2250, tarih#2255, tutar#2258, sehir#2279, metrekare#2280, (((dayofweek(cast(tr_ts#2257 as date)) + 5) % 7) + 1) AS gun_no#2348]
+Input [7]: [magaza_id#2250, tarih#2255, tr_ts#2257, tutar#2258, magaza_id#2278, sehir#2279, metrekare#2280]
+
+(9) HashAggregate
+Input [6]: [magaza_id#2250, tarih#2255, tutar#2258, sehir#2279, metrekare#2280, gun_no#2348]
+Keys [5]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, tarih#2255]
+Functions [1]: [partial_sum(tutar#2258)]
+Aggregate Attributes [1]: [sum(tutar#2258)#2377]
+Results [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, tarih#2255, sum#2567]
+
+(10) Exchange
+Input [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, tarih#2255, sum#2567]
+Arguments: hashpartitioning(magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, tarih#2255, 8), ENSURE_REQUIREMENTS, [plan_id=670]
+
+(11) HashAggregate
+Input [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, tarih#2255, sum#2567]
+Keys [5]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, tarih#2255]
+Functions [1]: [merge_sum(tutar#2258)]
+Aggregate Attributes [1]: [sum(tutar#2258)#2377]
+Results [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, tarih#2255, sum#2567]
+
+(12) HashAggregate
+Input [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, tarih#2255, sum#2567]
+Keys [4]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348]
+Functions [2]: [merge_sum(tutar#2258), partial_count(distinct tarih#2255)]
+Aggregate Attributes [2]: [sum(tutar#2258)#2377, count(tarih#2255)#2380L]
+Results [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, sum#2567, count#2570L]
+
+(13) Exchange
+Input [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, sum#2567, count#2570L]
+Arguments: hashpartitioning(magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, 8), ENSURE_REQUIREMENTS, [plan_id=674]
+
+(14) HashAggregate
+Input [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, sum#2567, count#2570L]
+Keys [4]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348]
+Functions [2]: [sum(tutar#2258), count(distinct tarih#2255)]
+Aggregate Attributes [2]: [sum(tutar#2258)#2377, count(tarih#2255)#2380L]
+Results [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, round(sum(tutar#2258)#2377, 2) AS ciro#2378, count(tarih#2255)#2380L AS gun_sayisi#2379L]
+
+(15) Project
+Output [7]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, ciro#2378, gun_sayisi#2379L, round((ciro#2378 / cast(gun_sayisi#2379L as double)), 2) AS gunluk_ort_ciro#2387]
+Input [6]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, ciro#2378, gun_sayisi#2379L]
+
+(16) Project
+Output [8]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, ciro#2378, gun_sayisi#2379L, gunluk_ort_ciro#2387, round((gunluk_ort_ciro#2387 / cast(metrekare#2280 as double)), 2) AS m2_basina_gunluk_ciro#2395]
+Input [7]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, ciro#2378, gun_sayisi#2379L, gunluk_ort_ciro#2387]
+
+(17) AdaptiveSparkPlan
+Output [8]: [magaza_id#2250, sehir#2279, metrekare#2280, gun_no#2348, ciro#2378, gun_sayisi#2379L, gunluk_ort_ciro#2387, m2_basina_gunluk_ciro#2395]
+Arguments: isFinalPlan=false
+
+

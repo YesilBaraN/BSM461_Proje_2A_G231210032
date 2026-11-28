@@ -1,0 +1,56 @@
+[19:59:35] C: tepe yük deneyi, etiket=tepe, hiz=2000, sure=300
+[20:05:44] üretici bitti, gonderilen=600000
+--- lag örnekleri (saniye, kafka, islenen, lag)
+    0 s  kafka=535048  islenen=535048  lag=0
+   15 s  kafka=567111  islenen=543068  lag=24043
+   30 s  kafka=595160  islenen=581132  lag=14028
+   45 s  kafka=625216  islenen=621212  lag=4004
+   60 s  kafka=653282  islenen=639248  lag=14034
+   75 s  kafka=683339  islenen=679329  lag=4010
+   90 s  kafka=713387  islenen=699361  lag=14026
+  105 s  kafka=741456  islenen=717396  lag=24060
+  120 s  kafka=771520  islenen=757493  lag=14027
+  135 s  kafka=799568  islenen=795558  lag=4010
+  150 s  kafka=829641  islenen=815608  lag=14033
+  165 s  kafka=857703  islenen=853693  lag=4010
+  180 s  kafka=887771  islenen=873734  lag=14037
+  195 s  kafka=917834  islenen=893780  lag=24054
+  210 s  kafka=945904  islenen=931867  lag=14037
+  225 s  kafka=975958  islenen=971952  lag=4006
+  240 s  kafka=1005984  islenen=989987  lag=15997
+  255 s  kafka=1034064  islenen=1030056  lag=4008
+  270 s  kafka=1064130  islenen=1050094  lag=14036
+  285 s  kafka=1092166  islenen=1088162  lag=4004
+  300 s  kafka=1122225  islenen=1108191  lag=14034
+  315 s  kafka=1136250  islenen=1136250  lag=0
+  330 s  kafka=1136250  islenen=1136250  lag=0
+  345 s  kafka=1136250  islenen=1136250  lag=0
+  360 s  kafka=1136250  islenen=1136250  lag=0
+  375 s  kafka=1136250  islenen=1136250  lag=0
+  390 s  kafka=1136250  islenen=1136250  lag=0
+  405 s  kafka=1136250  islenen=1136250  lag=0
+  420 s  kafka=1136250  islenen=1136250  lag=0
+  435 s  kafka=1136250  islenen=1136250  lag=0
+  450 s  kafka=1136250  islenen=1136250  lag=0
+  465 s  kafka=1136250  islenen=1136250  lag=0
+  480 s  kafka=1136250  islenen=1136250  lag=0
+  495 s  kafka=1136250  islenen=1136250  lag=0
+  510 s  kafka=1136250  islenen=1136250  lag=0
+  525 s  kafka=1136250  islenen=1136250  lag=0
+  540 s  kafka=1136250  islenen=1136250  lag=0
+  555 s  kafka=1136250  islenen=1136250  lag=0
+  570 s  kafka=1136250  islenen=1136250  lag=0
+  585 s  kafka=1136250  islenen=1136250  lag=0
+  [ölçüm] Z8 · ham_gelen_olay = 599983 olay  (tekrar 1) etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 598785 olay  (tekrar 1) etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 1198 olay  (tekrar 1) etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · gec_olay = 30260 olay  (tekrar 1) gecikme > 30 s · oran 0.0504 · etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 43.7 / 1800.0 s  (tekrar 1) etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 600000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -1215 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 574796 olay  (tekrar 1) etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 23989 olay  (tekrar 1) tekil − sayılan · oran 0.0401 · kayıp sınırınızla karşılaştırın · etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 5 ürün  (tekrar 1) etiket=tepe watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 4 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
+[20:12:54] C bitti

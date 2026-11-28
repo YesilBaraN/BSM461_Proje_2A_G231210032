@@ -1,0 +1,193 @@
+tarih,bilesen,olcum,deger,birim,tekrar,veri_boyutu,makine,komut_veya_not
+2026-11-21T15:04:21,Z2,json_toplam_boyut,461685642,bayt,1,3000000 satır,BARAN-16GB,s3a://ham/satis/
+2026-11-21T15:04:21,Z4,json_dosya_sayisi,14,dosya,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:04:21,Z1,olay_basina_json_bayt,153.9,bayt/olay,1,3000000 satır,BARAN-16GB,toplam bayt ÷ satır (satır sonu dahil)
+2026-11-21T15:04:30,Z2,sorgu_suresi_json,2.85,s,3,3000000 satır,BARAN-16GB,"groupBy(urun_id).count · en kötü 3.75 · [3.75, 2.64, 2.16]"
+2026-11-21T15:04:36,Z2,parquet_snappy_boyut,55675986,bayt,1,3000000 satır,BARAN-16GB,oran 0.121 (÷ JSON)
+2026-11-21T15:04:36,Z2,parquet_snappy_yazma_suresi,5.37,s,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:04:36,Z4,parquet_snappy_dosya_sayisi,15,dosya,1,3000000 satır,BARAN-16GB,ortalama 3.71 MB/dosya (_SUCCESS dahil)
+2026-11-21T15:04:37,Z2,sorgu_suresi_parquet_snappy,0.43,s,3,3000000 satır,BARAN-16GB,"en kötü 0.62 · [0.62, 0.37, 0.31]"
+2026-11-21T15:04:41,Z2,parquet_zstd_boyut,29628086,bayt,1,3000000 satır,BARAN-16GB,oran 0.064 (÷ JSON)
+2026-11-21T15:04:41,Z2,parquet_zstd_yazma_suresi,3.34,s,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:04:41,Z4,parquet_zstd_dosya_sayisi,15,dosya,1,3000000 satır,BARAN-16GB,ortalama 1.98 MB/dosya (_SUCCESS dahil)
+2026-11-21T15:04:41,Z2,sorgu_suresi_parquet_zstd,0.23,s,3,3000000 satır,BARAN-16GB,"en kötü 0.25 · [0.25, 0.23, 0.21]"
+2026-11-21T15:04:46,Z2,parquet_gzip_boyut,33988695,bayt,1,3000000 satır,BARAN-16GB,oran 0.074 (÷ JSON)
+2026-11-21T15:04:46,Z2,parquet_gzip_yazma_suresi,4.01,s,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:04:46,Z4,parquet_gzip_dosya_sayisi,15,dosya,1,3000000 satır,BARAN-16GB,ortalama 2.27 MB/dosya (_SUCCESS dahil)
+2026-11-21T15:04:46,Z2,sorgu_suresi_parquet_gzip,0.25,s,3,3000000 satır,BARAN-16GB,"en kötü 0.26 · [0.26, 0.25, 0.24]"
+2026-11-21T15:05:06,Z3,urun_id_farkli_deger,500,adet,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:05:06,Z3,urun_id_en_buyuk_anahtar_payi,21.63,%,1,3000000 satır,BARAN-16GB,"ilk üç: [(1, 648791), (2, 290773), (3, 183669)]"
+2026-11-21T15:05:07,Z3,urun_id_en_dolu_bolum_bolu_ortalama,2.27,kat,1,3000000 satır,BARAN-16GB,"8 bölüm, tuzsuz"
+2026-11-21T15:05:07,Z3,urun_id_tuzlu_en_dolu_bolum_bolu_ortalama,1.45,kat,1,3000000 satır,BARAN-16GB,"8 bölüm, tuz 0..7"
+2026-11-21T15:05:07,Z3,magaza_id_farkli_deger,20,adet,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:05:07,Z3,magaza_id_en_buyuk_anahtar_payi,10.72,%,1,3000000 satır,BARAN-16GB,"ilk üç: [(1, 321610), (6, 321278), (2, 214568)]"
+2026-11-21T15:05:08,Z3,magaza_id_en_dolu_bolum_bolu_ortalama,2.0,kat,1,3000000 satır,BARAN-16GB,"8 bölüm, tuzsuz"
+2026-11-21T15:05:08,Z3,magaza_id_tuzlu_en_dolu_bolum_bolu_ortalama,1.39,kat,1,3000000 satır,BARAN-16GB,"8 bölüm, tuz 0..7"
+2026-11-21T15:05:12,Z3,siparis_id_farkli_deger,2993058,adet,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:05:12,Z3,siparis_id_en_buyuk_anahtar_payi,0.0,%,1,3000000 satır,BARAN-16GB,"ilk üç: [('S000003317', 2), ('S000002231', 2), ('S000002029', 2)]"
+2026-11-21T15:05:13,Z3,siparis_id_en_dolu_bolum_bolu_ortalama,1.0,kat,1,3000000 satır,BARAN-16GB,"8 bölüm, tuzsuz"
+2026-11-21T15:05:13,Z3,siparis_id_tuzlu_en_dolu_bolum_bolu_ortalama,1.0,kat,1,3000000 satır,BARAN-16GB,"8 bölüm, tuz 0..7"
+2026-11-21T15:07:03,Z5,sorgu_suresi_t1_sortmerge-sp8,3.54,s,3,3000000 satır,BARAN-16GB,"en kötü 5.81 · [5.81, 2.43, 2.38]"
+2026-11-21T15:07:09,Z5,sorgu_suresi_t2_sortmerge-sp8,2.1,s,3,3000000 satır,BARAN-16GB,"en kötü 2.47 · [2.47, 1.73, 2.11]"
+2026-11-21T15:07:46,Z5,sorgu_suresi_t1_broadcast-sp2,2.61,s,3,3000000 satır,BARAN-16GB,"en kötü 4.29 · [4.29, 1.87, 1.68]"
+2026-11-21T15:07:51,Z5,sorgu_suresi_t2_broadcast-sp2,1.66,s,3,3000000 satır,BARAN-16GB,"en kötü 2.13 · [2.13, 1.55, 1.31]"
+2026-11-21T15:08:22,Z5,sorgu_suresi_t1_broadcast-sp8,2.28,s,3,3000000 satır,BARAN-16GB,"en kötü 3.46 · [3.46, 1.87, 1.52]"
+2026-11-21T15:08:27,Z5,sorgu_suresi_t2_broadcast-sp8,1.81,s,3,3000000 satır,BARAN-16GB,"en kötü 1.96 · [1.76, 1.71, 1.96]"
+2026-11-21T15:09:03,Z5,sorgu_suresi_t1_broadcast-sp64,2.91,s,3,3000000 satır,BARAN-16GB,"en kötü 4.81 · [4.81, 2.15, 1.77]"
+2026-11-21T15:09:09,Z5,sorgu_suresi_t2_broadcast-sp64,1.78,s,3,3000000 satır,BARAN-16GB,"en kötü 2.02 · [2.02, 1.73, 1.6]"
+2026-11-21T15:09:44,Z5,sorgu_suresi_t1_broadcast-sp200,2.49,s,3,3000000 satır,BARAN-16GB,"en kötü 3.69 · [3.69, 1.75, 2.03]"
+2026-11-21T15:09:50,Z5,sorgu_suresi_t2_broadcast-sp200,1.93,s,3,3000000 satır,BARAN-16GB,"en kötü 2.19 · [2.19, 1.84, 1.77]"
+2026-11-21T15:10:39,Z6,mongo_tek_magaza_haftalik_ozet_p99,0.67,ms,1000,8 kategori / 20 mağaza,BARAN-16GB,"p50 0.285 ms · aynı makineden, ağ gecikmesi yok — üretimi temsil etmez, raporda belirtin"
+2026-11-21T15:10:40,Z6,mongo_kategori_siralamasi_ciroya_gore_p99,0.953,ms,1000,8 kategori / 20 mağaza,BARAN-16GB,"p50 0.324 ms · aynı makineden, ağ gecikmesi yok — üretimi temsil etmez, raporda belirtin"
+2026-11-21T15:12:19,Z10,ham_satir,3000000,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,tekrar_eden_satir,5940,satır,1,3000000 satır,BARAN-16GB,toplam − farklı satır
+2026-11-21T15:12:19,Z10,eksik_alan_olay_zamani,0,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,bos_deger_olay_zamani,0,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,eksik_alan_siparis_id,499,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,bos_deger_siparis_id,504,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,eksik_alan_magaza_id,485,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,bos_deger_magaza_id,491,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,eksik_alan_urun_id,529,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,bos_deger_urun_id,485,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,eksik_alan_adet,475,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,bos_deger_adet,491,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,eksik_alan_birim_fiyat,517,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,bos_deger_birim_fiyat,491,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,eksik_alan_tur,510,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:19,Z10,bos_deger_tur,509,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:48,Z10,temiz_satir,2988082,satır,1,3000000 satır,BARAN-16GB,
+2026-11-21T15:12:48,Z10,karantina_satir,5986,satır,1,3000000 satır,BARAN-16GB,"eksik/boş/geçersiz; atılmadı, ayrıldı"
+2026-11-21T15:12:48,Z4,delta_satis_dosya_sayisi,113,dosya,1,3000000 satır,BARAN-16GB,117114742 bayt · _delta_log dahil · ort 1.04 MB
+2026-11-21T15:12:56,Z5,sorgu_suresi_t1_broadcast-sp8,2.24,s,3,3000000 satır,BARAN-16GB,"en kötü 2.91 · [2.91, 2.04, 1.77]"
+2026-11-21T15:13:02,Z5,sorgu_suresi_t2_broadcast-sp8,1.79,s,3,3000000 satır,BARAN-16GB,"en kötü 2.39 · [2.39, 1.59, 1.39]"
+2026-11-21T15:13:44,Z7,ikinci_yazma_oncesi_satir,2988082,satır,1,,BARAN-16GB,sürüm 0
+2026-11-21T15:13:44,Z7,ikinci_yazma_sonrasi_satir,2714822,satır,1,,BARAN-16GB,DELETE tarih=2026-11-07
+2026-11-21T15:13:44,Z7,zaman_yolculugu_eski_surum_satir,2988082,satır,1,,BARAN-16GB,versionAsOf 0; n0 ile eşit olmalı
+2026-11-21T15:16:41,Z3,kafka_bolum_mesaj_sayisi,"5483/9985/8580",mesaj,1,24000 olay (200/s x 120 s),BARAN-16GB,"kafka-get-offsets.sh satislar · 3 bölüm · anahtar urun_id · toplam 24048 (48 üretici tekrarı) · kanit/kafka-bolum-dengesi.txt"
+2026-11-21T15:16:41,Z3,kafka_en_dolu_bolum_bolu_ortalama,1.25,kat,1,24000 olay (200/s x 120 s),BARAN-16GB,"9985 / (24048/3) · Spark hash'iyle aynı olmayabilir; Kafka murmur2"
+2026-11-21T15:52:08,Z8,ham_gelen_olay,179948,olay,1,,BARAN-16GB,etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:08,Z8,tekil_olay,179606,olay,1,,BARAN-16GB,etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:08,Z8,tekrar_eden_olay,342,olay,1,,BARAN-16GB,etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:08,Z8,gec_olay,9123,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0507 · etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:08,Z8,gecikme_p50_p95_enb,0.0 / 54.5 / 1799.9,s,1,,BARAN-16GB,etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:08,Z8,uretici_gonderilen,180000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T15:52:08,Z8,tekil_eksi_gonderilen,-394,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T15:52:12,Z8,pencerede_sayilan_olay,172092,olay,1,,BARAN-16GB,etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:12,Z8,sayima_girmeyen_olay,7514,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.0418 · kayıp sınırınızla karşılaştırın · etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:16,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:17,Z8,stok_kritik_urun,14,ürün,1,,BARAN-16GB,etiket=kart watermark=300s pencere=60s
+2026-11-21T15:52:18,Z8,stok_negatif_urun,11,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-21T16:25:41,Z8,ham_gelen_olay,179991,olay,1,,BARAN-16GB,etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:41,Z8,tekil_olay,179615,olay,1,,BARAN-16GB,etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:41,Z8,tekrar_eden_olay,376,olay,1,,BARAN-16GB,etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:41,Z8,gec_olay,54305,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.3017 · etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:41,Z8,gecikme_p50_p95_enb,0.0 / 1510.0 / 1800.0,s,1,,BARAN-16GB,etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:41,Z8,uretici_gonderilen,180000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T16:25:41,Z8,tekil_eksi_gonderilen,-385,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T16:25:42,Z8,pencerede_sayilan_olay,135156,olay,1,,BARAN-16GB,etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:42,Z8,sayima_girmeyen_olay,44459,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.2475 · kayıp sınırınızla karşılaştırın · etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:44,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:44,Z8,stok_kritik_urun,23,ürün,1,,BARAN-16GB,etiket=gec030 watermark=300s pencere=60s
+2026-11-21T16:25:44,Z8,stok_negatif_urun,15,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-21T16:45:51,Z8,ham_gelen_olay,89970,olay,1,,BARAN-16GB,etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:51,Z8,tekil_olay,89803,olay,1,,BARAN-16GB,etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:51,Z8,tekrar_eden_olay,167,olay,1,,BARAN-16GB,etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:51,Z8,gec_olay,4521,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0503 · etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:51,Z8,gecikme_p50_p95_enb,0.0 / 39.4 / 1799.6,s,1,,BARAN-16GB,etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:51,Z8,uretici_gonderilen,90000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T16:45:51,Z8,tekil_eksi_gonderilen,-197,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T16:45:53,Z8,pencerede_sayilan_olay,86129,olay,1,,BARAN-16GB,etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:53,Z8,sayima_girmeyen_olay,3674,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.0409 · kayıp sınırınızla karşılaştırın · etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:54,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:55,Z8,stok_kritik_urun,26,ürün,1,,BARAN-16GB,etiket=yb watermark=300s pencere=60s
+2026-11-21T16:45:55,Z8,stok_negatif_urun,17,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-21T16:59:30,Z8,ham_gelen_olay,59979,olay,1,,BARAN-16GB,etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:30,Z8,tekil_olay,59867,olay,1,,BARAN-16GB,etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:30,Z8,tekrar_eden_olay,112,olay,1,,BARAN-16GB,etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:30,Z8,gec_olay,2979,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0497 · etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:30,Z8,gecikme_p50_p95_enb,0.0 / 0.0 / 1798.7,s,1,,BARAN-16GB,etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:30,Z8,uretici_gonderilen,60000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T16:59:30,Z8,tekil_eksi_gonderilen,-133,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T16:59:32,Z8,pencerede_sayilan_olay,57477,olay,1,,BARAN-16GB,etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:32,Z8,sayima_girmeyen_olay,2390,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.0399 · kayıp sınırınızla karşılaştırın · etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:34,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:34,Z8,stok_kritik_urun,19,ürün,1,,BARAN-16GB,etiket=kd watermark=300s pencere=60s
+2026-11-21T16:59:35,Z8,stok_negatif_urun,8,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-21T17:12:50,Z8,ham_gelen_olay,599983,olay,1,,BARAN-16GB,etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:50,Z8,tekil_olay,598785,olay,1,,BARAN-16GB,etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:50,Z8,tekrar_eden_olay,1198,olay,1,,BARAN-16GB,etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:50,Z8,gec_olay,30260,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0504 · etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:50,Z8,gecikme_p50_p95_enb,0.0 / 43.7 / 1800.0,s,1,,BARAN-16GB,etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:50,Z8,uretici_gonderilen,600000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T17:12:50,Z8,tekil_eksi_gonderilen,-1215,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T17:12:52,Z8,pencerede_sayilan_olay,574796,olay,1,,BARAN-16GB,etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:52,Z8,sayima_girmeyen_olay,23989,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.0401 · kayıp sınırınızla karşılaştırın · etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:53,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:53,Z8,stok_kritik_urun,5,ürün,1,,BARAN-16GB,etiket=tepe watermark=300s pencere=60s
+2026-11-21T17:12:54,Z8,stok_negatif_urun,4,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-21T17:28:34,Z8,ham_gelen_olay,1399550,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:34,Z8,tekil_olay,1396766,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:34,Z8,tekrar_eden_olay,2784,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:34,Z8,gec_olay,70103,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0501 · etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:34,Z8,gecikme_p50_p95_enb,0.0 / 32.7 / 1800.0,s,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:34,Z8,uretici_gonderilen,1440000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T17:28:34,Z8,tekil_eksi_gonderilen,-43234,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T17:28:35,Z8,pencerede_sayilan_olay,1163263,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:35,Z8,sayima_girmeyen_olay,233503,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.1672 · kayıp sınırınızla karşılaştırın · etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:37,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:37,Z8,stok_kritik_urun,0,ürün,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:28:37,Z8,stok_negatif_urun,0,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-21T17:36:21,Z8,ham_gelen_olay,1440001,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:21,Z8,tekil_olay,1437137,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:21,Z8,tekrar_eden_olay,2864,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:22,Z8,gec_olay,72179,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0501 · etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:22,Z8,gecikme_p50_p95_enb,0.0 / 33.9 / 1800.0,s,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:22,Z8,uretici_gonderilen,1440000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T17:36:22,Z8,tekil_eksi_gonderilen,-2863,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T17:36:24,Z8,pencerede_sayilan_olay,1266550,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:24,Z8,sayima_girmeyen_olay,170587,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.1187 · kayıp sınırınızla karşılaştırın · etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:25,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:26,Z8,stok_kritik_urun,0,ürün,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:36:26,Z8,stok_negatif_urun,0,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-21T17:43:47,Z8,ham_gelen_olay,1440001,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:47,Z8,tekil_olay,1437137,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:47,Z8,tekrar_eden_olay,2864,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:47,Z8,gec_olay,72179,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0501 · etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:47,Z8,gecikme_p50_p95_enb,0.0 / 33.9 / 1800.0,s,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:48,Z8,uretici_gonderilen,1440000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T17:43:48,Z8,tekil_eksi_gonderilen,-2863,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T17:43:50,Z8,pencerede_sayilan_olay,1381306,olay,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:50,Z8,sayima_girmeyen_olay,55831,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.0388 · kayıp sınırınızla karşılaştırın · etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:51,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:52,Z8,stok_kritik_urun,0,ürün,1,,BARAN-16GB,etiket=tepe6k watermark=300s pencere=60s
+2026-11-21T17:43:52,Z8,stok_negatif_urun,0,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-21T17:44:27,Z7,kontrol_delta_satir,2714822,satır,1,,BARAN-16GB,sürüm 1 · 114 dosya (yetim dosyalar dahil)
+2026-11-21T17:44:27,Z7,kontrol_ciplak_parquet_satir,OKUNAMADI,-,1,,BARAN-16GB,AnalysisException
+2026-11-21T17:45:08,Z7,kontrol_delta_satir,2714822,satır,1,,BARAN-16GB,sürüm 1 · 139 dosya (yetim dosyalar dahil)
+2026-11-21T17:45:08,Z7,kontrol_ciplak_parquet_satir,OKUNAMADI,-,1,,BARAN-16GB,AnalysisException
+2026-11-21T17:45:50,Z7,kontrol_delta_satir,2714822,satır,1,,BARAN-16GB,sürüm 1 · 139 dosya (yetim dosyalar dahil)
+2026-11-21T17:45:51,Z7,kontrol_ciplak_parquet_satir,2714822,satır,1,,BARAN-16GB,13 dosya
+2026-11-21T17:46:35,Z7,kontrol_delta_satir,2714822,satır,1,,BARAN-16GB,sürüm 1 · 139 dosya (yetim dosyalar dahil)
+2026-11-21T17:46:35,Z7,kontrol_ciplak_parquet_satir,OKUNAMADI,-,1,,BARAN-16GB,AnalysisException
+2026-11-21T20:35:29,Z8,ham_gelen_olay,179948,olay,1,,BARAN-16GB,etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:29,Z8,tekil_olay,179606,olay,1,,BARAN-16GB,etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:29,Z8,tekrar_eden_olay,342,olay,1,,BARAN-16GB,etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:29,Z8,gec_olay,9123,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0507 · etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:29,Z8,gecikme_p50_p95_enb,0.0 / 53.1 / 1799.9,s,1,,BARAN-16GB,etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:29,Z8,uretici_gonderilen,180000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-11-21T20:35:29,Z8,tekil_eksi_gonderilen,-394,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-11-21T20:35:31,Z8,pencerede_sayilan_olay,173275,olay,1,,BARAN-16GB,etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:31,Z8,sayima_girmeyen_olay,6331,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.0352 · kayıp sınırınızla karşılaştırın · etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:32,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:33,Z8,stok_kritik_urun,14,ürün,1,,BARAN-16GB,etiket=w540 watermark=540s pencere=60s
+2026-11-21T20:35:33,Z8,stok_negatif_urun,11,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-11-22T13:49:11,Z4,optimize_once_dosya_sayisi,104,dosya,1,3000000 satır (kopya),BARAN-16GB,112721172 bayt · ort 1.08 MB
+2026-11-22T13:49:15,Z5,optimize_once_sorgu_sayim_urun,1.42,s,3,3000000 satır (kopya),BARAN-16GB,"en kötü 1.82 · [1.82, 1.27, 1.18]"
+2026-11-22T13:49:21,Z5,optimize_once_sorgu_ciro_magaza_gun,2.15,s,3,3000000 satır (kopya),BARAN-16GB,"en kötü 2.55 · [2.55, 1.92, 1.98]"
+2026-11-22T13:49:29,Z4,optimize_suresi,7.13,s,1,3000000 satır (kopya),BARAN-16GB,"metrikler: Row(numFilesAdded=13, numFilesRemoved=104, filesAdded=Row(min=6389695, max=11846824, avg=8066384.153846154, totalFiles=13, totalSize=104862994), filesRemoved=Row(min=846612, max=1614380, avg=1083857.423076923, totalFiles=104, totalSize=112721172), partitionsOptimized=13, zOrderStats=None, clusteringStats=None, numBatches=13, totalConsideredFiles=104, totalFilesSkipped=0, preserveInsertionOrder=False, numFilesSkippedToReduceWriteAmplification=0, numBytesSkippedToReduceWriteAmplification=0, startTimeMs=1795355368998, endTimeMs=0, totalClusterParallelism=12, totalScheduledTasks=0, autoCompactParallelismStats=None, deletionVectorStats=None, numTableColumns=11, numTableColumnsWithStats=11)"
+2026-11-22T13:49:30,Z4,optimize_sonra_dosya_sayisi,13,dosya,1,3000000 satır (kopya),BARAN-16GB,104862994 bayt · ort 8.07 MB
+2026-11-22T13:49:31,Z5,optimize_sonra_sorgu_sayim_urun,0.46,s,3,3000000 satır (kopya),BARAN-16GB,"en kötü 0.51 · [0.51, 0.44, 0.44]"
+2026-11-22T13:49:33,Z5,optimize_sonra_sorgu_ciro_magaza_gun,0.55,s,3,3000000 satır (kopya),BARAN-16GB,"en kötü 0.65 · [0.65, 0.51, 0.49]"
+2026-11-22T13:50:23,Z4,optimize_kontrol_asil_dosya_sayisi,104,dosya,1,"3000000 satır (asıl tablo, optimize edilmemiş)",BARAN-16GB,106379139 bayt · ort 1.02 MB
+2026-11-22T13:50:29,Z5,optimize_kontrol_asil_sorgu_sayim_urun,2.12,s,3,"3000000 satır (asıl tablo, optimize edilmemiş)",BARAN-16GB,"en kötü 2.75 · [2.75, 1.95, 1.65]"
+2026-11-22T13:50:36,Z5,optimize_kontrol_asil_sorgu_ciro_magaza_gun,2.26,s,3,"3000000 satır (asıl tablo, optimize edilmemiş)",BARAN-16GB,"en kötü 3.05 · [3.05, 2.24, 1.5]"

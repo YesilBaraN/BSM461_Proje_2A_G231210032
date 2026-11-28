@@ -1,0 +1,54 @@
+[20:13:21] C2: tepe yük 2. deney, etiket=tepe6k, hiz=6000, sure=240
+[20:18:41] üretici bitti, gonderilen=1440000
+--- lag örnekleri (saniye, kafka, islenen, lag)
+    0 s  kafka=1142268  islenen=1136250  lag=6018
+   15 s  kafka=1226418  islenen=1184340  lag=42078
+   30 s  kafka=1310584  islenen=1294375  lag=16209
+   45 s  kafka=1388741  islenen=1352677  lag=36064
+   60 s  kafka=1472935  islenen=1406788  lag=66147
+   75 s  kafka=1557129  islenen=1515679  lag=41450
+   90 s  kafka=1641272  islenen=1575158  lag=66114
+  105 s  kafka=1725430  islenen=1683355  lag=42075
+  120 s  kafka=1809600  islenen=1743468  lag=66132
+  135 s  kafka=1893756  islenen=1851678  lag=42078
+  150 s  kafka=1977926  islenen=1905778  lag=72148
+  165 s  kafka=2056082  islenen=2020006  lag=36076
+  180 s  kafka=2140255  islenen=2074124  lag=66131
+  195 s  kafka=2224424  islenen=2182323  lag=42101
+  210 s  kafka=2308587  islenen=2236777  lag=71810
+  225 s  kafka=2386741  islenen=2350674  lag=36067
+  240 s  kafka=2470901  islenen=2404776  lag=66125
+  255 s  kafka=2555072  islenen=2458883  lag=96189
+  270 s  kafka=2579122  islenen=2538589  lag=40533
+  285 s  kafka=2579122  islenen=2538589  lag=40533
+  300 s  kafka=2579122  islenen=2538589  lag=40533
+  315 s  kafka=2579122  islenen=2538589  lag=40533
+  330 s  kafka=2579122  islenen=2538589  lag=40533
+  345 s  kafka=2579122  islenen=2538589  lag=40533
+  360 s  kafka=2579122  islenen=2538589  lag=40533
+  375 s  kafka=2579122  islenen=2538589  lag=40533
+  390 s  kafka=2579122  islenen=2538589  lag=40533
+  405 s  kafka=2579122  islenen=2538589  lag=40533
+  420 s  kafka=2579122  islenen=2538589  lag=40533
+  435 s  kafka=2579122  islenen=2538589  lag=40533
+  450 s  kafka=2579122  islenen=2538589  lag=40533
+  465 s  kafka=2579122  islenen=2538589  lag=40533
+  480 s  kafka=2579122  islenen=2538589  lag=40533
+  495 s  kafka=2579122  islenen=2538589  lag=40533
+  510 s  kafka=2579122  islenen=2538589  lag=40533
+  525 s  kafka=2579122  islenen=2538589  lag=40533
+--- akış günlüğünde hata var mı
+14
+  [ölçüm] Z8 · ham_gelen_olay = 1399550 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 1396766 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 2784 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · gec_olay = 70103 olay  (tekrar 1) gecikme > 30 s · oran 0.0501 · etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 32.7 / 1800.0 s  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 1440000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -43234 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 1163263 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 233503 olay  (tekrar 1) tekil − sayılan · oran 0.1672 · kayıp sınırınızla karşılaştırın · etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 0 ürün  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 0 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
+[20:28:38] C2 bitti

@@ -1,0 +1,140 @@
+>>> 18:03:29 docker compose exec -T araclar python araclar/uretici.py --grup G231210032 --sablon satis --toplu 3000000 --gun 14
+  s3://ham/satis/ altındaki eski 14 dosya silindi (üstüne eklemek için: --ekle)
+  s3://ham/satis_baslangic_stok.csv  (500 ürünün başlangıç stoğu)
+  s3://ham/boyut/satis/urunler.csv  (500 satır · boyut tablosu)
+  s3://ham/boyut/satis/magazalar.csv  (20 satır · boyut tablosu)
+  s3://ham/satis/tarih=2026-11-07/parca-77fe0fac.jsonl  (274.390 olay)
+  s3://ham/satis/tarih=2026-11-08/parca-8ee3f0e8.jsonl  (201.219 olay)
+  s3://ham/satis/tarih=2026-11-09/parca-caf0d266.jsonl  (164.634 olay)
+  s3://ham/satis/tarih=2026-11-10/parca-781ce767.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-11/parca-ac2d0b72.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-12/parca-4f373158.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-13/parca-1ccf2534.jsonl  (310.975 olay)
+  s3://ham/satis/tarih=2026-11-14/parca-05003097.jsonl  (274.390 olay)
+  s3://ham/satis/tarih=2026-11-15/parca-da470e97.jsonl  (201.219 olay)
+  s3://ham/satis/tarih=2026-11-16/parca-83e0079d.jsonl  (164.634 olay)
+  s3://ham/satis/tarih=2026-11-17/parca-78dae9a4.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-18/parca-217cf023.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-19/parca-808b082e.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-20/parca-56f36cb1.jsonl  (310.983 olay)
+✓ toplam 3.000.000 satır S3'e yazıldı (içinde 5.940 tekrar) · grup G231210032
+<<< rc=0 18:04:06
+>>> 18:04:06 docker compose exec -T -e MAKINE=BARAN-16GB spark spark-submit is/olcum_bicim.py --sablon satis
+  [ölçüm] Z2 · json_toplam_boyut = 461685642 bayt  (tekrar 1) s3a://ham/satis/
+  [ölçüm] Z4 · json_dosya_sayisi = 14 dosya  (tekrar 1) 
+  [ölçüm] Z1 · olay_basina_json_bayt = 153.9 bayt/olay  (tekrar 1) toplam bayt ÷ satır (satır sonu dahil)
+  [ölçüm] Z2 · sorgu_suresi_json = 2.85 s  (tekrar 3) groupBy(urun_id).count · en kötü 3.75 · [3.75, 2.64, 2.16]
+  [ölçüm] Z2 · parquet_snappy_boyut = 55675986 bayt  (tekrar 1) oran 0.121 (÷ JSON)
+  [ölçüm] Z2 · parquet_snappy_yazma_suresi = 5.37 s  (tekrar 1) 
+  [ölçüm] Z4 · parquet_snappy_dosya_sayisi = 15 dosya  (tekrar 1) ortalama 3.71 MB/dosya (_SUCCESS dahil)
+  [ölçüm] Z2 · sorgu_suresi_parquet_snappy = 0.43 s  (tekrar 3) en kötü 0.62 · [0.62, 0.37, 0.31]
+  [ölçüm] Z2 · parquet_zstd_boyut = 29628086 bayt  (tekrar 1) oran 0.064 (÷ JSON)
+  [ölçüm] Z2 · parquet_zstd_yazma_suresi = 3.34 s  (tekrar 1) 
+  [ölçüm] Z4 · parquet_zstd_dosya_sayisi = 15 dosya  (tekrar 1) ortalama 1.98 MB/dosya (_SUCCESS dahil)
+  [ölçüm] Z2 · sorgu_suresi_parquet_zstd = 0.23 s  (tekrar 3) en kötü 0.25 · [0.25, 0.23, 0.21]
+  [ölçüm] Z2 · parquet_gzip_boyut = 33988695 bayt  (tekrar 1) oran 0.074 (÷ JSON)
+  [ölçüm] Z2 · parquet_gzip_yazma_suresi = 4.01 s  (tekrar 1) 
+  [ölçüm] Z4 · parquet_gzip_dosya_sayisi = 15 dosya  (tekrar 1) ortalama 2.27 MB/dosya (_SUCCESS dahil)
+  [ölçüm] Z2 · sorgu_suresi_parquet_gzip = 0.25 s  (tekrar 3) en kötü 0.26 · [0.26, 0.25, 0.24]
+Bitti. Kararınızı (hangi kodek, neden) bu sayılara dayandırın; alternatifi de bir cümleyle tartışın.
+<<< rc=0 18:04:47
+>>> 18:04:47 docker compose exec -T -e MAKINE=BARAN-16GB spark spark-submit is/olcum_carpiklik.py --sablon satis --adaylar urun_id magaza_id siparis_id --bolum 8 --tuz 8
+  [ölçüm] Z3 · urun_id_farkli_deger = 500 adet  (tekrar 1) 
+  [ölçüm] Z3 · urun_id_en_buyuk_anahtar_payi = 21.63 %  (tekrar 1) ilk üç: [(1, 648791), (2, 290773), (3, 183669)]
+  [ölçüm] Z3 · urun_id_en_dolu_bolum_bolu_ortalama = 2.27 kat  (tekrar 1) 8 bölüm, tuzsuz
+  [ölçüm] Z3 · urun_id_tuzlu_en_dolu_bolum_bolu_ortalama = 1.45 kat  (tekrar 1) 8 bölüm, tuz 0..7
+  [ölçüm] Z3 · magaza_id_farkli_deger = 20 adet  (tekrar 1) 
+  [ölçüm] Z3 · magaza_id_en_buyuk_anahtar_payi = 10.72 %  (tekrar 1) ilk üç: [(1, 321610), (6, 321278), (2, 214568)]
+  [ölçüm] Z3 · magaza_id_en_dolu_bolum_bolu_ortalama = 2.0 kat  (tekrar 1) 8 bölüm, tuzsuz
+  [ölçüm] Z3 · magaza_id_tuzlu_en_dolu_bolum_bolu_ortalama = 1.39 kat  (tekrar 1) 8 bölüm, tuz 0..7
+  [ölçüm] Z3 · siparis_id_farkli_deger = 2993058 adet  (tekrar 1) 
+  [ölçüm] Z3 · siparis_id_en_buyuk_anahtar_payi = 0.0 %  (tekrar 1) ilk üç: [('S000003317', 2), ('S000002231', 2), ('S000002029', 2)]
+  [ölçüm] Z3 · siparis_id_en_dolu_bolum_bolu_ortalama = 1.0 kat  (tekrar 1) 8 bölüm, tuzsuz
+  [ölçüm] Z3 · siparis_id_tuzlu_en_dolu_bolum_bolu_ortalama = 1.0 kat  (tekrar 1) 8 bölüm, tuz 0..7
+Yorum ipucu: tuzlama dengeyi düzeltir ama aynı anahtarın satırlarını farklı bölümlere dağıtır;
+anahtar başına sıra garantisi ve tek adımda groupBy kaybolur (iki aşamalı toplama gerekir). Bedelini yazın.
+<<< rc=0 18:05:14
+G3-BITTI
+>>> 18:05:14 docker compose exec -T -e MAKINE=BARAN-16GB spark spark-submit is/toplu_satis.py --join broadcast
+  [ölçüm] Z10 · ham_satir = 3000000 satır  (tekrar 1) 
+  [ölçüm] Z10 · tekrar_eden_satir = 5940 satır  (tekrar 1) toplam − farklı satır
+  [ölçüm] Z10 · eksik_alan_olay_zamani = 0 satır  (tekrar 1) 
+  [ölçüm] Z10 · bos_deger_olay_zamani = 0 satır  (tekrar 1) 
+  [ölçüm] Z10 · eksik_alan_siparis_id = 499 satır  (tekrar 1) 
+  [ölçüm] Z10 · bos_deger_siparis_id = 504 satır  (tekrar 1) 
+  [ölçüm] Z10 · eksik_alan_magaza_id = 485 satır  (tekrar 1) 
+  [ölçüm] Z10 · bos_deger_magaza_id = 491 satır  (tekrar 1) 
+  [ölçüm] Z10 · eksik_alan_urun_id = 529 satır  (tekrar 1) 
+  [ölçüm] Z10 · bos_deger_urun_id = 485 satır  (tekrar 1) 
+  [ölçüm] Z10 · eksik_alan_adet = 475 satır  (tekrar 1) 
+  [ölçüm] Z10 · bos_deger_adet = 491 satır  (tekrar 1) 
+  [ölçüm] Z10 · eksik_alan_birim_fiyat = 517 satır  (tekrar 1) 
+  [ölçüm] Z10 · bos_deger_birim_fiyat = 491 satır  (tekrar 1) 
+  [ölçüm] Z10 · eksik_alan_tur = 510 satır  (tekrar 1) 
+  [ölçüm] Z10 · bos_deger_tur = 509 satır  (tekrar 1) 
+  [ölçüm] Z10 · temiz_satir = 2988082 satır  (tekrar 1) 
+  [ölçüm] Z10 · karantina_satir = 5986 satır  (tekrar 1) eksik/boş/geçersiz; atılmadı, ayrıldı
+  [ölçüm] Z4 · delta_satis_dosya_sayisi = 249 dosya  (tekrar 1) 284631345 bayt · _delta_log dahil · ort 1.14 MB
+t1: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t1-broadcast-sp8.txt
+t2: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t2-broadcast-sp8.txt
+  [ölçüm] Z5 · sorgu_suresi_t1_broadcast-sp8 = 2.6 s  (tekrar 3) en kötü 3.71 · [3.71, 2.2, 1.88]
+  [ölçüm] Z5 · sorgu_suresi_t2_broadcast-sp8 = 1.97 s  (tekrar 3) en kötü 2.19 · [1.99, 1.74, 2.19]
++----------+----------+---------+---------------+--------------+----------+
+|kategori  |satis_adet|iade_adet|ciro           |brut_kar      |iade_orani|
++----------+----------+---------+---------------+--------------+----------+
+|kozmetik  |2637211   |117059   |2.33016458439E9|6.7634463722E8|0.0444    |
+|spor      |1279032   |56495    |1.57276944391E9|7.5029506862E8|0.0442    |
+|oyuncak   |668157    |29856    |1.06667788454E9|3.6466564989E8|0.0447    |
+|kırtasiye |602285    |27157    |9.6501645313E8 |3.2627494029E8|0.0451    |
+|gıda      |744750    |32986    |9.5258485276E8 |3.164026761E8 |0.0443    |
+|giyim     |569452    |25389    |8.1838879378E8 |3.3423150124E8|0.0446    |
+|elektronik|1076670   |47567    |6.9294304417E8 |2.0694836535E8|0.0442    |
+|ev        |486438    |21501    |6.8761231811E8 |2.4365638356E8|0.0442    |
++----------+----------+---------+---------------+--------------+----------+
++---------+---------+---------+------+--------------+----------+---------------+---------------------+
+|magaza_id|sehir    |metrekare|gun_no|ciro          |gun_sayisi|gunluk_ort_ciro|m2_basina_gunluk_ciro|
++---------+---------+---------+------+--------------+----------+---------------+---------------------+
+|1        |Eskişehir|1748     |5     |2.0138177355E8|2         |1.0069088678E8 |57603.48             |
+|6        |Adana    |1351     |5     |1.9999098095E8|2         |9.999549048E7  |74015.91             |
+|6        |Adana    |1351     |6     |1.795104705E8 |2         |8.975523525E7  |66436.15             |
+|1        |Eskişehir|1748     |6     |1.7674316679E8|2         |8.83715834E7   |50555.83             |
+|11       |İstanbul |1001     |5     |1.3558334097E8|2         |6.779167049E7  |67723.95             |
+|2        |Eskişehir|964      |5     |1.3539202243E8|2         |6.769601122E7  |70224.08             |
+|17       |Kocaeli  |1079     |5     |1.3404005717E8|2         |6.702002859E7  |62113.09             |
+|20       |Sakarya  |1144     |5     |1.3345035814E8|2         |6.672517907E7  |58326.21             |
+|1        |Eskişehir|1748     |7     |1.3106571706E8|2         |6.553285853E7  |37490.19             |
+|6        |Adana    |1351     |7     |1.3097681869E8|2         |6.548840935E7  |48474.03             |
++---------+---------+---------+------+--------------+----------+---------------+---------------------+
+only showing top 10 rows
+<<< rc=0 18:06:25
+>>> 18:06:25 docker compose exec -T -e MAKINE=BARAN-16GB spark spark-submit is/toplu_satis.py --join sortmerge --yalniz-olcum
+t1: 8 satırda 'Exchange' geçiyor · SortMergeJoin → kanit/explain-t1-sortmerge-sp8.txt
+t2: 4 satırda 'Exchange' geçiyor · SortMergeJoin → kanit/explain-t2-sortmerge-sp8.txt
+  [ölçüm] Z5 · sorgu_suresi_t1_sortmerge-sp8 = 3.54 s  (tekrar 3) en kötü 5.81 · [5.81, 2.43, 2.38]
+  [ölçüm] Z5 · sorgu_suresi_t2_sortmerge-sp8 = 2.1 s  (tekrar 3) en kötü 2.47 · [2.47, 1.73, 2.11]
+<<< rc=0 18:07:10
+>>> 18:07:10 docker compose exec -T -e MAKINE=BARAN-16GB spark spark-submit is/toplu_satis.py --join broadcast --shuffle 2 --yalniz-olcum
+t1: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t1-broadcast-sp2.txt
+t2: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t2-broadcast-sp2.txt
+  [ölçüm] Z5 · sorgu_suresi_t1_broadcast-sp2 = 2.61 s  (tekrar 3) en kötü 4.29 · [4.29, 1.87, 1.68]
+  [ölçüm] Z5 · sorgu_suresi_t2_broadcast-sp2 = 1.66 s  (tekrar 3) en kötü 2.13 · [2.13, 1.55, 1.31]
+<<< rc=0 18:07:52
+>>> 18:07:52 docker compose exec -T -e MAKINE=BARAN-16GB spark spark-submit is/toplu_satis.py --join broadcast --shuffle 8 --yalniz-olcum
+t1: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t1-broadcast-sp8.txt
+t2: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t2-broadcast-sp8.txt
+  [ölçüm] Z5 · sorgu_suresi_t1_broadcast-sp8 = 2.28 s  (tekrar 3) en kötü 3.46 · [3.46, 1.87, 1.52]
+  [ölçüm] Z5 · sorgu_suresi_t2_broadcast-sp8 = 1.81 s  (tekrar 3) en kötü 1.96 · [1.76, 1.71, 1.96]
+<<< rc=0 18:08:27
+>>> 18:08:27 docker compose exec -T -e MAKINE=BARAN-16GB spark spark-submit is/toplu_satis.py --join broadcast --shuffle 64 --yalniz-olcum
+t1: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t1-broadcast-sp64.txt
+t2: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t2-broadcast-sp64.txt
+  [ölçüm] Z5 · sorgu_suresi_t1_broadcast-sp64 = 2.91 s  (tekrar 3) en kötü 4.81 · [4.81, 2.15, 1.77]
+  [ölçüm] Z5 · sorgu_suresi_t2_broadcast-sp64 = 1.78 s  (tekrar 3) en kötü 2.02 · [2.02, 1.73, 1.6]
+<<< rc=0 18:09:09
+>>> 18:09:09 docker compose exec -T -e MAKINE=BARAN-16GB spark spark-submit is/toplu_satis.py --join broadcast --shuffle 200 --yalniz-olcum
+t1: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t1-broadcast-sp200.txt
+t2: 6 satırda 'Exchange' geçiyor · BroadcastHashJoin → kanit/explain-t2-broadcast-sp200.txt
+  [ölçüm] Z5 · sorgu_suresi_t1_broadcast-sp200 = 2.49 s  (tekrar 3) en kötü 3.69 · [3.69, 1.75, 2.03]
+  [ölçüm] Z5 · sorgu_suresi_t2_broadcast-sp200 = 1.93 s  (tekrar 3) en kötü 2.19 · [2.19, 1.84, 1.77]
+<<< rc=0 18:09:50
+G4-BITTI

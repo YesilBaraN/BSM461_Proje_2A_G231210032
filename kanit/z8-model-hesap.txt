@@ -1,0 +1,6 @@
+Z8 MODEL HESABI (senaryo_hesap.py; pencere 60 s, geç veri en fazla 1800 s) — hesaptır, ölçüm değildir
+  geç oran 0.05 · watermark 300 s → sayıma girmeyen (model) %4.153
+  geç oran 0.05 · watermark 540 s → sayıma girmeyen (model) %3.475
+  geç oran 0.30 · watermark 300 s → sayıma girmeyen (model) %24.915
+  geç oran 0.30 · watermark 540 s → sayıma girmeyen (model) %20.847
+  kayıp sınırı %0,1 için en kısa watermark (geç oran 0.05): 1735 s

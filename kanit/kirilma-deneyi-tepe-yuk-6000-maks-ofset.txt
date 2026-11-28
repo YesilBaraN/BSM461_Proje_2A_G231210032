@@ -1,0 +1,11 @@
+[20:37:02] C4: tepe6k yeniden başlat, --maks-ofset 30000 (sürücü belleği 1g, değişmedi)
+iş 120 sn sonra HÂLÂ ÇALIŞIYOR
+3. çalışmada OOM sayısı: 0
+  [ölçüm] Z8 · ham_gelen_olay = 1440001 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 1437137 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · pencerede_sayilan_olay = 1381306 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 55831 olay  (tekrar 1) tekil − sayılan · oran 0.0388 · kayıp sınırınızla karşılaştırın · etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 0 ürün  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 0 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
+[20:43:53] C4 bitti

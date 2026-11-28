@@ -1,0 +1,13 @@
+== ÖNCE
+DELTA  okunuyor · satır 2714822 · son sürüm 1 · klasörde 114 dosya / 117117594 bayt
+  [ölçüm] Z7 · kontrol_delta_satir = 2714822 satır  (tekrar 1) sürüm 1 · 114 dosya (yetim dosyalar dahil)
+PARQUET OKUNAMADI ya da henüz yok: AnalysisException [PATH_NOT_FOUND] Path does not exist: s3a://islenmis/_deney/satis_ciplak_parquet.
+  [ölçüm] Z7 · kontrol_ciplak_parquet_satir = OKUNAMADI -  (tekrar 1) AnalysisException
+== KESME (delta)
+YAZIYOR görüldü; 8 sn sonra kill -9
+KESILDI (20:44:47)
+== SONRA
+DELTA  okunuyor · satır 2714822 · son sürüm 1 · klasörde 139 dosya / 184068174 bayt
+  [ölçüm] Z7 · kontrol_delta_satir = 2714822 satır  (tekrar 1) sürüm 1 · 139 dosya (yetim dosyalar dahil)
+PARQUET OKUNAMADI ya da henüz yok: AnalysisException [PATH_NOT_FOUND] Path does not exist: s3a://islenmis/_deney/satis_ciplak_parquet.
+  [ölçüm] Z7 · kontrol_ciplak_parquet_satir = OKUNAMADI -  (tekrar 1) AnalysisException

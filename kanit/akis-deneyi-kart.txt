@@ -1,0 +1,17 @@
+### uretici
+→ Kafka 'satislar' · acks=all · idempotent=açık
+→ Kafka 'satislar' konusuna saniyede ~100 olay · geç oranı 0.05 (en fazla 30 dk) · Ctrl+C ile dur
+✓ toplam 180.000 olay
+### olcum
+  [ölçüm] Z8 · ham_gelen_olay = 179948 olay  (tekrar 1) etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 179606 olay  (tekrar 1) etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 342 olay  (tekrar 1) etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · gec_olay = 9123 olay  (tekrar 1) gecikme > 30 s · oran 0.0507 · etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 54.5 / 1799.9 s  (tekrar 1) etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 180000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -394 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 172092 olay  (tekrar 1) etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 7514 olay  (tekrar 1) tekil − sayılan · oran 0.0418 · kayıp sınırınızla karşılaştırın · etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 14 ürün  (tekrar 1) etiket=kart watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 11 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın

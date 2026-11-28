@@ -1,0 +1,3 @@
+DELTA GEÇMİŞİ — s3a://tablolar/satis (DESCRIBE HISTORY)
+0 2026-11-21 15:12:41 WRITE {'numOutputRows': '2988082', 'numOutputBytes': '117006513', 'numFiles': '112'}
+1 2026-11-21 15:13:39 DELETE {'numDeletionVectorsUpdated': '0', 'numAddedFiles': '0', 'executionTimeMs': '2587', 'numDeletionVectorsRemoved': '0', 'numRemovedFiles': '8', 'rewriteTimeMs': '0', 'numRemovedBytes': '10627374', 'scanTimeMs': '2568', 'numCopiedRows': '0', 'numDeletionVectorsAdded': '0', 'numAddedChangeFiles': '0', 'numDeletedRows': '273260', 'numAddedBytes': '0'}

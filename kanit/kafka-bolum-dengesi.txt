@@ -1,0 +1,11 @@
+  18.000 olay gönderildi
+  20.000 olay gönderildi
+  22.000 olay gönderildi
+✓ toplam 24.000 olay
+satislar:0:5483
+satislar:1:9985
+satislar:2:8580
+Topic: satislar	TopicId: Ga1bW6xjTjCKqMnxTd7vcw	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: satislar	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: satislar	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: satislar	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 

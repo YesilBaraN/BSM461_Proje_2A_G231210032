@@ -1,0 +1,15 @@
+== İLK KOPYA
+ILK-KOPYA (kesme yok)
+== ÖNCE
+DELTA  okunuyor · satır 2714822 · son sürüm 1 · klasörde 139 dosya / 184068174 bayt
+  [ölçüm] Z7 · kontrol_delta_satir = 2714822 satır  (tekrar 1) sürüm 1 · 139 dosya (yetim dosyalar dahil)
+PARQUET okunuyor · satır 2714822 · 13 dosya / 98610736 bayt
+  [ölçüm] Z7 · kontrol_ciplak_parquet_satir = 2714822 satır  (tekrar 1) 13 dosya
+== KESME (parquet)
+YAZIYOR görüldü; 8 sn sonra kill -9
+KESILDI (20:46:13)
+== SONRA
+DELTA  okunuyor · satır 2714822 · son sürüm 1 · klasörde 139 dosya / 184068174 bayt
+  [ölçüm] Z7 · kontrol_delta_satir = 2714822 satır  (tekrar 1) sürüm 1 · 139 dosya (yetim dosyalar dahil)
+PARQUET OKUNAMADI ya da henüz yok: AnalysisException [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+  [ölçüm] Z7 · kontrol_ciplak_parquet_satir = OKUNAMADI -  (tekrar 1) AnalysisException

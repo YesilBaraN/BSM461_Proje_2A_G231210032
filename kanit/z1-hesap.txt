@@ -1,0 +1,29 @@
+grup G231210032 · şablon satis · senaryo: {'hiz': 900, 'tepe_carpan': 2, 'uyari_suresi_s': 600, 'gec_orani': 0.05, 'gec_en_fazla_dk': 30, 'kayip_siniri': 0.001, 'saklama_gun': 1095, 'servis_ms': 200}
+
+Z1 — ÖLÇEK (hesap)
+  kat   olay/s ort  olay/s tepe         olay/gün      ham/gün    ham/saklama  parquet/saklama
+   1x          900        1.800       77.760.000      11.1 GB        11.9 TB           1.4 TB
+  10x        9.000       18.000      777.600.000     111.5 GB       119.2 TB          14.4 TB
+ 100x       90.000      180.000    7.776.000.000       1.1 TB         1.2 PB         144.2 TB
+
+Z8 — KAFKA BÖLÜM SAYISI (hesap; hedef bölüm hızı bir VARSAYIMDIR)
+   1x  tepe 0.28 MB/s → en az 1 bölüm (10 MB/s/bölüm ile). Paralel tüketici sayısı da bölüm sayısını aşamaz.
+  10x  tepe 2.77 MB/s → en az 1 bölüm (10 MB/s/bölüm ile). Paralel tüketici sayısı da bölüm sayısını aşamaz.
+ 100x  tepe 27.70 MB/s → en az 3 bölüm (10 MB/s/bölüm ile). Paralel tüketici sayısı da bölüm sayısını aşamaz.
+
+Z8 — WATERMARK ↔ KAYIP (model; pencere 60 s, geç oran 0.05, en fazla 1800 s)
+ watermark    kayıp (tüm olayların)    sınır 0.001
+       0 s                  4.979 %           AŞAR
+      30 s                  4.915 %           AŞAR
+      60 s                  4.831 %           AŞAR
+     120 s                  4.661 %           AŞAR
+     300 s                  4.153 %           AŞAR
+     600 s                  3.305 %           AŞAR
+
+Kayıp sınırını modelde sağlayan en kısa watermark: 1735 s
+Uyarı süresi sınırı: 600 s
+→ ÇEKİŞME: 'append' kipinde sonuç pencere bitişi + watermark kadar bekler; bu süre uyarı sınırını aşıyor.
+  Çıkış yolları (birini seçip gerekçelendirin):
+   a) uyarıyı 'update' kipiyle erken yayınla (sonuç sonradan düzeltilebilir), kesin sayımı 'append' ile geç yaz
+   b) watermark'ı kısalt, kaybı kabul et (kayıp sınırını aşar)
+   c) pencereyi küçült / uyarıyı ham olaydan (penceresiz) üret

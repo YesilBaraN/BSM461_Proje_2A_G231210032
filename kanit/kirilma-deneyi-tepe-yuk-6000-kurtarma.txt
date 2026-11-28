@@ -1,0 +1,25 @@
+[20:28:59] C3: tepe6k işini OOM sonrası AYNI etiketle yeniden başlat (hız artık normal: üretici yok)
+    0 s  kafka=2579122  islenen=2538589  lag=40533
+   15 s  kafka=2579122  islenen=2538589  lag=40533
+   30 s  kafka=2579122  islenen=2579122  lag=0
+   45 s  kafka=2579122  islenen=2579122  lag=0
+   60 s  kafka=2579122  islenen=2579122  lag=0
+   75 s  kafka=2579122  islenen=2579122  lag=0
+   90 s  kafka=2579122  islenen=2579122  lag=0
+  105 s  kafka=2579122  islenen=2579122  lag=0
+  120 s  kafka=2579122  islenen=2579122  lag=0
+  135 s  kafka=2579122  islenen=2579122  lag=0
+2. çalışmada OOM sayısı: 5
+  [ölçüm] Z8 · ham_gelen_olay = 1440001 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 1437137 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 2864 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · gec_olay = 72179 olay  (tekrar 1) gecikme > 30 s · oran 0.0501 · etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 33.9 / 1800.0 s  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 1440000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -2863 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 1266550 olay  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 170587 olay  (tekrar 1) tekil − sayılan · oran 0.1187 · kayıp sınırınızla karşılaştırın · etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 0 ürün  (tekrar 1) etiket=tepe6k watermark=300s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 0 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
+[20:36:26] C3 bitti
