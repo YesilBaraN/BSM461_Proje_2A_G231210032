@@ -41,6 +41,7 @@ okumak, savunmayı öğrenmek, katkınızı yazmak. Bu dağılım bir **öneridi
 
 ## Baran Yeşilyurt — depolama ve toplu hat
 - **Rapor bölümleri:** §5 Depolama (Z2, Z4, Z7), §7 Toplu hat (Z5).
+- **Uyarı:** `yavas-yaz` ana `s3a://tablolar/satis` tablosunu üzerine yazar (Delta'da yeni sürüm olarak, geri alınabilir). Bu deneyi yalnız sonuçları `mongo_yukle`/`dogrulama_toplu` ile yeniden doğrulamaya hazırken yap; sonra `docker compose exec spark spark-submit is/toplu_satis.py --join broadcast` ile tabloyu yeniden kur.
 - **Kendin çalıştır — yarıda kesme deneyi** (rapordaki “kesme bir betikle yapıldı” cümlesini bundan sonra güncelleyebilirsin):
   ```
   docker compose exec spark spark-submit is/delta_deney.py --sablon satis --adim kontrol

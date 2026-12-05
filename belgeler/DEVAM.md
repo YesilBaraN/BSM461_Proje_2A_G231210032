@@ -3,7 +3,7 @@
 > Son güncelleme: 21.11.2026 akşam (Claude Code, kullanıcı yokken, "sormadan devam et" yetkisiyle).
 > **ÖNCE OKU:** Grup kodu belli oldu (**G231210032**, şube **2A**). G1 ve G3–G7'nin ölçüm kısmı **gerçek kodla** yapıldı;
 > sayılar `kanit/olcumler.csv`'de (saatler UTC; Türkiye saati +3). Eski `ADAY-KOD-A` deneme koşuları `kanit_deneme/` ve
-> `s3://ham/_deneme_yedek/` altında kaldı, **rapora girmez**. Kararlar (şablon, watermark, kip, pano, kodek, eşik) hâlâ **grup onayı bekliyor**.
+> `s3://ham/_deneme_yedek/` altında kaldı, **rapora girmez**. Kararlar (şablon, watermark, kip, pano, kodek, eşik) sohbette bir üye tarafından verildi; üç üyenin imzalı katkı beyanıyla doğrulanacak.
 
 ## Sabitler
 - Grup üyeleri: Ahmet Görkem Yavuz (`G231210032`), Baran Yeşilyurt (`G231210078`), Ertuğrul Kabaoğlu (`G231210376`). Numaralar kullanıcıdan; ad eşleşmesi tasarim-alzheimer belgeleri ve GitHub profillerinden (28.11.2026, kullanıcı onayladı). GitHub ortakları: `ahmtgrkem`, `Wujin0` (davet 28.11.2026 gönderildi).
@@ -105,7 +105,7 @@
 - **Sıfırdan deneme #3:** git klonu + yalnız README komutları (16 komut) hepsi başarılı (WSL'de `/opt/bsm461_test3`, test hacimleri silindi).
 - **Sıfırdan deneme #4 (28.11 20:00, commit `a21859d`, iki akış işli README):** git klonu + 17 komut hepsi `rc=0`; iki akış işi başladı, hata 0; akış doğrulaması: çift sayım 0, stok farkı 0 (481 ürün, eşik altı 8 = 8), ciroda sayıma girmeyen %3,11 (2 dakikalık kısa koşu). `dogrulama_toplu.py` çalıştı (`rc=0`) ama karşılaştırma satırları günlükte kırpıldı. Kayıt: WSL `/root/fresh4.log`; test hacimleri silindi.
 - Soru-cevap: `buyuk-veri/soru-cevap.md` (depoda **değil**).
-- **Son denetim (05.12.2026):** rapor metni baştan sona okundu; kaynakça [1] metne atıflandı (Tablo 2). Otomatik tutarlılık denetimi temiz (dosya/tablo/şekil/kaynak numaraları, CSV 230 satır × 9 sütun, PDF metni = HTML). `rapor/teslim_kontrol.ps1` eklendi. 28.11.2026\x27den beri arkadaşlardan commit gelmedi; depo gizli, `teslim` etiketi yok, katkı tablosu boş.
+- **Son denetim (05.12.2026):** rapor metni baştan sona okundu; kaynakça [1] metne atıflandı (Tablo 2). Otomatik tutarlılık denetimi temiz (dosya/tablo/şekil/kaynak numaraları, CSV 230 satır × 9 sütun, PDF metni = HTML). `rapor/teslim_kontrol.ps1` eklendi. Şu an depo gizli, `teslim` etiketi yok, katkı tablosu boş.
 - Açıklanan eski gözlem: 6000/s koşusunda stok_kritik = 0, çünkü stok ortalamada artıyor (giriş %6 × ~110 adet, satış %90 × ~3 adet); hata değil.
 
 ## Sıradaki adım — teslim 11.12.2026 Cuma 23.59 (güncelleme 28.11.2026)

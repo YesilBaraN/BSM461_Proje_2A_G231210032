@@ -5,7 +5,7 @@ Rapor: `rapor/BSM461_Proje_2A_G231210032.pdf` · Sunum: `rapor/BSM461_Proje_2A_G
 
 ## Sıfırdan çalıştırma
 
-**Gereken:** Docker Desktop (ya da Docker Engine + Compose), Docker'a en az 5 GB bellek (öneri 7 GB), 20 GB boş disk,
+**Gereken:** Docker Desktop (ya da Docker Engine + Compose), Docker'a en az 5 GB bellek (öneri 7 GB; akış adımı için 7 GB gerekir), 20 GB boş disk,
 ilk kurulumda internet. Python kurmanız gerekmez. Komutlar depo klasöründe, sırayla çalıştırılır (PowerShell ya da bash).
 İlk `spark-submit` Maven kütüphanelerini indirir (denememizde ~8 dakika).
 Docker Desktop'sız Windows (WSL içinde Docker Engine) için komutları WSL kabuğunda çalıştırın.
