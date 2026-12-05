@@ -93,7 +93,7 @@
   <tr><td>⑥ Delta/Parquet → MongoDB</td><td>1 / 3 düğümlü replika kümesi (majority)</td><td>Sıra gerekmez; <code>_id</code> ile üzerine yazma</td><td>Yükleme düşer, yeniden çalıştırılır; upsert idempotent. Azınlık tarafı yazamaz.</td></tr>
   <tr><td>⑦ S3 sonuç → Pano</td><td>Okuma; kaynakla aynı</td><td>Sorgu içinde <code>ORDER BY</code> / pencere başı</td><td>Pano güncellenemez, son üretilen grafik kalır (bayat veri riski).</td></tr>
 </table>
-<div class="tb">Tablo 2. Kitin tek bilgisayar sadeleştirmeleri ve üretim karşılığı</div>
+<div class="tb">Tablo 2. Kitin tek bilgisayar sadeleştirmeleri ve üretim karşılığı (yönerge bunları Z0, Z3 ve Z11'de tartışılacak malzeme sayar [1])</div>
 <table>
   <tr><th>Kitte</th><th>Sonucu</th><th>Üretimde</th></tr>
   <tr><td>Tek Kafka düğümü, RF=1</td><td>Düğüm giderse konu yok</td><td>≥3 broker, RF=3, min ISR=2, <code>acks=all</code></td></tr>

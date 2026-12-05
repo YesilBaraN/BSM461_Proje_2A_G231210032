@@ -83,3 +83,11 @@ okumak, savunmayı öğrenmek, katkınızı yazmak. Bu dağılım bir **öneridi
 4. `powershell -ExecutionPolicy Bypass -File rapor\pdf_uret.ps1 -Commit <3. adımdaki kimlik>`
 5. İmzalı katkı beyanıyla **iki PDF'i** (`…_G231210032.pdf`, `…_G231210032_sunum.pdf`) bir üye SABIS'e yükler.
 6. Depo sunumlar bitene kadar açık kalır; silinmez, gizlenmez.
+
+## Teslim günü kontrol betiği
+Etiketten önce ve sonra çalıştırın; yalnızca okur, hiçbir şeyi değiştirmez:
+```
+powershell -ExecutionPolicy Bypass -File rapor\teslim_kontrol.ps1
+```
+Kontrol eder: commit edilmemiş değişiklik, uzak ile eşitlik, `teslim` etiketi (HEAD'de ve GitHub'da), depo açık mı, üç üyenin erişimi, katkı tablosu dolu mu, PDF'ler ve kanıt dosyaları, PDF kapağında commit kimliği.
+Kontrol **edemediği**: katkı beyanının doğruluğu, kendi bilgisayarınızdaki kurulum denemesi, yedek ekran kaydı.
