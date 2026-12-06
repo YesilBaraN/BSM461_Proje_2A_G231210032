@@ -126,3 +126,9 @@
 **28.11 akşam:** 540/1800 s eşleşmiş koşu yapıldı (rapor §8, Tablo 11); görev paylaşımı `rapor/gorev-paylasimi.md`.
 
 **İsteğe bağlı:** Delta zstd yazma; Kafka bölüm 1/3/6; stok sorgusunda geç verinin etkisi; 6000/s koşusunda stok_kritik = 0 gözlemi.
+
+## 06.12.2026 — bağımsız Opus incelemesi sonrası (Claude Code)
+- Doğrulanan bulgular düzeltildi: `\x27` kalıntısı, eski "grup onayı bekliyor" başlığı, `belgeler/OKU.md`, dosya modları, README 7 GB, §12 YZ satırları, Z11 OOM sınırı, ani düşüş ölçütü, sürüm notu.
+- Yeni ölçümler: akışta küçük dosya sayısı (`kanit/akis-dosya-sayisi.txt`, `analiz/akis_dosya_sayisi.py`); nihai tasarımla yeniden başlatma + Kafka kesintisi (`kanit/kirilma-deneyi-yeniden-baslatma-son.txt`, etiket `ybs`): çift sayım 0, stok farkı 0, eşik altı 24=24, sayıma girmeyen %3,42; Kafka kesintisinde iş bu sefer ölmedi (önceki koşuda ölmüştü) → rapor "ölebilir" diye düzeltildi. `kanit/olcumler.csv`'ye 12 satır eklendi (243 satır, 242 ölçüm).
+- Betikteki hata sayacı yalnız OutOfMemory|StreamingQueryException arar; `terminated with error` ve `KafkaAdminClient` ayrıca elle sayıldı (ikisi 0).
+- Arkadaşlar için yalnız komutlar: `rapor/arkadaslar-komutlar.md`. Kurulum denemeleri, kendi commit'leri ve katkı satırları arkadaşlarda.

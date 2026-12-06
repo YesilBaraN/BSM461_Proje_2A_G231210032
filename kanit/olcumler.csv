@@ -229,3 +229,15 @@ tarih,bilesen,olcum,deger,birim,tekrar,veri_boyutu,makine,komut_veya_not
 2026-11-28T16:23:29,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=ayri · stok AYRI işte watermark=1800s (ciro işi 540s)
 2026-11-28T16:23:30,Z8,stok_kritik_urun,24,ürün,1,,BARAN-16GB,etiket=ayri · stok AYRI işte watermark=1800s (ciro işi 540s)
 2026-11-28T16:23:30,Z8,stok_negatif_urun,17,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-12-06T16:08:02,Z8,ham_gelen_olay,89970,olay,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:02,Z8,tekil_olay,89803,olay,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:02,Z8,tekrar_eden_olay,167,olay,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:02,Z8,gec_olay,4521,olay,1,,BARAN-16GB,gecikme > 30 s · oran 0.0503 · etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:02,Z8,gecikme_p50_p95_enb,0.0 / 39.4 / 1799.6,s,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:02,Z8,uretici_gonderilen,90000,olay,1,,BARAN-16GB,üretici çıktısı; tekrarlar dahil değil
+2026-12-06T16:08:02,Z8,tekil_eksi_gonderilen,-197,olay,1,,BARAN-16GB,negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+2026-12-06T16:08:04,Z8,pencerede_sayilan_olay,86728,olay,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:04,Z8,sayima_girmeyen_olay,3075,olay,1,,BARAN-16GB,tekil − sayılan · oran 0.0342 · kayıp sınırınızla karşılaştırın · etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:05,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:06,Z8,stok_kritik_urun,24,ürün,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
+2026-12-06T16:08:06,Z8,stok_negatif_urun,17,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"

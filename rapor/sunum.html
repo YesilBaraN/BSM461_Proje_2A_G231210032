@@ -105,13 +105,13 @@ docker compose exec araclar python \
     <tr><th>Deney</th><th>Ne gördük</th></tr>
     <tr><td>2000 olay/s</td><td>Lag 4–24 bin arasında salındı, üretim bitince 15 s'de 0: <b>dayandı</b></td></tr>
     <tr><td>~5600 olay/s</td><td>Lag 96.189'a çıktı → <code>OutOfMemoryError</code> (sürücü 1 GB)</td></tr>
-    <tr><td>Yeniden başlat</td><td><code>ciro</code>/<code>stok</code> birikmiş veriyi tek yığında okuyup yine düştü</td></tr>
+    <tr><td>Yeniden başlat</td><td><code>ciro</code>/<code>stok</code> birikmiş veriyi tek yığında okuyup yine düştü (kök neden: durum mu, büyük yığın mı, ayrı sınanmadı)</td></tr>
     <tr><td><code>--maks-ofset 30000</code></td><td>Aynı bellekte toparlandı; sayıma girmeyen %3,88</td></tr>
   </table>
   <ul>
     <li>Neye bakınca: Kafka ucu − işlenen ofset (lag) ve sürücü günlüğü</li>
     <li>Gerçek sistemde: yığın sınırı, lag alarmı, süpervizör, küme</li>
-    <li>Kafka 60 s kapalı: üretici dayandı, akış işi öldü; elle başlatınca kayıp yok</li>
+    <li>Kafka 60 s kapalı: üretici dayandı; akış işi bir koşuda öldü (elle başlatınca kayıp yok), ikincisinde yeniden deneyip sürdü: düşmesi kesin değil, süpervizör gerek</li>
   </ul>
   <div class="alt"><span>kanit/kirilma-deneyi-*.txt</span><span>7–9 dk · 5</span></div>
 </section>

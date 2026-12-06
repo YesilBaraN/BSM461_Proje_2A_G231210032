@@ -1,0 +1,2 @@
+[ybs] ciro: pencere×mağaza 864 · akış > ham (ÇİFT SAYIM) 0 · olay sayısı eşit 250 · ciro farklı 606 · tekil 89803 · sayılan 86728
+[ybs] stok: ürün 500 · akış ≠ ham hesabı 0 ürün · toplam mutlak fark 0 adet · eşik(20) altı: ham hesabı 24, akış 24 · kararı değişen ürün 0

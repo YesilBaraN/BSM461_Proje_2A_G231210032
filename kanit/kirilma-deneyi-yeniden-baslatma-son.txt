@@ -1,0 +1,46 @@
+[18:46:40] B: yeniden baslatma + Kafka kesintisi, nihai tasarim (is1 ham+ciro W=540, is2 stok W=1800 2g), etiket=ybs, hiz=100, sure=900
+[18:46:42] iki akis isi baslatildi; Spark'in ayaga kalkmasi icin 100 s bekleniyor
+[18:48:23] isler canli: is1=4 is2=4 (surec satiri sayisi)
+[18:48:23] uretici basladi (T0)
+[18:52:23] iki akis isi kill -9 ile oldurulüyor (uretici calismaya devam ediyor)
+[18:52:28] olduruldu: is1=0 is2=0
+[18:53:10] ayni etiketle (ayni checkpoint) iki is yeniden baslatiliyor
+[18:57:25] Kafka durduruluyor (60 s)
+[18:58:28] Kafka baslatildi; 60 s sonra isler kontrol edilecek
+[18:59:29] Kafka sonrasi: is1=4 is2=4 (surec satiri sayisi; 0 = dusmus)
+[19:03:26] uretici bitti, gonderilen=90000
+[19:03:26] son yigınlarin islenmesi icin 180 s bekleniyor
+[19:06:47] ### hata sayisi (OutOfMemory|StreamingQueryException) is1/is2: 0 / 0
+[19:06:47] ### durum gunlugu (son satirlar)
+DURUM t=480 sorgu=stok satir=75107 bellek_bayt=19451296 watermark=2026-12-06T15:30:24.967Z
+DURUM t=540 sorgu=stok satir=81894 bellek_bayt=21095176 watermark=2026-12-06T15:31:32.214Z
+DURUM t=600 sorgu=stok satir=88382 bellek_bayt=23051168 watermark=2026-12-06T15:32:36.456Z
+DURUM t=660 sorgu=stok satir=90803 bellek_bayt=23381888 watermark=2026-12-06T15:33:26.649Z
+DURUM t=720 sorgu=stok satir=90803 bellek_bayt=23381888 watermark=2026-12-06T15:33:26.649Z
+DURUM t=780 sorgu=stok satir=90803 bellek_bayt=23381888 watermark=2026-12-06T15:33:26.649Z
+[19:06:47] ### olcum
+  [ölçüm] Z8 · ham_gelen_olay = 89970 olay  (tekrar 1) etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · tekil_olay = 89803 olay  (tekrar 1) etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · tekrar_eden_olay = 167 olay  (tekrar 1) etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · gec_olay = 4521 olay  (tekrar 1) gecikme > 30 s · oran 0.0503 · etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 39.4 / 1799.6 s  (tekrar 1) etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · uretici_gonderilen = 90000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+  [ölçüm] Z8 · tekil_eksi_gonderilen = -197 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+  [ölçüm] Z8 · pencerede_sayilan_olay = 86728 olay  (tekrar 1) etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · sayima_girmeyen_olay = 3075 olay  (tekrar 1) tekil − sayılan · oran 0.0342 · kayıp sınırınızla karşılaştırın · etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_izlenen_urun = 500 ürün  (tekrar 1) etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_kritik_urun = 24 ürün  (tekrar 1) etiket=ybs watermark=540s pencere=60s
+  [ölçüm] Z8 · stok_negatif_urun = 17 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
+[19:08:07] ### bagimsiz dogrulama
+BAĞIMSIZ DOĞRULAMA — akış (ham tablosundan toplu yeniden hesap ↔ akışın yazdığı ciro ve stok)
+[ybs] ciro: pencere×mağaza 864 · akış > ham (ÇİFT SAYIM) 0 · olay sayısı eşit 250 · ciro farklı 606 · tekil 89803 · sayılan 86728
+[ybs] stok: ürün 500 · akış ≠ ham hesabı 0 ürün · toplam mutlak fark 0 adet · eşik(20) altı: ham hesabı 24, akış 24 · kararı değişen ürün 0
+[19:08:33] BITTI
+
+### Kafka kesintisi sirasinda is1 gunlugu (ham+ciro, yeniden baslatilmis ikinci surec) — elle okunan ozet
+- 'KafkaOffsetReaderAdmin: Error in attempt 1 getting Kafka offsets ... TimeoutException: Timed out waiting for a node assignment. Call: describeTopics' : 2 kez (15:58:29 ve 15:58:30 UTC); Spark yeniden denedi, sorgu 'terminated with error' ile DUSMEDI (0).
+- 'ProcessingTimeExecutor: Current batch is falling behind' : 2 kez (76.687 ms ve 85.631 ms; tetik 10.000 ms)
+- 'MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory' : 67 kez (is1, 1 GB surucu); OutOfMemory yok.
+- is2 (stok, 2 GB) gunlugunda TimeoutException 2 satir; sorgu dusmedi.
+- Onceki koşuyla fark (kirilma-deneyi-kafka.txt, etiket kd): orada is 'Failed to create new KafkaAdminClient / No resolvable bootstrap urls' ile OLMUSTU. Iki kosuda sonuc ayni degil: kesinti sirasinda isin dusmesi kesin degildir.
+- Sayac not: betikteki hata sayaci yalnizca OutOfMemory|StreamingQueryException arar; 'terminated with error' ve 'KafkaAdminClient' satirlari ayrica elle sayildi (ikisi de 0).

@@ -4,3 +4,6 @@ ortalama dakikalık ciro: 17500065 TL
 mağaza 1 + mağaza 6 payı: 21.2%
 dakikalık toplam ciro min: 16936183 TL
 dakikalık toplam ciro maks: 18218124 TL
+
+Ani dusus olcutu (06.12.2026, kanit/akis-ciro-w540.csv, kararli donem 20:03-20:31 UTC, 29 pencere): bir onceki dakikaya gore %20'den fazla dusus 'ani dusus' sayildi (olcut bizim tanimimiz).
+En buyuk dakikalik dusus: %7.04 (20:28 penceresi). Ortalamanin altindaki en kucuk dakika: %3.22 altinda.
