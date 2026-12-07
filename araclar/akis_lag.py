@@ -27,6 +27,7 @@ CP = f"_checkpoint/akis_satis/{a.etiket}/ham/"
 
 
 def numaralar(onek):
+    """Checkpoint dizinindeki sayısal yığın (batch) numaralarını listeler."""
     n = []
     for p in istemci.get_paginator("list_objects_v2").paginate(Bucket="islenmis", Prefix=CP + onek):
         for o in p.get("Contents", []):
@@ -37,15 +38,18 @@ def numaralar(onek):
 
 
 def islenen():
+    """En son tamamlanan (commit edilen) yığındaki toplam işlenmiş ofset sayısını döndürür."""
     tamam = numaralar("commits/")
     if not tamam:
         return 0
     govde = istemci.get_object(Bucket="islenmis", Key=f"{CP}offsets/{max(tamam)}")["Body"].read().decode()
+    # Spark offset dosyasının son satırı bölüm bazlı JSON ofset haritasını içerir
     ofsetler = json.loads(govde.strip().splitlines()[-1])[a.konu]
     return sum(ofsetler.values())
 
 
 def kafka_uc():
+    """Konudaki tüm bölümlerin high-watermark ofsetlerini toplayarak üretilen toplam mesajı verir."""
     meta = tuketici.list_topics(a.konu, timeout=10).topics[a.konu]
     toplam = 0
     for p in meta.partitions:

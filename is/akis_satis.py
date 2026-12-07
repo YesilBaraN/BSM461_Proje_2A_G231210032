@@ -59,6 +59,7 @@ if a.maks_ofset:
     _okuyucu = _okuyucu.option("maxOffsetsPerTrigger", a.maks_ofset)
 ham = _okuyucu.load()
 
+# Kafka'dan gelen ham JSON yükünü şemaya göre ayrıştır ve olay gecikmesini hesapla
 olay = (ham.select(F.from_json(F.col("value").cast("string"), SEMA).alias("o"),
                    F.col("timestamp").alias("islem_zamani"), "partition", "offset")
         .select("o.*", "islem_zamani", "partition", "offset")
@@ -71,6 +72,7 @@ gecerli = olay.filter(F.col("olay_ts").isNotNull() & F.col("siparis_id").isNotNu
 # Kusurlu akış kayıtları sonuçlara alınmaz; sayıları üreticinin "gönderilen" sayısı ile ham tablosunun tekil
 # olay sayısı farkından ölçülür (akis_olc.py: tekil_eksi_gonderilen). Ayrı bir akış karantinası tutulmaz.
 
+# Geç gelen olay sınırını belirle ve watermark penceresi içinde mükerrer kayıtları ayıkla
 su_isaretli = gecerli.withWatermark("olay_ts", f"{a.watermark_s} seconds")
 tekil = su_isaretli.dropDuplicatesWithinWatermark(["siparis_id", "olay_zamani"]) if a.tekil == "akis" else su_isaretli
 
@@ -120,6 +122,7 @@ if "stok" in a.sorgular:                                      # A2
                .agg(F.sum(degisim).alias("net_degisim"), F.max("olay_ts").alias("son_olay"), F.count("*").alias("hareket")))
 
     def stok_yaz(yigin, yigin_no):
+        # Başlangıç stoğu küçük tablo olduğu için broadcast join ile dağıtılır
         durum = (yigin.join(F.broadcast(baslangic), "urun_id", "left")
                  .withColumn("stok", F.coalesce(F.col("baslangic_stok"), F.lit(0)) + F.col("net_degisim"))
                  .withColumn("kritik", F.col("stok") < a.esik))
