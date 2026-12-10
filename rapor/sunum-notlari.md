@@ -3,20 +3,23 @@
 Yönerge: her üye en az bir bölüm anlatır; **soru, o kısmı yapmayan üyeye de sorulabilir**. Üçünüz de aşağıdaki cevapları
 kendi cümlelerinizle söyleyebilmelisiniz. Süre kesindir: 10. dakikada sunum kesilir.
 
-## Bölüşüm (öneri; değiştirin)
-| Dakika | Slayt | Kim | Söylenecek ana cümle |
-|---|---|---|---|
-Rapor da aynı üçlü bölünmeyi izler: **giriş** s. 1–7 (Baran), **gelişme** s. 8–14 (Görkem), **sonuç** s. 15–22 (Ertuğrul). Sunumda iki slayt başına bir kişi: Baran 1–2, Görkem 3–4, Ertuğrul 5–6. Yedek slayt (7) yalnız soru gelirse açılır. Sunum slaytlardan yapılır; rapor anlatılmaz, soru gelince dayanak olur.
+## Bölüşüm (11 slayt: giriş + 3 / 4 / 3)
+Rapor da aynı üçlü bölünmeyi izler: **giriş** s. 1–7 (Baran), **gelişme** s. 8–14 (Görkem), **sonuç** s. 15–22 (Ertuğrul). Sunum slaytlardan yapılır; rapor anlatılmaz, soru gelince dayanak olur.
+**Her slaytta altta iki kutu var: sarı = "Söyle" (anlatırken bakılacak ipuçları), mavi = "Soru gelirse" (kısa cevap).** Slayt 12 yedektir, yalnız soru gelirse açılır.
 
-| Dakika | Slayt | Kim | Söylenecek ana cümle |
+| Süre | Slayt | Kim | Konu |
 |---|---|---|---|
-| 0–1,5 | 1 omurga | Baran | Olay → Kafka → Spark (akış ve toplu) → S3/Delta → MongoDB / Python grafikleri; her kutunun sürümü slaytta |
-| 1,5–3,5 | 2 Delta ve depolama | Baran | Yazma sırasında `kill -9`: Delta değişmedi, çıplak Parquet okunamadı; snappy ↔ zstd bedeli |
-| 3,5–5,5 | 3 watermark | Görkem | 540 s ve bedeli; stok için ayrı iş 1800 s, ölçülen fark 0 |
-| 5,5–7 | 4 canlı akış | Görkem | İki akış işi + üretici, Spark UI'da ciro işi |
-| 7–8,5 | 5 bulgu | Ertuğrul | Cuma 1,74 kat; en kalabalık mağaza m² başına en verimsiz |
-| 8,5–10 | 6 kırılma | Ertuğrul | 2000 dayandı, ~5600 OOM, maks-ofset ile kurtardık |
-
+| 0:00–1:15 | 1 giriş + omurga | Baran | Olay → Kafka → Spark → S3/Delta → MongoDB; sıra ve kart |
+| 1:15–2:00 | 2 ölçek | Baran | 900 olay/s, 11,9 TB → 1,4 TB, tepeye göre |
+| 2:00–2:45 | 3 dosya biçimi | Baran | JSON ↔ Parquet snappy/zstd; snappy bilinçli |
+| 2:45–3:30 | 4 Delta | Baran | `kill -9`: Delta değişmedi, Parquet okunamadı |
+| 3:30–4:15 | 5 toplu hat | Görkem | broadcast: T1 3,54 → 2,28 s |
+| 4:15–5:15 | 6 watermark | Görkem | 540 s, kayıp %3,52, bedeli |
+| 5:15–6:00 | 7 stok ayrı iş | Görkem | 446/500 yanlış → ayrı iş 1800 s, fark 0 |
+| 6:00–7:00 | 8 canlı akış | Görkem | iki akış işi + üretici; aksarsa ekran kaydı |
+| 7:00–8:00 | 9 tepe yük | Ertuğrul | 2000 dayandı, ~5600 OOM, maks-ofset |
+| 8:00–9:00 | 10 Kafka kapalı | Ertuğrul | düşmesi kesin değil, süpervizör |
+| 9:00–10:00 | 11 bulgu | Ertuğrul | Cuma 1,74 kat; m² başına verim |
 ## Gösterim öncesi hazırlık
 1. Bilgisayarda yığın ayakta olsun: `docker compose --profile servis up -d`, `./dogrula.sh`.
 2. Yedek **ekran kaydı** hazırlayın (30–60 s): akış işi + üretici + Spark UI "Structured Streaming". Teslim edilmez, not almaz; canlı gösterim aksarsa kullanılır.
@@ -86,4 +89,4 @@ Toplu iş adet > 0 arar ve karantinaya ayırır; akış yalnız eksik alan ve ge
 Spark tek sorguda birden çok watermark'ı küresel bir ilkeyle (varsayılan en küçük) birleştirir; iki sorgunun farklı watermark'ı olması için ayrı iş en temiz yoldu. Bedeli: konu iki kez okunur (0,28 MB/s'de ihmal edilebilir). Bunu ayrıca denemedik.
 
 ## Süre uyarısı
-Slayt 3 (watermark) yoğun: tablo + iki kutu, 2 dakikaya sığması için tabloda yalnız "seçilen" ve "alternatif" satırlarını söyleyin; ayrıntıyı sorulursa verin. Slayt 4 için iki Spark işini sunumdan önce başlatın, canlıda yalnız üreticiyi ~45 s çalıştırın ya da ekran kaydını oynatın.
+Slayt 6 (watermark) en yoğun slayt: tabloda yalnız "seçilen" ve "alternatif" satırlarını söyleyin; ayrıntıyı sorulursa verin. Slayt 8 için iki Spark işini sunumdan önce başlatın, canlıda yalnız üreticiyi ~45 s çalıştırın ya da ekran kaydını oynatın.

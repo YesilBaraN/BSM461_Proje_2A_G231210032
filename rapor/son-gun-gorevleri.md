@@ -27,7 +27,7 @@ Ardından satırın sonuna ad ve tarih yazın. Hocaya giden bir beyandır.
 
 ## 1) Ahmet Görkem Yavuz
 
-**Kendi bölümün (gelişme, rapor s. 8–14):** §7 Toplu hat, §8 Akış hattı, §9 Servis deposu ve pano. **Sunum:** slayt 3 ve 4 (3,5–7 dk).
+**Kendi bölümün (gelişme, rapor s. 8–14):** §7 Toplu hat, §8 Akış hattı, §9 Servis deposu ve pano. **Sunum:** slayt 5–8 (3:30–7:00).
 
 **A. Hazırlık (PowerShell, bugün)**
 ```
@@ -64,7 +64,7 @@ Takıldığın her adımı ve hata iletisini aynen not et, Baran'a gönder. (Bel
 - [ ] Kendi bilgisayarımda kurulumu ve toplu hattı çalıştırdım
 - [ ] MongoDB yüklemesini ve grafik betiğini çalıştırıp çıktıyı inceledim
 - [ ] README'yi sıfırdan denedim (sonuç: …)
-- [ ] §7, §8, §9'u okudum; slayt 3 ve 4'ü anlatacağım
+- [ ] §7, §8, §9'u okudum; slayt 5–8'i anlatacağım
 ```
 git pull
 # rapor/rapor.html → "13. Katkı beyanı" → yalnız KENDİ satırın
@@ -77,7 +77,7 @@ git push
 
 ## 2) Ertuğrul Kabaoğlu
 
-**Kendi bölümün (sonuç, rapor s. 15–22):** §10 Veri kalitesi, §11 Kırılma (puanın %20'si), §12–13 ve ekler. **Sunum:** slayt 5 ve 6 (7–10 dk).
+**Kendi bölümün (sonuç, rapor s. 15–22):** §10 Veri kalitesi, §11 Kırılma (puanın %20'si), §12–13 ve ekler. **Sunum:** slayt 9–11 (7:00–10:00).
 
 **A. Hazırlık:** Görkem'in A adımlarının aynısı (`git pull` dahil).
 
@@ -100,7 +100,7 @@ docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon
 - [ ] Akış hattını (iki iş + üretici) çalıştırdım ve Spark UI'da izledim
 - [ ] Kafka'yı durdurup başlattım, sonucu not ettim
 - [ ] Yedek ekran kaydını aldım
-- [ ] §10, §11'i okudum; slayt 5 ve 6'yı anlatacağım
+- [ ] §10, §11'i okudum; slayt 9–11'i anlatacağım
 ```
 git pull
 # rapor/rapor.html → "13. Katkı beyanı" → yalnız KENDİ satırın
@@ -113,10 +113,10 @@ git push
 
 ## 3) Baran Yeşilyurt
 
-**Kendi bölümün (giriş, rapor s. 1–7):** özet, §3 Mimari, §4 Ölçek, §5 Depolama, §6 Bölümleme. **Sunum:** slayt 1 (omurga) ve slayt 2 (Delta, depolama), 0–3,5 dk.
+**Kendi bölümün (giriş, rapor s. 1–7):** özet, §3 Mimari, §4 Ölçek, §5 Depolama, §6 Bölümleme. **Sunum:** slayt 1–4 (giriş + omurga, ölçek, dosya biçimi, Delta), 0:00–3:30.
 
 **Bugün**
-- Savunma: `soru-cevap.md` C (10–18), E (26–32), F (33–37). Slayt 2 (Delta, depolama) için ilgili soruları kendi cümlelerinle cevapla.
+- Savunma: `soru-cevap.md` C (10–18), E (26–32), F (33–37). Slayt 1–4 için ilgili soruları kendi cümlelerinle cevapla.
 - İstersen kesme deneyini kendin bir kez yap (`rapor/gorev-paylasimi.md`, "Baran" bölümü). Uyarı: `yavas-yaz` ana `tablolar/satis` tablosunu üzerine yazar; sonra `toplu_satis.py --join broadcast` ile yeniden kurulur. **Yarın teslimden önce yapma.**
 
 **11 Aralık: teslim sırası** (her adımdan sonra `powershell -ExecutionPolicy Bypass -File rapor\teslim_kontrol.ps1`)
@@ -141,5 +141,5 @@ powershell -ExecutionPolicy Bypass -File rapor\pdf_uret.ps1 -Commit <3. adımdak
 ---
 
 ## Üçünüzün ortak hazırlığı (10–12 Aralık)
-- Sunum provası, 10 dakikayı geçmeyin: slaytlar sırayla 1 → 6. Birbirinize `rapor/sunum-notlari.md` ve `soru-cevap.md`'den **bölümü sizin olmayan** soruları sorun; soru, o kısmı yapmayan üyeye de gelebilir.
+- Sunum provası, 10 dakikayı geçmeyin: slaytlar sırayla 1 → 11. Birbirinize `rapor/sunum-notlari.md` ve `soru-cevap.md`'den **bölümü sizin olmayan** soruları sorun; soru, o kısmı yapmayan üyeye de gelebilir.
 - Bilmediğiniz soruda "ölçmedik" ya da "bilmiyoruz, ama şuna bakardık" demek, uydurmaktan her zaman iyidir.
