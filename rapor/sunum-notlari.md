@@ -71,3 +71,14 @@ Saklama süresinin (varsayılan 7 gün) altında çalıştırılırsa eski sür�
 
 **Kafka'daki sıra Spark'a taşınıyor mu?**
 Hayır: Kafka'da bölüm içinde sıralı; Spark'ta tekilleştirme (siparis_id, olay_zamani) ile yeniden dağıtır. Stok toplam olduğu için sıraya duyarlı değil; anahtar seçimi sıraya değil yerelliğe ve ölçülen 1,25× dengeye dayanır.
+**Hiç hareket görmeyen ama başlangıç stoğu düşük ürünü yakalar mı?**
+Hayır: stok tablosu yalnız akıştan olay alan ürünleri içerir. Bu veride başlangıç stoğu 40–199 arası (20 altı ürün yok) ve 500 ürünün hepsi olay aldı, o yüzden etkilemedi (kanit/z8-ham-kontrol.txt). Gerçek sistemde tablo akıştan önce başlangıç stoğuyla doldurulur.
+
+**Akışta adet > 0 filtresi ve karantina neden yok?**
+Toplu iş adet > 0 arar ve karantinaya ayırır; akış yalnız eksik alan ve geçersiz türü eler. Ham veride adet ≤ 0, negatif fiyat, geçersiz tür yok (0 / 3.000.000), iki hat aynı kayıtları eledi. Üretimde kurallar ortak olur, hatalı olaylar ölü mektup konusuna gider.
+
+**Neden iki ayrı Spark işi, tek işte iki watermark olmaz mıydı?**
+Spark tek sorguda birden çok watermark'ı küresel bir ilkeyle (varsayılan en küçük) birleştirir; iki sorgunun farklı watermark'ı olması için ayrı iş en temiz yoldu. Bedeli: konu iki kez okunur (0,28 MB/s'de ihmal edilebilir). Bunu ayrıca denemedik.
+
+## Süre uyarısı
+Slayt 2 yoğun (tablo + iki kutu, 3 dakikalık dilimin yarısı). Tabloda yalnız "seçilen" ve "alternatif" satırlarını söyleyin; ayrıntıyı sorulursa verin. Slayt 4 için iki Spark işini sunumdan önce başlatın, canlıda yalnız üreticiyi ~45 s çalıştırın ya da ekran kaydını oynatın.

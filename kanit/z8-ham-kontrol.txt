@@ -1,0 +1,6 @@
+Z8/Z10 ham veri kontrolü (10.12.2026, Claude Code, Baran'in makinesinde; DuckDB, ham s3://ham/satis/*/*.jsonl ve s3://ham/satis_baslangic_stok.csv)
+Sorgu 1: baslangic stok: ürün sayısı, en küçük, en büyük, 20'nin altındaki ürün sayısı
+  sonuç: 500 ürün, en küçük 40, en büyük 199, 20 altı 0
+Sorgu 2: 3.000.000 ham satırda adet <= 0, birim_fiyat < 0 ve geçersiz tür sayıları
+  sonuç: toplam 3000000, adet <= 0: 0, birim_fiyat < 0: 0, geçersiz tür: 0
+Not: kusurlu 5.986 satır yalnızca eksik ya da boş alanlardan oluşur; toplu işteki adet > 0 koşulu bu veride ek satır elemedi.
