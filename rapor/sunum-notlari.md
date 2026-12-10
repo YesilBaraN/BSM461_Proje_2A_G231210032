@@ -112,4 +112,4 @@ Soru gelirse: neden Spark? 3 M satır tek makineye sığar; kartın ölçeği (1
 - **10 Tepe yük (Ertuğrul):** kart tepesi (1.800/s) rahat; tepenin ~3 katında bellek bitti. Sorun yalnız yük değil: çökünce birikmiş lag ikinci çöküşe yol açtı, yığın sınırı kurtardı. Soru: üretimde yığın sınırı, lag alarmı, süpervizör, küme.
 - **11 Diğer kırılmalar (Ertuğrul):** akış işinin kendiliğinden toparlanması garanti değil, bu yüzden süpervizör. Soru: bölünmede C mi A mı? Stok için C (ISR yetersizse yazmayı reddet), normalde de gecikme pahasına tutarlılık (PC/EC). "CA seçtik" deme.
 - **12 Bulgu (Ertuğrul):** her bulgunun bir sorgusu ve bir ölçümü var; desen üreticinin kodundan değil veriden gösterildi. Soru: veri sentetik; yöntem gerçek veriye aynen uygulanır.
-- **13 Kapanış (herkes):** üç kart özetten ibarettir; yeni bilgi vermeyin. "Sorularınız?" deyip bekleyin. Depo adresi slaytta yazılı.
+- **13 Kapanış (herkes):** slaytta yalnız "Teşekkürler" ve depo adresi var. Teşekkür edip "sorularınız?" diye sorun ve bekleyin.

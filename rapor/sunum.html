@@ -49,10 +49,10 @@
   .kapak .isimler span { font-size: 15pt; color: #5A6472; }
   .kapak .hoca { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; font-size: 15pt; color: #5A6472; text-align: center; }
   .kapanis { padding: 14mm 20mm 12mm; border-top: 8mm solid #1A3A6B; }
-  .kapanis .orta { text-align: center; padding-top: 12mm; }
-  .kapanis .baslik { font-size: 54pt; font-weight: bold; color: #1A3A6B; line-height: 1.1; }
+  .kapanis .orta { text-align: center; padding-top: 52mm; }
+  .kapanis .baslik { font-size: 66pt; font-weight: bold; color: #1A3A6B; line-height: 1.1; }
   .kapanis .altbaslik { font-size: 30pt; color: #222B38; margin-top: 2mm; }
-  .kapanis .depo { margin-top: 8mm; text-align: center; font-size: 19pt; color: #1A3A6B; font-weight: bold; }</style>
+  .kapanis .depo { margin-top: 14mm; text-align: center; font-size: 19pt; color: #1A3A6B; font-weight: bold; }</style>
 </head>
 <body>
 
@@ -301,15 +301,8 @@ docker compose exec araclar python \
 <section class="s kapanis">
   <div class="orta">
     <div class="baslik">Teşekkürler</div>
-    <div class="altbaslik">Sorularınız?</div>
-  </div>
-  <div class="k3" style="margin-top:8mm">
-    <div class="kart"><h2>Ne kurduk</h2><ul><li>Üretici → Kafka → Spark (akış + toplu) → Delta/Parquet (S3) → MongoDB → pano</li><li>Tek bilgisayar, Docker Compose, README ile sıfırdan çalışır</li></ul></div>
-    <div class="kart"><h2>Başlıca kararlar</h2><ul><li>Parquet snappy + Delta Lake</li><li>Broadcast join</li><li>Ciro watermark 540 s, stok ayrı iş 1800 s</li><li>3 bölüm, anahtar <code>urun_id</code></li></ul></div>
-    <div class="kart"><h2>Nerede kırıldı</h2><ul><li>~5600 olay/s: sürücü belleği (1 GB) bitti</li><li>Kafka 60 s kapalı, geç veri, yarım yazma, küçük dosya</li><li>Eksik veri hata vermez: ham veriyle karşılaştırma gerekir</li></ul></div>
   </div>
   <div class="depo">Kod, ölçümler ve kanıtlar: github.com/YesilBaraN/BSM461_Proje_2A_G231210032</div>
-  <div class="alt"><span>Grup G231210032 · Ahmet Görkem Yavuz · Baran Yeşilyurt · Ertuğrul Kabaoğlu</span><span>13 / 13</span></div>
 </section>
 </body>
 </html>
