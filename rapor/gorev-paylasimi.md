@@ -31,18 +31,25 @@ okumak, savunmayı öğrenmek, katkınızı yazmak. Bu dağılım bir **öneridi
    (rapordaki sayılar 21–28 Kasım ölçümleridir).
 4. Raporun tamamını oku; anlamadığın ya da katılmadığın cümleyi işaretle.
 
-## Ahmet Görkem Yavuz — mimari, ölçek, servis, bulgular
-- **Rapor bölümleri:** §3 Mimari (Z0), §4 Ölçek (Z1), §9 Servis deposu ve pano (Z6, Z9), §10 Veri kalitesi (Z10).
-- **Kendin çalıştır:**
+## Ahmet Görkem Yavuz — gelişme (rapor s. 8–14): toplu hat, akış, servis
+- **Rapor bölümleri:** §7 Toplu hat (Z5), §8 Akış hattı (Z8), §9 Servis deposu ve pano (Z6, Z9).
+- **Kendin çalıştır** (dört terminal; ilk ikisi akış işleri):
+  ```
+  docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic satislar --partitions 3
+  docker compose exec spark spark-submit is/akis_satis.py --etiket demo --sorgular ham ciro --watermark-s 540 --baslangic latest
+  docker compose exec spark spark-submit --driver-memory 2g --conf spark.ui.enabled=false is/akis_satis.py --etiket demo --sorgular stok --watermark-s 1800 --baslangic latest
+  docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --hiz 100 --sure 300
+  ```
+  Ardından servis ve toplu hat:
   ```
   docker compose exec -e MAKINE=<adin> araclar python araclar/mongo_yukle.py
-  docker compose exec araclar python analiz/grafikler.py
+  docker compose exec spark spark-submit is/toplu_satis.py --join broadcast
   ```
-- **Savunman gereken:** neden tepeye göre planlandı; 11,9 TB nasıl hesaplandı; neden MongoDB, gömme modeli; garanti tablosunun 7 satırı.
-- **Sunum:** slayt 1 (0–2 dk) ve slayt 6 (9–10 dk).
+- **Savunman gereken:** ciro için neden 540 s, stok için neden ayrı işte 1800 s; "tam bir kez"in sınırı; her `Exchange` neden orada, broadcast ↔ sortmerge; neden MongoDB ve gömme modeli; garanti tablosunun 7 satırı.
+- **Sunum:** slayt 3 (watermark) ve slayt 4 (canlı akış), 3,5–7 dk. Yedek ekran kaydını sen al.
 
-## Baran Yeşilyurt — depolama ve toplu hat
-- **Rapor bölümleri:** §5 Depolama (Z2, Z4, Z7), §7 Toplu hat (Z5).
+## Baran Yeşilyurt — giriş (rapor s. 1–7): mimari, ölçek, depolama, bölümleme
+- **Rapor bölümleri:** özet, §3 Mimari (Z0), §4 Ölçek (Z1), §5 Depolama (Z2, Z4, Z7), §6 Bölümleme (Z3).
 - **Uyarı:** `yavas-yaz` ana `s3a://tablolar/satis` tablosunu üzerine yazar (Delta'da yeni sürüm olarak, geri alınabilir). Bu deneyi yalnız sonuçları `mongo_yukle`/`dogrulama_toplu` ile yeniden doğrulamaya hazırken yap; sonra `docker compose exec spark spark-submit is/toplu_satis.py --join broadcast` ile tabloyu yeniden kur.
 - **Kendin çalıştır — yarıda kesme deneyi** (rapordaki “kesme bir betikle yapıldı” cümlesini bundan sonra güncelleyebilirsin):
   ```
@@ -54,21 +61,18 @@ okumak, savunmayı öğrenmek, katkınızı yazmak. Bu dağılım bir **öneridi
   ```
   Aynısını `--bicim parquet` ile tekrarla (ilk çalıştırma yalnız kopya oluşturur; komutu yeniden ver).
 - **İş çalışırken** `http://localhost:4040` sayfasını aç; aşama ve görev süresi dağılımını kendin gör.
-- **Savunman gereken:** snappy ↔ zstd; her `Exchange` neden orada; broadcast ↔ sortmerge; küçük dosya ve `OPTIMIZE`.
-- **Sunum:** slayt 2 ve 3 (2–5 dk).
+- **Savunman gereken:** neden tepeye göre planlandı, 11,9 TB nasıl hesaplandı; snappy ↔ zstd; küçük dosya ve `OPTIMIZE`; Delta ve yarıda kesme; neden 3 bölüm ve `urun_id`, tuzlama; C/A ve PACELC.
+- **Sunum:** slayt 1 (omurga) ve slayt 2 (Delta ve depolama), 0–3,5 dk.
 
-## Ertuğrul Kabaoğlu — akış, bölümleme, kırılma
-- **Rapor bölümleri:** §6 Bölümleme (Z3), §8 Akış hattı (Z8), §11 Kırılma (Z11 · 20 puan).
-- **Kendin çalıştır** (dört terminal; ilk ikisi akış işleri):
+## Ertuğrul Kabaoğlu — sonuç (rapor s. 15–22): veri kalitesi, kırılma
+- **Rapor bölümleri:** §10 Veri kalitesi ve bulgular (Z10), §11 Kırılma (Z11 · 20 puan), §12 YZ beyanı, kaynakça, katkı ve ekler.
+- **Kendin çalıştır:**
   ```
-  docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic satislar --partitions 3
-  docker compose exec spark spark-submit is/akis_satis.py --etiket demo --sorgular ham ciro --watermark-s 540 --baslangic latest
-  docker compose exec spark spark-submit --driver-memory 2g --conf spark.ui.enabled=false is/akis_satis.py --etiket demo --sorgular stok --watermark-s 1800 --baslangic latest
-  docker compose exec araclar python araclar/uretici.py --grup G231210032 --sablon satis --hiz 100 --sure 300
+  docker compose exec araclar python analiz/grafikler.py
   ```
-  Üretim sürerken bir kez `docker compose stop kafka`, 60 sn sonra `docker compose start kafka`; akış işine ne olduğunu not et.
-- **Savunman gereken:** ciro için neden 540 s, stok için neden ayrı işte 1800 s; “tam bir kez”in sınırı; C/A ve PACELC; OOM ve `--maks-ofset`.
-- **Sunum:** slayt 4 ve 5 (5–9 dk). Yedek ekran kaydını sen al.
+  Akış üretimi sürerken bir kez `docker compose stop kafka`, 60 sn sonra `docker compose start kafka`; akış işine ne olduğunu not et (komutlar Görkem bölümünde).
+- **Savunman gereken:** kirli kayıt kararı (5.940 ↔ 5.932); A1 ve A2 bulguları; kırılma deneyleri: tepe yük, OOM ve `--maks-ofset`, Kafka durdurma, yeniden başlatma; üretimde ne yapılır.
+- **Sunum:** slayt 5 (bulgu) ve slayt 6 (kırılma), 7–10 dk.
 
 ## Birlikte
 | Ne zaman | İş |

@@ -6,11 +6,16 @@ kendi cümlelerinizle söyleyebilmelisiniz. Süre kesindir: 10. dakikada sunum k
 ## Bölüşüm (öneri; değiştirin)
 | Dakika | Slayt | Kim | Söylenecek ana cümle |
 |---|---|---|---|
-| 0–2 | 1 omurga | Görkem | Olay → Kafka → Spark (akış ve toplu) → S3/Delta → MongoDB / Python grafikleri; her kutunun sürümü slaytta |
-| 2–5 | 2 ve 3 karar | Baran | Watermark 540 s ve bedeli; Delta ve yarıda kesme |
-| 5–7 | 4 canlı | Ertuğrul | İki akış işi + üretici, Spark UI'da ciro işi |
-| 7–9 | 5 kırılma | Ertuğrul | 2000 dayandı, ~5600 OOM, maks-ofset ile kurtardık |
-| 9–10 | 6 bulgu | Görkem | Cuma 1,74 kat; en kalabalık mağaza m² başına en verimsiz |
+Rapor da aynı üçlü bölünmeyi izler: **giriş** s. 1–7 (Baran), **gelişme** s. 8–14 (Görkem), **sonuç** s. 15–22 (Ertuğrul). Sunumda iki slayt başına bir kişi: Baran 1–2, Görkem 3–4, Ertuğrul 5–6. Yedek slayt (7) yalnız soru gelirse açılır. Sunum slaytlardan yapılır; rapor anlatılmaz, soru gelince dayanak olur.
+
+| Dakika | Slayt | Kim | Söylenecek ana cümle |
+|---|---|---|---|
+| 0–1,5 | 1 omurga | Baran | Olay → Kafka → Spark (akış ve toplu) → S3/Delta → MongoDB / Python grafikleri; her kutunun sürümü slaytta |
+| 1,5–3,5 | 2 Delta ve depolama | Baran | Yazma sırasında `kill -9`: Delta değişmedi, çıplak Parquet okunamadı; snappy ↔ zstd bedeli |
+| 3,5–5,5 | 3 watermark | Görkem | 540 s ve bedeli; stok için ayrı iş 1800 s, ölçülen fark 0 |
+| 5,5–7 | 4 canlı akış | Görkem | İki akış işi + üretici, Spark UI'da ciro işi |
+| 7–8,5 | 5 bulgu | Ertuğrul | Cuma 1,74 kat; en kalabalık mağaza m² başına en verimsiz |
+| 8,5–10 | 6 kırılma | Ertuğrul | 2000 dayandı, ~5600 OOM, maks-ofset ile kurtardık |
 
 ## Gösterim öncesi hazırlık
 1. Bilgisayarda yığın ayakta olsun: `docker compose --profile servis up -d`, `./dogrula.sh`.
@@ -61,7 +66,7 @@ Stok birikimli olduğu için hata kalıcıydı. **Karar ve uygulama:** stok ayr�
 Mağaza başına ortalama dakikada 609 bin – 1,87 milyon TL (kanit/akis-ciro-magaza-ozet.txt). "Ani düşüş" ölçütümüz (önceki dakikaya göre %20) toplamda hiç tetiklenmedi (en büyük %7,0) ama mağaza düzeyinde 560 mağaza-dakikanın 22'sinde tetiklendi: tek mağazada gürültüden ayıramıyor. Gerçek sistemde mağaza başına eşik ya da hareketli ortalama gerekir.
 
 **60 s + 540 s = 600 s; tetik 10 s değil mi?**
-Evet: watermark yalnız tetik anlarında ilerlediği için kesinleşme en çok bir tetik aralığı (10 s) geç olabilir. Bu küçük taşmayı kabul ettik; ölçmedik.
+Evet: watermark yalnız tetik anlarında ilerlediği için kesinleşme en çok bir ila iki tetik aralığı (10–20 s) geç olabilir (watermark yığın sonunda hesaplanıp sonraki yığında uygulanır). Bu küçük taşmayı kabul ettik; ölçmedik.
 
 **Stoku neden MongoDB'ye yazmadınız?**
 Bilinçli kapsam sınırı: toplu özetler MongoDB'de, akış sonuçları Delta'da. Her tetikte yazmak ikinci bir idempotent hedef ister; denemedik. Üretimde foreachBatch içinde anahtarla yazılır ve 200 ms sınırı o akış için de ölçülür.
@@ -81,4 +86,4 @@ Toplu iş adet > 0 arar ve karantinaya ayırır; akış yalnız eksik alan ve ge
 Spark tek sorguda birden çok watermark'ı küresel bir ilkeyle (varsayılan en küçük) birleştirir; iki sorgunun farklı watermark'ı olması için ayrı iş en temiz yoldu. Bedeli: konu iki kez okunur (0,28 MB/s'de ihmal edilebilir). Bunu ayrıca denemedik.
 
 ## Süre uyarısı
-Slayt 2 yoğun (tablo + iki kutu, 3 dakikalık dilimin yarısı). Tabloda yalnız "seçilen" ve "alternatif" satırlarını söyleyin; ayrıntıyı sorulursa verin. Slayt 4 için iki Spark işini sunumdan önce başlatın, canlıda yalnız üreticiyi ~45 s çalıştırın ya da ekran kaydını oynatın.
+Slayt 3 (watermark) yoğun: tablo + iki kutu, 2 dakikaya sığması için tabloda yalnız "seçilen" ve "alternatif" satırlarını söyleyin; ayrıntıyı sorulursa verin. Slayt 4 için iki Spark işini sunumdan önce başlatın, canlıda yalnız üreticiyi ~45 s çalıştırın ya da ekran kaydını oynatın.
