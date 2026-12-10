@@ -1,3 +1,5 @@
+> **Güncel takvim ve kişi başına görev paketi: [son-gun-gorevleri.md](son-gun-gorevleri.md)** (10-11 Aralık). Bu dosyadaki tarihler eskidir; komutlar geçerlidir.
+
 # Görev paylaşımı — grup G231210032 · teslim 11 Aralık 2026 Cuma 23.59
 
 Kod, ölçümler, rapor taslağı ve sunum hazır. Kalan işler **yalnız sizin yapabileceğiniz** işler: kendi bilgisayarınızda çalıştırmak,

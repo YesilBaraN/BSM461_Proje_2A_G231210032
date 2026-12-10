@@ -1,3 +1,5 @@
+> **Güncel takvim ve kişi başına görev paketi: [son-gun-gorevleri.md](son-gun-gorevleri.md)** (10-11 Aralık). Bu dosyadaki tarihler eskidir; komutlar geçerlidir.
+
 # Arkadaşlar için yalnız komutlar (PowerShell)
 
 Teknik deneylerin ve rapor düzeltmelerinin geri kalanı Baran'ın oturumunda yapılıyor. Sizden gereken: **kendi bilgisayarınızda

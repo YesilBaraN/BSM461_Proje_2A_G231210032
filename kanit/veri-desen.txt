@@ -1,0 +1,5 @@
+VERİDEN DESEN — temiz satır: 2,988,082
+tür · satır · oran · adet min / ortalama / maks
+satis · 2,688,726 · %89.98 · 1 / 3.0 / 5
+stok_girisi · 180,063 · %6.03 · 20 / 110.22 / 200
+iade · 119,293 · %3.99 · 1 / 3.0 / 5

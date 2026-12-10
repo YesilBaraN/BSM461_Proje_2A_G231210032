@@ -344,7 +344,7 @@ Kit **tek bilgisayarda** çalışmak için sadeleştirildi. Gerçek bir sistemde
 
 ## Bu depoda kitten farklar (BSM 461 grubunun değişiklikleri)
 
-Başlangıç kiti commit `11d3993` üzerine kurulmuştur. Aşağıdakiler kitten **farklıdır**; yedekleri `_yedek/` altındadır.
+Başlangıç kiti commit `11d3993` üzerine kurulmuştur. Aşağıdakiler kitten **farklıdır**; değişmeden önceki hâlleri kitin `11d3993` commit'indedir.
 
 | Dosya | Değişiklik | Neden |
 |---|---|---|
@@ -378,8 +378,10 @@ docker compose exec -e MAKINE=<ad> spark spark-submit is/akis_olc.py --etiket ka
 Kırılma deneyleri: çıktılar `kanit/kirilma-deneyi-*.txt` ve `kanit/akis-deneyi-*.txt`; yeniden başlatma için akış işi `kill -9` ile öldürülüp
 **aynı `--etiket`** ile yeniden başlatılır; Kafka durdurma için `docker compose stop kafka` / `start kafka`; tepe yük için üretici `--hiz 2000` ve `6000`.
 
-Akış sonucu grafiği (Şekil 4): `docker compose exec spark spark-submit analiz/akis_ciro_aktar.py --etiket w540` ardından
+Akış sonucu grafiği (Şekil 5): `docker compose exec spark spark-submit analiz/akis_ciro_aktar.py --etiket w540` ardından
 `docker compose exec araclar python analiz/grafik_akis.py --etiket w540` (`kanit/grafik-akis-ciro-w540.png`).
+Anlık stok grafiği (Şekil 5b): `docker compose exec spark spark-submit analiz/akis_stok_aktar.py --etiket ayri` ardından `docker compose exec araclar python analiz/grafik_akis_stok.py --etiket ayri --esik 20` (`kanit/grafik-akis-stok-ayri.png`).
+Veri desenlerinin veriden ölçümü: `docker compose exec araclar python analiz/veri_desen.py` (`kanit/veri-desen.txt`).
 Watermark 540 s koşusu: `--etiket w540 --watermark-s 540` (aynı reçete, `kanit/akis-deneyi-w540.txt`).
 
 ### Sıfırdan kurulumda dikkat (README'yi boş klasörde izleme denemesinden, 22.11.2026)
@@ -405,3 +407,14 @@ asıl tabloya dokunmaz; `--yalniz-kontrol` ile aynı sorgular asıl tabloda yeni
 Ek ölçüm: `is/akis_satis.py --durum-gunlugu 60` her 60 s sorgu başına durum satırı ve belleğini yazar. Eşleşmiş watermark koşusu (540 ve 1800 s aynı anda): ikinci işe `--conf spark.ui.enabled=false` verilir; çıktı `kanit/akis-deneyi-es540.txt`, `es1800.txt`.
 
 Kararın doğrulaması (iki işli akış): `kanit/akis-deneyi-ayri.txt`, `kanit/bagimsiz-dogrulama-ayri.txt`, `kanit/a2-stok-ayri.txt`.
+
+## Deney betikleri (`araclar/deney/`)
+
+Rapordaki kırılma ve kesme deneylerinde kullanılan betikler **olduğu gibi** konmuştur; yollar yazarın WSL kopyasına göre yazılmıştır (`/opt/bsm461`, ya da depoyu `/mnt/c/...` altında bulan `cd`), kendi makinenizde ilk satırlardaki `cd` yolunu değiştirin.
+Yalnız bu betikler depoda vardır; 21–28 Kasım koşularının (tepe yük, watermark, ilk yeniden başlatma, Kafka kesintisi) kendi betikleri kaydedilmedi, bu deneylerin komutları rapordaki tabloda ve `kanit/kirilma-deneyi-*.txt` başlıklarındadır.
+
+| Betik | Ne yapar | Kanıt dosyası |
+|---|---|---|
+| `kesme.sh`, `kontrol.sh` | `delta_deney.py` yazarken `kill -9` ile keser, ardından tabloyu okur (Delta ve çıplak Parquet) | `kanit/kesme-delta.txt`, `kanit/kesme-parquet.txt` |
+| `yeniden_baslatma_ybs.sh` | Nihai tasarımla (ham+ciro 540 s, stok 1800 s) `kill -9`, aynı checkpoint ile yeniden başlatma ve Kafka 60 s kesintisi | `kanit/kirilma-deneyi-yeniden-baslatma-son.txt` |
+| `oom_tekrar.sh` | 6000 olay/s tepe yükü yeniden koşar ve sürücü günlüğündeki `OutOfMemoryError` satırlarını kayda alır | `kanit/kirilma-deneyi-oom-gunluk.txt` |

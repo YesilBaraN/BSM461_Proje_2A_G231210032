@@ -1,0 +1,2 @@
+ürün 500 · eşik (20) altı 24 · negatif 17 · medyan 286 · en düşük -43 · en yüksek 86806 · histogramda gösterilmeyen (> 1500): 33 ürün
+→ /kit/kanit/grafik-akis-stok-ayri.png

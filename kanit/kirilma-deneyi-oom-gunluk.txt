@@ -1,0 +1,15 @@
+[19:22:59] OOM tekrar kosusu: etiket=tepe6kb, hiz=6000, sure=240, watermark=300 s, ham+ciro+stok tek is, 1 GB surucu
+[19:23:01] akis isi baslatildi; ayaga kalkmasi icin 100 s bekleniyor
+[19:24:41] uretici basliyor (6000 olay/s hedef, 240 s)
+[19:29:06] uretici bitti: toplam 1.440.000 olay
+[19:31:37] ### isin durumu (surec satiri sayisi, 0 = dusmus): 0
+[19:31:37] ### gunlukte OutOfMemory|StreamingQueryException|terminated with error satir sayisi: 7
+[19:31:37] ### ham gunluk alintisi (ilk 12 eslesen satir, 240 karakterle kisaltildi)
+209:java.lang.OutOfMemoryError: Java heap space
+243:16:28:54 ERROR MicroBatchExecution: Query [id = 0e9c6dc3-b596-492c-a0c9-d8d71ab8a364, runId = cbd16fd0-541f-4661-b838-31693743eaa6] terminated with error
+244:java.lang.OutOfMemoryError: Java heap space
+277:Exception in thread "stream execution thread for [id = 0e9c6dc3-b596-492c-a0c9-d8d71ab8a364, runId = cbd16fd0-541f-4661-b838-31693743eaa6]" java.lang.OutOfMemoryError: Java heap space
+316:pyspark.errors.exceptions.captured.StreamingQueryException: [STREAM_FAILED] Query [id = 0e9c6dc3-b596-492c-a0c9-d8d71ab8a364, runId = cbd16fd0-541f-4661-b838-31693743eaa6] terminated with exception: Java heap space
+502:16:28:55 ERROR MicroBatchExecution: Query [id = 306d4238-5484-49f8-bc53-e297c37f37dc, runId = 1cabeae5-68f4-46d4-b8b1-edc1279f76f9] terminated with error
+737:16:28:55 ERROR MicroBatchExecution: Query [id = 71086010-7ac6-41a9-84ad-f1508a2d0a57, runId = d0308cc6-852a-4454-8216-e5581f495720] terminated with error
+[19:31:38] BITTI

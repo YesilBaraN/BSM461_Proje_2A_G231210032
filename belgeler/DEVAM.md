@@ -6,7 +6,7 @@
 > `s3://ham/_deneme_yedek/` altında kaldı, **rapora girmez**. Kararlar (şablon, watermark, kip, pano, kodek, eşik) sohbette bir üye tarafından verildi; üç üyenin imzalı katkı beyanıyla doğrulanacak.
 
 ## Sabitler
-- Grup üyeleri: Ahmet Görkem Yavuz (`G231210032`), Baran Yeşilyurt (`G231210078`), Ertuğrul Kabaoğlu (`G231210376`). Numaralar kullanıcıdan; ad eşleşmesi tasarim-alzheimer belgeleri ve GitHub profillerinden (28.11.2026, kullanıcı onayladı). GitHub ortakları: `ahmtgrkem`, `Wujin0` (davet 28.11.2026 gönderildi).
+- Grup üyeleri: Ahmet Görkem Yavuz (`G231210032`), Baran Yeşilyurt (`G231210078`), Ertuğrul Kabaoğlu (`G231210376`). Numaralar kullanıcıdan; ad eşleşmesi kullanıcının verdiği bilgiler ve GitHub profillerinden (28.11.2026, kullanıcı onayladı). GitHub ortakları: `ahmtgrkem`, `Wujin0` (davet 28.11.2026 gönderildi).
 - Şube: **2. Öğretim A (2A)**.
 - **Grup kodu: `G231210032`** (üç numaranın en küçüğü; hepsi `G` önekli, harf belirsizliği yok).
 - Senaryo kartı (`kanit/senaryo.txt`, şablon satis): 900 olay/s · tepe 2× · uyarı 600 s · geç veri %5, ≤30 dk · kayıp ≤%0,1 · saklama 1095 gün · p99 ≤200 ms.
