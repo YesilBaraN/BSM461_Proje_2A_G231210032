@@ -12,6 +12,8 @@ Bunları kimse sizin yerinize yapamaz; katkı beyanı kendi imzanızla hocaya gi
 | 11 Aralık, öğleye kadar | Ertuğrul | **Yedek ekran kaydı** (30–60 s) |
 | 11 Aralık, öğleden sonra | Baran | İkisinin commit'lerini `git pull` ile alır, kendi katkı satırını yazar, teslim sırası (aşağıda) **18.00'e kadar** bitsin; 23.59'a bırakmayın |
 
+> **Teknik doğrulama yapıldı:** 10 Aralık'ta temiz bir klondan README'nin tamamı (kurulum, 3 milyon olay, depolama ölçümleri, toplu hat, MongoDB, grafikler, iki akış işi ve doğrulamalar) 11 komutun hepsi `rc=0` ile çalıştı; çift sayım 0, stok farkı 0 (kanit/sifirdan-deneme-5-10aralik.txt). Bunu **Claude Code, Baran'ın makinesinde** yaptı. Yani aşağıdaki komutların çalıştığı biliniyor; ama bu, sizin kendi bilgisayarınızdaki denemenizin ve yönergedeki Adım 17'nin (kodu en az yazan üyenin sıfırdan denemesi) yerine **geçmez**.
+>
 > **Katkı satırı sırası önemli:** `rapor/rapor.html` §13'te üç satır art arda duruyor (Görkem, Baran, Ertuğrul). Aynı anda ya da komşu satırlara
 > yazarsanız birleştirme çakışması çıkar. Görkem ve Ertuğrul önce, Baran en son yazar. Çakışma olursa kendi başınıza çözmeyin, Baran'a yazın.
 

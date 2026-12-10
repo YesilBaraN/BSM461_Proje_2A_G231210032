@@ -1,0 +1,51 @@
+README sifirdan denemesi #5 (10.12.2026) - Claude Code, Baran Yesilyurt'un makinesinde (WSL, Docker Engine), Baran'in istegiyle.
+NOT: Bu, yonergenin Adim 17'sindeki "kodu en az yazan uyenin" denemesi DEGILDIR; teknik dogrulamadir. Uye denemesi ayrica yapilmalidir.
+Yontem: deponun yerel HEAD'i (78278cd) bos klasore klonlandi, ayri compose projesi (bsm461f2, bos hacimler), README'nin 1-5. adim komutlari
+aynen calistirildi; tek fark: etkilesimsiz kabukta calistigi icin her "docker compose exec"e -T eklendi.
+Ilk deneme betigimdeki bir hata yuzunden 2. adimda yarim kaldi (komut dosyasini exec okudu); README'den degil. Duzeltilip bos hacimlerle yeniden kosuldu; asagisi o kosunun gunlugudur.
+-----[19:48:01] klon tamam: 78278cd Bağımsız denetim bulgularının düzeltilmesi: ciro/snappy gerekçeleri, OOM ham günlük kanıtı, stok grafiği, veriden desen ölçümü, deney betikleri, kişi başına son gün görev paketi
+[19:48:01] README 1-4. adim komut sayisi: 11
+[19:48:01] ADIM 1: docker compose --profile servis up -d --build
+[19:48:18]    rc=0 süre=17 s · 0 adet ❌ · son satır:  Container bsm461-spark  Started
+[19:48:18] ADIM 2: docker compose exec -T araclar python araclar/dogrula.py
+[19:48:28]    rc=0 süre=10 s · 0 adet ❌ · son satır:   🎉 Çekirdek kit çalışıyor.
+[19:48:28] ADIM 3: docker compose exec -T spark spark-submit is/dogrula_spark.py
+[19:51:55]    rc=0 süre=207 s · 0 adet ❌ · son satır: 🎉 Spark tarafı çalışıyor.
+[19:51:55] ADIM 4: docker compose exec -T araclar python araclar/uretici.py --grup G231210032 --sablon satis --toplu 3000000 --gun 14
+[19:52:42]    rc=0 süre=47 s · 0 adet ❌ · son satır: ✓ toplam 3.000.000 satır S3'e yazıldı (içinde 5.940 tekrar) · grup G231210032
+[19:52:42] ADIM 5: docker compose exec -T -e MAKINE=benim-pc spark spark-submit is/olcum_bicim.py --sablon satis
+[19:54:11]    rc=0 süre=89 s · 0 adet ❌ · son satır: Bitti. Kararınızı (hangi kodek, neden) bu sayılara dayandırın; alternatifi de bir cümleyle tartışın.
+[19:54:11] ADIM 6: docker compose exec -T -e MAKINE=benim-pc spark spark-submit is/olcum_carpiklik.py --sablon satis --adaylar urun_id magaza_id siparis_id
+[19:55:19]    rc=0 süre=68 s · 0 adet ❌ · son satır: anahtar başına sıra garantisi ve tek adımda groupBy kaybolur (iki aşamalı toplama gerekir). Bedelini yazın.
+[19:55:19] ADIM 7: docker compose exec -T -e MAKINE=benim-pc spark spark-submit is/toplu_satis.py --join broadcast
+[19:57:09]    rc=0 süre=110 s · 0 adet ❌ · son satır: 
+[19:57:09] ADIM 8: docker compose exec -T -e MAKINE=benim-pc spark spark-submit is/delta_deney.py --sablon satis --adim ikinci-yazma
+[19:57:40]    rc=0 süre=31 s · 0 adet ❌ · son satır: önce 2988082 · sonra 2805925 · versionAsOf 0 → 2988082  (eski sürüm hâlâ okunuyor: True)
+[19:57:40] ADIM 9: docker compose exec -T -e MAKINE=benim-pc araclar python araclar/mongo_yukle.py
+[19:57:44]    rc=0 süre=4 s · 0 adet ❌ · son satır:   kategori_siralamasi_ciroya_gore: p50 0.35 ms · p99 1.116 ms
+[19:57:44] ADIM 10: docker compose exec -T araclar python analiz/grafikler.py
+[19:57:46]    rc=0 süre=2 s · 0 adet ❌ · son satır: → ilk iki mağaza toplam cironun %21.4'i
+[19:57:46] ADIM 11: docker compose exec -T araclar python analiz/dogrulama_toplu.py
+[19:57:49]    rc=0 süre=3 s · 0 adet ❌ · son satır:        3 183669   6.12
+[19:57:49] ADIM 5 (akis): konu, iki is, uretici 120 s
+[19:57:51]    konu rc=0
+[20:01:21]    uretici rc=0 · toplam 12.000 olay
+[20:03:10]    akis hata sayisi (OutOfMemory|StreamingQueryException): 0
+[20:04:08]    akis_olc rc=0
+[ölçüm] Z8 · ham_gelen_olay = 12002 olay  (tekrar 1) etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · tekil_olay = 11979 olay  (tekrar 1) etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · tekrar_eden_olay = 23 olay  (tekrar 1) etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · gec_olay = 597 olay  (tekrar 1) gecikme > 30 s · oran 0.0497 · etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · gecikme_p50_p95_enb = 0.0 / 0.0 / 1798.7 s  (tekrar 1) etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · uretici_gonderilen = 12000 olay  (tekrar 1) üretici çıktısı; tekrarlar dahil değil
+[ölçüm] Z8 · tekil_eksi_gonderilen = -21 olay  (tekrar 1) negatif: kusurlu kayıt elendi ya da olay kayboldu · pozitif: açıklayın
+[ölçüm] Z8 · pencerede_sayilan_olay = 11614 olay  (tekrar 1) etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · sayima_girmeyen_olay = 365 olay  (tekrar 1) tekil − sayılan · oran 0.0305 · kayıp sınırınızla karşılaştırın · etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · stok_izlenen_urun = 481 ürün  (tekrar 1) etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · stok_kritik_urun = 8 ürün  (tekrar 1) etiket=demo watermark=540s pencere=60s
+[ölçüm] Z8 · stok_negatif_urun = 6 ürün  (tekrar 1) negatif stok: veri mi kusurlu, model mi? yazın
+[20:04:47]    dogrulama_akis rc=0
+BAĞIMSIZ DOĞRULAMA — akış (ham tablosundan toplu yeniden hesap ↔ akışın yazdığı ciro ve stok)
+[demo] ciro: pencere×mağaza 412 · akış > ham (ÇİFT SAYIM) 0 · olay sayısı eşit 173 · ciro farklı 228 · tekil 11979 · sayılan 11614
+[demo] stok: ürün 481 · akış ≠ ham hesabı 0 ürün · toplam mutlak fark 0 adet · eşik(20) altı: ham hesabı 8, akış 8 · kararı değişen ürün 0
+[20:04:47] BITTI
