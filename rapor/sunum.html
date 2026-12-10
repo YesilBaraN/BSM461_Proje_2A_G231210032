@@ -34,24 +34,51 @@
   .stat span { font-size: 13pt; color: #DDE6F3; }
   .vurgu { background: #F1F4F8; border-left: 2.5mm solid #1A3A6B; border-radius: 2mm; padding: 2mm 5mm; font-size: 16.5pt; margin-top: 2.5mm; }
   .x table { font-size: 17.8pt; } .x ul { font-size: 18pt; } .x .kart ul, .x .kart p { font-size: 17pt; } .x .kart h2 { font-size: 18.5pt; } .x .vurgu { font-size: 17.5pt; }
-  /* kapak */
-  .kapak { padding: 11mm 16mm 9mm; background: #fff; }
-  .kapak .ust { font-size: 14pt; color: #5A6472; letter-spacing: .3pt; }
-  .kapak .baslik { font-size: 40pt; font-weight: bold; color: #1A3A6B; margin-top: 3mm; line-height: 1.1; }
-  .kapak .altbaslik { font-size: 22pt; color: #222B38; margin: 1.5mm 0 4mm; }
-  .kapak img { height: 93mm; margin: 0 auto; }
-  .kapak .isimler { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; font-size: 17pt; color: #5A6472; text-align: center; border-top: 1.5pt solid #DDE8F7; padding-top: 3mm; }
-</style>
+  /* kapak ve kapanış */
+  .kapak, .kapanis { background: #fff; }
+  .kapak { padding: 14mm 20mm 12mm; border-top: 8mm solid #1A3A6B; }
+  .kapak .ust { font-size: 17pt; color: #5A6472; letter-spacing: .3pt; }
+  .kapak .orta { position: absolute; left: 20mm; right: 20mm; top: 52mm; }
+  .kapak .baslik { font-size: 45pt; font-weight: bold; color: #1A3A6B; line-height: 1.08; }
+  .kapak .altbaslik { font-size: 28pt; color: #222B38; margin: 4mm 0 5mm; }
+  .kapak .cizgi { width: 60mm; height: 1.6mm; background: #1A3A6B; margin: 0 0 5mm; }
+  .kapak .grup { font-size: 19pt; color: #5A6472; }
+  .kapak .isimler { position: absolute; left: 20mm; right: 20mm; bottom: 24mm; display: flex; gap: 6mm; }
+  .kapak .isimler div { flex: 1; background: #F1F4F8; border-radius: 2.5mm; padding: 3mm 5mm; text-align: center; }
+  .kapak .isimler b { display: block; font-size: 22pt; color: #1A3A6B; }
+  .kapak .isimler span { font-size: 15pt; color: #5A6472; }
+  .kapak .hoca { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; font-size: 15pt; color: #5A6472; text-align: center; }
+  .kapanis { padding: 14mm 20mm 12mm; border-top: 8mm solid #1A3A6B; }
+  .kapanis .orta { text-align: center; padding-top: 12mm; }
+  .kapanis .baslik { font-size: 54pt; font-weight: bold; color: #1A3A6B; line-height: 1.1; }
+  .kapanis .altbaslik { font-size: 30pt; color: #222B38; margin-top: 2mm; }
+  .kapanis .depo { margin-top: 8mm; text-align: center; font-size: 19pt; color: #1A3A6B; font-weight: bold; }</style>
 </head>
 <body>
 
-<!-- 1 · KAPAK + OMURGA (yönerge: ilk slayt doldurulmuş omurga şeması; bu sayfa hem kapak hem omurga) -->
+<!-- 1 · KAPAK -->
 <section class="s kapak">
   <div class="ust">BSM 461 Büyük Veriye Giriş · Sakarya Üniversitesi · Dönem Projesi</div>
-  <div class="baslik">Gerçek Zamanlı Satış ve Stok Takibi Hattı</div>
-  <div class="altbaslik">Kafka · Spark · Delta Lake · MongoDB</div>
-  <img src="../kanit/sekil1-omurga.png" alt="Omurga şeması">
-  <div class="isimler">Grup G231210032 (2A) · Ahmet Görkem Yavuz · Baran Yeşilyurt · Ertuğrul Kabaoğlu</div>
+  <div class="orta">
+    <div class="baslik">Gerçek Zamanlı Satış ve Stok Takibi Hattı</div>
+    <div class="altbaslik">Kafka · Spark · Delta Lake · MongoDB</div>
+    <div class="cizgi"></div>
+    <div class="grup">Grup G231210032 · Şube 2A · Şablon 2 (perakende satış ve stok)</div>
+  </div>
+  <div class="isimler">
+    <div><b>Ahmet Görkem Yavuz</b><span>G231210032</span></div>
+    <div><b>Baran Yeşilyurt</b><span>G231210078</span></div>
+    <div><b>Ertuğrul Kabaoğlu</b><span>G231210376</span></div>
+  </div>
+  <div class="hoca">Dr. Öğr. Üyesi Sümeyye Kaynak · Aralık 2026</div>
+</section>
+
+<!-- 2 · BARAN: omurga şeması -->
+<section class="s">
+  <h1>Mimari — omurga şeması</h1>
+  <div class="kim b">Baran</div>
+  <img src="../kanit/sekil1-omurga.png" alt="Omurga şeması" style="width:300mm; margin:0 auto;">
+  <div class="alt"><span>kanit/sekil1-omurga.png · rapor §3 (Tablo 1); tek bilgisayar, Docker Compose (proje bsm461)</span><span>2 / 13</span></div>
 </section>
 
 <!-- 2 · BARAN: ölçek -->
@@ -75,7 +102,7 @@
     <div class="kart"><h2>Tek makine mi, dağıtık mı?</h2><ul><li>Hafta 1 eşiği: &lt;10 GB dizüstü, birkaç TB dağıtık</li><li>11,9 TB ham ve büyüyor → <b>dağıtık depolama ve küme</b></li><li>3 M satırlık örnek tek makineye sığar; Spark, aynı kod kartın ölçeğine taşınsın diye</li></ul></div>
     <div class="kart"><h2>10× ve 100× olsaydı</h2><ul><li>10×: küme kipi, Kafka bölüm 3 → 12 gibi, çoğaltmalı depo</li><li>100×: JSON yerine sütunlu (1,2 PB → 144 TB), soğuk katman, RocksDB durum deposu, parçalı servis deposu</li><li>Bölüm başına 10 MB/s: varsayım, ölçmedik</li></ul></div>
   </div>
-  <div class="alt"><span>kanit/z1-hesap.txt · olcumler.csv (Z1) · rapor §4 (tablo hesaptır, ölçüm değil)</span><span>2 / 11</span></div>
+  <div class="alt"><span>kanit/z1-hesap.txt · olcumler.csv (Z1) · rapor §4 (tablo hesaptır, ölçüm değil)</span><span>3 / 13</span></div>
 </section>
 
 <!-- 3 · BARAN: dosya biçimi ve nesne deposu -->
@@ -94,7 +121,7 @@
     <div class="kart"><h2>Neden hızlı: pushdown</h2><ul><li><code>PushedFilters</code>: <code>tur ∈ {iade, satis}</code>, <code>urun_id</code> boş değil</li><li><code>ReadSchema</code>: yalnız 5 sütun okunur (sütun budama)</li><li>Satır grubu atlanamadı: 2.714.822 kaydın hepsi okundu (stok girişleri her günün dosyasında karışık, istatistik çakışıyor)</li></ul></div>
     <div class="kart"><h2>Nesne deposu düzeni (S3)</h2><ul><li><code>s3://ham/satis/tarih=…</code>: 14 dosya, ort. ≈33 MB</li><li><code>tarih=</code> bölümü: tek günü silmek 8 dosya, 0 satır yeniden yazım</li><li>LIST: 14 nesne 36,6 ms, 140 nesne 49,2 ms (tek çağrı); 1000 nesneden sonrası ölçülmedi</li><li>Klasör ve atomik yeniden adlandırma yok</li></ul></div>
   </div>
-  <div class="alt"><span>kanit/olcumler.csv (Z2, Z4) · explain-t1-broadcast-sp8.txt · z4-liste-suresi.txt · rapor §5.1–5.2</span><span>3 / 11</span></div>
+  <div class="alt"><span>kanit/olcumler.csv (Z2, Z4) · explain-t1-broadcast-sp8.txt · z4-liste-suresi.txt · rapor §5.1–5.2</span><span>4 / 13</span></div>
 </section>
 
 <!-- 4 · BARAN: Delta -->
@@ -112,7 +139,7 @@
     <div class="kart"><h2>Riskler ve sınırlar</h2><ul><li>VACUUM saklama süresinin (7 gün) altında eski sürümleri siler; zaman yolculuğu bozulur (ölçmedik)</li><li>Akışta her tetik yeni dosya: 900 s'de ham 277, ciro 424, stok 344 dosya; giderilmedi</li><li>Alternatif Iceberg: ölçmedik</li></ul></div>
   </div>
   <div class="vurgu"><b>Tablo biçimi olmasaydı:</b> yarıda kalan yazma bütün okuyucuları bozardı, kurtarma elle silme ve yeniden üretme gerektirirdi.</div>
-  <div class="alt"><span>kanit/kesme-*.txt · kesme-10aralik.txt · delta-gecmis.txt · akis-dosya-sayisi.txt · rapor §5.2–5.3</span><span>4 / 11</span></div>
+  <div class="alt"><span>kanit/kesme-*.txt · kesme-10aralik.txt · delta-gecmis.txt · akis-dosya-sayisi.txt · rapor §5.2–5.3</span><span>5 / 13</span></div>
 </section>
 
 <!-- 5 · GÖRKEM: toplu hat -->
@@ -138,7 +165,7 @@
       <div class="kart" style="margin-top:3mm"><h2>Sortmerge'in bedeli: çarpıklık</h2><p>En dolu görev medyanın <b>3,53 katı</b> kayıt okudu (163.486 / 266.170 / 939.114), 2,40× uzun sürdü: <code>urun_id</code> sıcak anahtarı (%21,63). Broadcast bu shuffle'ı kaldırır.</p><p><b>Sınır:</b> ürün tablosu belleğe sığmazsa sortmerge + tuzlama gerekir.</p></div>
     </div>
   </div>
-  <div class="alt"><span>kanit/explain-*.txt · spark-ui-*.png · bagimsiz-dogrulama-toplu.txt · olcumler.csv (Z5) · rapor §7</span><span>5 / 11</span></div>
+  <div class="alt"><span>kanit/explain-*.txt · spark-ui-*.png · bagimsiz-dogrulama-toplu.txt · olcumler.csv (Z5) · rapor §7</span><span>6 / 13</span></div>
 </section>
 
 <!-- 6 · GÖRKEM: watermark -->
@@ -162,7 +189,7 @@
     <div class="vurgu" style="margin:0"><b>Seçim:</b> ciro 540 s. Bedeli: kayıp sınırı aşılıyor (%3,52, sınırın ~35 katı); bunu biliyoruz ve ölçtük.</div>
     <div class="vurgu" style="margin:0"><b>Neden ciroda 1800 s değil?</b> Bedeli durum: aynı veride stok sorgusunda 540 s'de ~106 bin satır (27 MB) sabit, 1800 s'de 240 bin satır (65 MB) ve artıyor.</div>
   </div>
-  <div class="alt"><span>kanit/akis-deneyi-*.txt · z8-model-hesap.txt · rapor §8 (Tablo 11); update kipi: sonuç pencere kapanmadan görünür, sonradan güncellenir</span><span>6 / 11</span></div>
+  <div class="alt"><span>kanit/akis-deneyi-*.txt · z8-model-hesap.txt · rapor §8 (Tablo 11); update kipi: sonuç pencere kapanmadan görünür, sonradan güncellenir</span><span>7 / 13</span></div>
 </section>
 
 <!-- 7 · GÖRKEM: stok ayrı iş -->
@@ -184,7 +211,7 @@
     <div class="kart"><h2>Bedeli: durum büyüklüğü</h2><ul><li>Ölçüm: 540 s ~106 bin satır (27 MB) sabit; 1800 s 40. dakikada 240 bin (65 MB), büyüyor</li><li>Kart hızında hesap: stok işi ≈ 875 MB, sürücü 2 GB; ikinci iş ve checkpoint</li></ul></div>
     <div class="kart"><h2>Eşik 20 ve sınırlar</h2><ul><li>Satış ≤ 5 adet, en küçük stok girişi 20 → eşik 4 satışlık tampon</li><li>Eşik altı ürün: <b>24</b>/500 (17'si negatif: veri, satışı stoğa bakmadan üretiyor)</li><li>Tablo yalnız olay alan ürünleri içerir</li></ul></div>
   </div>
-  <div class="alt"><span>kanit/bagimsiz-dogrulama-akis*.txt · akis-deneyi-ayri.txt · z8-ham-kontrol.txt · rapor §8 (Tablo 11a)</span><span>7 / 11</span></div>
+  <div class="alt"><span>kanit/bagimsiz-dogrulama-akis*.txt · akis-deneyi-ayri.txt · z8-ham-kontrol.txt · rapor §8 (Tablo 11a)</span><span>8 / 13</span></div>
 </section>
 
 <!-- 8 · GÖRKEM: canlı akış -->
@@ -217,7 +244,7 @@ docker compose exec araclar python \
     <div class="kart"><h2>"Etkin olarak tam bir kez"</h2><ul><li>Ofset checkpoint'te, Kafka yeniden okunur</li><li>Yığın başına atomik commit + anahtarla <code>MERGE</code> + tekilleştirme</li><li><code>kill -9</code> sonrası kayıp ve ek çift sayım yok</li></ul></div>
     <div class="kart"><h2>A2 ve sınırlar</h2><ul><li>Stok: 500 üründen 24'ü eşik (20) altında</li><li>Ani düşüş ölçütü (%20): toplamda hiç, mağaza bazında 22/560 mağaza-dakikada tetiklendi</li><li>MongoDB'ye yalnız toplu özet gider</li></ul></div>
   </div>
-  <div class="alt"><span>Canlı gösterim aksarsa bu grafik ve ekran kaydı kullanılır · kanit/akis-ciro-magaza-ozet.txt · kirilma-deneyi-yeniden-baslatma-son.txt</span><span>8 / 11</span></div>
+  <div class="alt"><span>Canlı gösterim aksarsa bu grafik ve ekran kaydı kullanılır · kanit/akis-ciro-magaza-ozet.txt · kirilma-deneyi-yeniden-baslatma-son.txt</span><span>9 / 13</span></div>
 </section>
 
 <!-- 9 · ERTUĞRUL: tepe yük -->
@@ -236,7 +263,7 @@ docker compose exec araclar python \
     <div class="kart"><h2>Ders</h2><ul><li>Lag gecikme sorunu olmaktan çıkıp <b>bellek sorununa</b> döner</li><li>Veri Kafka'da durduğu sürece kurtarma mümkün: saklama süresi en kötü kurtarma süresinden uzun olmalı</li></ul></div>
     <div class="kart"><h2>Üretimde ne yapılır</h2><ul><li>Yığın sınırı (<code>maxOffsetsPerTrigger</code>), bellek ve yürütücü artırma</li><li>Lag alarmı, süpervizör, küme</li><li>Sınır: OOM'un hangi sorgunun durumundan doğduğunu ayırmadık</li></ul></div>
   </div>
-  <div class="alt"><span>kanit/kirilma-deneyi-tepe-yuk*.txt · kirilma-deneyi-oom-gunluk.txt · rapor §11 (Tablo 15)</span><span>9 / 11</span></div>
+  <div class="alt"><span>kanit/kirilma-deneyi-tepe-yuk*.txt · kirilma-deneyi-oom-gunluk.txt · rapor §11 (Tablo 15)</span><span>10 / 13</span></div>
 </section>
 
 <!-- 10 · ERTUĞRUL: diğer kırılma noktaları -->
@@ -254,7 +281,7 @@ docker compose exec araclar python \
     <tr><td>Tek düğüm kaybı</td><td>denenmedi</td><td>Broker ya da depo diski: konu / tablo erişilemez</td><td>Çoğaltma</td></tr>
   </table>
   <div class="vurgu"><b>Dersler:</b> kesintide işin düşmesi kesin değil, bu yüzden süpervizör gerek · eksik veri hata vermez, ancak ham veriyle karşılaştırınca görülür · bölünmede stok için C: ISR yetersizse yazmayı reddet (PC/EC).</div>
-  <div class="alt"><span>kanit/kirilma-deneyi-kafka.txt · bagimsiz-dogrulama-akis.txt · akis-dosya-sayisi.txt · rapor §11 (Tablo 14)</span><span>10 / 11</span></div>
+  <div class="alt"><span>kanit/kirilma-deneyi-kafka.txt · bagimsiz-dogrulama-akis.txt · akis-dosya-sayisi.txt · rapor §11 (Tablo 14)</span><span>11 / 13</span></div>
 </section>
 
 <!-- 11 · ERTUĞRUL: bulgu -->
@@ -267,24 +294,22 @@ docker compose exec araclar python \
     <div class="kart"><h2>Kategori (T1)</h2><ul><li>Kozmetik cironun <b>%25,6</b>'sını üretiyor</li><li>İade oranı tüm kategorilerde %4,42–%4,51: sorun kategoriye özgü değil</li><li>Brüt kâr oranı: spor %47,7, kozmetik %29,0</li></ul></div>
     <div class="kart"><h2>Veri kalitesi</h2><ul><li>Kirli kayıt 5.986 / 3 M: karantinaya</li><li>Tekrar 5.940 (%0,198); geç olay %5,03–5,05</li><li>Çarpık anahtar: ürün 1 = %21,63</li><li>Spark ile DuckDB: fark 0</li></ul></div>
   </div>
-  <div class="alt"><span>kanit/grafik-bulgular.txt · bagimsiz-dogrulama-toplu.txt · olcumler.csv (Z10) · rapor §10</span><span>11 / 11</span></div>
+  <div class="alt"><span>kanit/grafik-bulgular.txt · bagimsiz-dogrulama-toplu.txt · olcumler.csv (Z10) · rapor §10</span><span>12 / 13</span></div>
 </section>
 
-<!-- YEDEK (soru gelirse): join stratejisi ve çarpıklık -->
-<section class="s">
-  <h1>Yedek — join stratejisi ve çarpıklık</h1>
-  <div class="k2" style="grid-template-columns:1fr 125mm">
-    <div><img src="../kanit/spark-ui-sortmerge-carpiklik.png" alt="Çarpıklık" style="width:100%; max-height:112mm; object-fit:cover; object-position:top"></div>
-    <div>
-      <table>
-        <tr><th>Sorgu</th><th class="r">Sortmerge</th><th class="r">Broadcast</th></tr>
-        <tr><td>T1</td><td class="r">3,54 s</td><td class="r">2,26 s</td></tr>
-        <tr><td>T2</td><td class="r">2,10 s</td><td class="r">1,80 s</td></tr>
-      </table>
-      <ul><li>En dolu görev medyanın <b>3,53 katı</b> kayıt okuyor (<code>urun_id</code>)</li><li>Broadcast büyük tablonun shuffle'ını kaldırıyor</li><li>İlk tekrar soğuk; T2 farkı küçük</li></ul>
-    </div>
+<!-- 13 · KAPANIŞ -->
+<section class="s kapanis">
+  <div class="orta">
+    <div class="baslik">Teşekkürler</div>
+    <div class="altbaslik">Sorularınız?</div>
   </div>
-  <div class="alt"><span>kanit/spark-ui-ozet.txt · olcumler.csv (Z5)</span><span>soru-cevap · yedek</span></div>
+  <div class="k3" style="margin-top:8mm">
+    <div class="kart"><h2>Ne kurduk</h2><ul><li>Üretici → Kafka → Spark (akış + toplu) → Delta/Parquet (S3) → MongoDB → pano</li><li>Tek bilgisayar, Docker Compose, README ile sıfırdan çalışır</li></ul></div>
+    <div class="kart"><h2>Başlıca kararlar</h2><ul><li>Parquet snappy + Delta Lake</li><li>Broadcast join</li><li>Ciro watermark 540 s, stok ayrı iş 1800 s</li><li>3 bölüm, anahtar <code>urun_id</code></li></ul></div>
+    <div class="kart"><h2>Nerede kırıldı</h2><ul><li>~5600 olay/s: sürücü belleği (1 GB) bitti</li><li>Kafka 60 s kapalı, geç veri, yarım yazma, küçük dosya</li><li>Eksik veri hata vermez: ham veriyle karşılaştırma gerekir</li></ul></div>
+  </div>
+  <div class="depo">Kod, ölçümler ve kanıtlar: github.com/YesilBaraN/BSM461_Proje_2A_G231210032</div>
+  <div class="alt"><span>Grup G231210032 · Ahmet Görkem Yavuz · Baran Yeşilyurt · Ertuğrul Kabaoğlu</span><span>13 / 13</span></div>
 </section>
 </body>
 </html>

@@ -3,23 +3,25 @@
 Yönerge: her üye en az bir bölüm anlatır; **soru, o kısmı yapmayan üyeye de sorulabilir**. Üçünüz de aşağıdaki cevapları
 kendi cümlelerinizle söyleyebilmelisiniz. Süre kesindir: 10. dakikada sunum kesilir.
 
-## Bölüşüm (11 slayt: giriş + 3 / 4 / 3)
+## Bölüşüm (13 slayt: kapak, omurga, 3 / 4 / 3, kapanış)
 Rapor da aynı üçlü bölünmeyi izler: **giriş** s. 1–7 (Baran), **gelişme** s. 8–14 (Görkem), **sonuç** s. 15–22 (Ertuğrul). Sunum slaytlardan yapılır; rapor anlatılmaz, soru gelince dayanak olur.
-**Her slaytta altta iki kutu var: sarı = "Söyle" (anlatırken bakılacak ipuçları), mavi = "Soru gelirse" (kısa cevap).** Slayt 12 yedektir, yalnız soru gelirse açılır.
+Slaytlarda konuşma ya da ipucu kutusu yok; yalnız bilgi var. Anlatım ipuçları bu dosyanın sonundaki bölümde. Soru gelirse tahtada kapanış slaytı (13) durur.
 
 | Süre | Slayt | Kim | Konu |
 |---|---|---|---|
-| 0:00–1:15 | 1 giriş + omurga | Baran | Olay → Kafka → Spark → S3/Delta → MongoDB; sıra ve kart |
-| 1:15–2:00 | 2 ölçek | Baran | 900 olay/s, 11,9 TB → 1,4 TB, tepeye göre |
-| 2:00–2:45 | 3 dosya biçimi | Baran | JSON ↔ Parquet snappy/zstd; snappy bilinçli |
-| 2:45–3:30 | 4 Delta | Baran | `kill -9`: Delta değişmedi, Parquet okunamadı |
-| 3:30–4:15 | 5 toplu hat | Görkem | broadcast: T1 3,54 → 2,28 s |
-| 4:15–5:15 | 6 watermark | Görkem | 540 s, kayıp %3,52, bedeli |
-| 5:15–6:00 | 7 stok ayrı iş | Görkem | 446/500 yanlış → ayrı iş 1800 s, fark 0 |
-| 6:00–7:00 | 8 canlı akış | Görkem | iki akış işi + üretici; aksarsa ekran kaydı |
-| 7:00–8:00 | 9 tepe yük | Ertuğrul | 2000 dayandı, ~5600 OOM, maks-ofset |
-| 8:00–9:00 | 10 Kafka kapalı | Ertuğrul | düşmesi kesin değil, süpervizör |
-| 9:00–10:00 | 11 bulgu | Ertuğrul | Cuma 1,74 kat; m² başına verim |
+| 0:00–0:15 | 1 kapak | Baran | Konu, grup, üyeler |
+| 0:15–1:15 | 2 omurga şeması | Baran | Olay → Kafka → Spark → S3/Delta → MongoDB; sıra ve kart |
+| 1:15–2:00 | 3 ölçek | Baran | 900 olay/s, 11,9 TB → 1,4 TB, tepeye göre |
+| 2:00–2:45 | 4 dosya biçimi | Baran | JSON ↔ Parquet snappy/zstd; snappy bilinçli |
+| 2:45–3:30 | 5 Delta | Baran | `kill -9`: Delta değişmedi, Parquet okunamadı |
+| 3:30–4:15 | 6 toplu hat | Görkem | broadcast: T1 3,54 → 2,28 s |
+| 4:15–5:15 | 7 watermark | Görkem | 540 s, kayıp %3,52, bedeli |
+| 5:15–6:00 | 8 stok ayrı iş | Görkem | 446/500 yanlış → ayrı iş 1800 s, fark 0 |
+| 6:00–7:00 | 9 canlı akış | Görkem | iki akış işi + üretici; aksarsa ekran kaydı |
+| 7:00–8:00 | 10 tepe yük | Ertuğrul | 2000 dayandı, ~5600 OOM, maks-ofset |
+| 8:00–9:00 | 11 kırılma noktaları | Ertuğrul | düşmesi kesin değil, süpervizör |
+| 9:00–10:00 | 12 bulgu | Ertuğrul | Cuma 1,74 kat; m² başına verim |
+| 10:00– | 13 kapanış | herkes | Teşekkürler, sorular; soru gelen kısmı o kişi cevaplar |
 ## Gösterim öncesi hazırlık
 1. Bilgisayarda yığın ayakta olsun: `docker compose --profile servis up -d`, `./dogrula.sh`.
 2. Yedek **ekran kaydı** hazırlayın (30–60 s): akış işi + üretici + Spark UI "Structured Streaming". Teslim edilmez, not almaz; canlı gösterim aksarsa kullanılır.
@@ -89,24 +91,25 @@ Toplu iş adet > 0 arar ve karantinaya ayırır; akış yalnız eksik alan ve ge
 Spark tek sorguda birden çok watermark'ı küresel bir ilkeyle (varsayılan en küçük) birleştirir; iki sorgunun farklı watermark'ı olması için ayrı iş en temiz yoldu. Bedeli: konu iki kez okunur (0,28 MB/s'de ihmal edilebilir). Bunu ayrıca denemedik.
 
 ## Süre uyarısı
-Slayt 6 (watermark) en yoğun slayt: tabloda yalnız "seçilen" ve "alternatif" satırlarını söyleyin; ayrıntıyı sorulursa verin. Slayt 8 için iki Spark işini sunumdan önce başlatın, canlıda yalnız üreticiyi ~45 s çalıştırın ya da ekran kaydını oynatın.
+## Süre uyarısı
+Slayt 7 (watermark) en yoğun slayt: tabloda yalnız "seçilen" ve "alternatif" satırlarını söyleyin; ayrıntıyı sorulursa verin. Slayt 9 için iki Spark işini sunumdan önce başlatın, canlıda yalnız üreticiyi ~45 s çalıştırın ya da ekran kaydını oynatın.
 
-## Kapak (slayt 1) — tahtaya yansıtılan temiz sayfa; bunları ezberden söyle
-Slaytta ipucu kutusu yok (kapak ve omurga şeması). Baran 1:15 içinde şunları söyler:
+## Kapak ve omurga (slayt 1–2) — Baran, ~1:15; bunları ezberden söyle
+Slayt 1 yalnız kapaktır. Slayt 2 doldurulmuş omurga şemasıdır (yönergenin istediği şema).
 1. Mağaza zinciri, 900 olay/s (tepe 2×); uyarı en geç 600 s, geç veri %5.
 2. Olay → Kafka 4.0.0 (3 bölüm, anahtar `urun_id`) → Spark 3.5.3 (akış + toplu) → SeaweedFS S3 + Delta 3.2.1 / Parquet → MongoDB 7.0 ve Python grafikleri.
-3. Bugün: iki karar, canlı akış, nerede kırılır, bir bulgu. Sıra: Baran 2–4, Görkem 5–8, Ertuğrul 9–11.
+3. Bugün: iki karar, canlı akış, nerede kırılır, bir bulgu. Sıra: Baran 1–5, Görkem 6–9, Ertuğrul 10–12.
 Soru gelirse: neden Spark? 3 M satır tek makineye sığar; kartın ölçeği (1095 günde 11,9 TB) için aynı kod kümeye taşınır. Pano MongoDB'den değil S3 sonuçlarından okur.
-Yönerge ilk slaytın doldurulmuş omurga şeması olmasını şart koştuğu için kapak ve omurga tek sayfadadır.
 
 ## Slayt başına anlatım ipuçları (slaytlarda yok; bilgiler slaytta, konuşma burada)
-- **2 Ölçek (Baran):** ham 11,9 TB, Parquet 1,4 TB: dağıtık depolama gerekir. Tepeye göre planladık, çünkü ortalamaya göre kurulursa tepe saatinde uyarılar gecikir. 10× ve 100×: küme, daha çok bölüm, durum deposu. Tablo hesaptır, ölçüm değil. Soru: neden Spark? Aynı kod kartın ölçeğine taşınsın diye; bölüm başına 10 MB/s varsayımdır.
-- **3 Dosya biçimi (Baran):** üç kodeki aynı veride ölçtük; sorgu süreleri sonucu yazmadan (noop) alındı. "zstd daha iyi, neden snappy?" sorusunu biz de sorduk: bedelini sayıyla biliyoruz. Pushdown kazancı sütun budamadan gelir; satır grubu atlanamadı.
-- **4 Delta (Baran):** yazarken süreci öldürdük; Delta eski sürümde kaldı, çıplak Parquet açılmadı. Bedel: işlem günlüğü ve OPTIMIZE bakımı. Soru: VACUUM? Saklama süresinin altında eski sürümleri siler, ölçmedik. Kesmeyi bir betik yaptı.
-- **5 Toplu hat (Görkem):** 500 satırlık ürün tablosu herkese yayınlanır, 3 M satırlık tablo karıştırılmaz. Kirli kayıt atılmaz, karantinaya ayrılır. Soru: tablo büyürse? Sortmerge + tuzlama.
-- **6 Watermark (Görkem):** iki şart birbirini tutmuyor; süreyi seçtik, kaybı değil. Tabloda "seçilen" ve "alternatif" satırlarını oku. Soru: 60 + 540 = 600 ama tetik 10 s: 10–20 s taşabilir, ölçmedik.
-- **7 Stok (Görkem):** 540 s'de stok ham veriden hesapla tutmadı (bağımsız doğrulama); stoğu ayrı işe taşıdık, ölçülen fark 0. Soru: tek işte iki watermark? Spark küresel bir ilkeyle birleştirir (varsayılan en küçük); ayrı iş en temiz yoldu, denemedik.
-- **8 Canlı akış (Görkem):** üretici olay yazıyor, iki Spark işi okuyor. Aksarsa ekran kaydına geç. Soru: ani düşüş ölçütü toplamda hiç tetiklenmedi, mağaza bazında 22/560; tek mağazada gürültüden ayıramıyor.
-- **9 Tepe yük (Ertuğrul):** kart tepesi (1.800/s) rahat; tepenin ~3 katında bellek bitti. Sorun yalnız yük değil: çökünce birikmiş lag ikinci çöküşe yol açtı, yığın sınırı kurtardı. Soru: üretimde yığın sınırı, lag alarmı, süpervizör, küme.
-- **10 Diğer kırılmalar (Ertuğrul):** akış işinin kendiliğinden toparlanması garanti değil, bu yüzden süpervizör. Soru: bölünmede C mi A mı? Stok için C (ISR yetersizse yazmayı reddet), normalde de gecikme pahasına tutarlılık (PC/EC). "CA seçtik" deme.
-- **11 Bulgu (Ertuğrul):** her bulgunun bir sorgusu ve bir ölçümü var; desen üreticinin kodundan değil veriden gösterildi. Soru: veri sentetik; yöntem gerçek veriye aynen uygulanır.
+- **3 Ölçek (Baran):** ham 11,9 TB, Parquet 1,4 TB: dağıtık depolama gerekir. Tepeye göre planladık, çünkü ortalamaya göre kurulursa tepe saatinde uyarılar gecikir. 10× ve 100×: küme, daha çok bölüm, durum deposu. Tablo hesaptır, ölçüm değil. Soru: neden Spark? Aynı kod kartın ölçeğine taşınsın diye; bölüm başına 10 MB/s varsayımdır.
+- **4 Dosya biçimi (Baran):** üç kodeki aynı veride ölçtük; sorgu süreleri sonucu yazmadan (noop) alındı. "zstd daha iyi, neden snappy?" sorusunu biz de sorduk: bedelini sayıyla biliyoruz. Pushdown kazancı sütun budamadan gelir; satır grubu atlanamadı.
+- **5 Delta (Baran):** yazarken süreci öldürdük; Delta eski sürümde kaldı, çıplak Parquet açılmadı. Bedel: işlem günlüğü ve OPTIMIZE bakımı. Soru: VACUUM? Saklama süresinin altında eski sürümleri siler, ölçmedik. Kesmeyi bir betik yaptı.
+- **6 Toplu hat (Görkem):** 500 satırlık ürün tablosu herkese yayınlanır, 3 M satırlık tablo karıştırılmaz. Kirli kayıt atılmaz, karantinaya ayrılır. Soru: tablo büyürse? Sortmerge + tuzlama.
+- **7 Watermark (Görkem):** iki şart birbirini tutmuyor; süreyi seçtik, kaybı değil. Tabloda "seçilen" ve "alternatif" satırlarını oku. Soru: 60 + 540 = 600 ama tetik 10 s: 10–20 s taşabilir, ölçmedik.
+- **8 Stok (Görkem):** 540 s'de stok ham veriden hesapla tutmadı (bağımsız doğrulama); stoğu ayrı işe taşıdık, ölçülen fark 0. Soru: tek işte iki watermark? Spark küresel bir ilkeyle birleştirir (varsayılan en küçük); ayrı iş en temiz yoldu, denemedik.
+- **9 Canlı akış (Görkem):** üretici olay yazıyor, iki Spark işi okuyor. Aksarsa ekran kaydına geç. Soru: ani düşüş ölçütü toplamda hiç tetiklenmedi, mağaza bazında 22/560; tek mağazada gürültüden ayıramıyor.
+- **10 Tepe yük (Ertuğrul):** kart tepesi (1.800/s) rahat; tepenin ~3 katında bellek bitti. Sorun yalnız yük değil: çökünce birikmiş lag ikinci çöküşe yol açtı, yığın sınırı kurtardı. Soru: üretimde yığın sınırı, lag alarmı, süpervizör, küme.
+- **11 Diğer kırılmalar (Ertuğrul):** akış işinin kendiliğinden toparlanması garanti değil, bu yüzden süpervizör. Soru: bölünmede C mi A mı? Stok için C (ISR yetersizse yazmayı reddet), normalde de gecikme pahasına tutarlılık (PC/EC). "CA seçtik" deme.
+- **12 Bulgu (Ertuğrul):** her bulgunun bir sorgusu ve bir ölçümü var; desen üreticinin kodundan değil veriden gösterildi. Soru: veri sentetik; yöntem gerçek veriye aynen uygulanır.
+- **13 Kapanış (herkes):** üç kart özetten ibarettir; yeni bilgi vermeyin. "Sorularınız?" deyip bekleyin. Depo adresi slaytta yazılı.
