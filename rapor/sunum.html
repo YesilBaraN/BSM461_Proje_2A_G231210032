@@ -8,54 +8,52 @@
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #111; }
   .s { width: 338mm; height: 190mm; box-sizing: border-box; padding: 9mm 14mm; position: relative; overflow: hidden; break-after: page; }
-  h1 { font-size: 25pt; color: #1f4e79; margin: 0 62mm 3mm 0; border-bottom: 2pt solid #1f4e79; padding-bottom: 1.5mm; }
+  h1 { font-size: 27pt; color: #1A3A6B; margin: 0 52mm 3.5mm 0; border-bottom: 2.2pt solid #1A3A6B; padding-bottom: 1.5mm; }
   ul { font-size: 19.5pt; line-height: 1.3; margin: 1.5mm 0; padding-left: 9mm; }
   li { margin: 1mm 0; }
   table { border-collapse: collapse; font-size: 18.5pt; width: 100%; margin: 2mm 0; }
   th, td { border: 1pt solid #888; padding: 1mm 3mm; text-align: left; }
-  th { background: #dbe7f3; }
+  th { background: #DDE8F7; color: #1A3A6B; }
   td.r, th.r { text-align: right; }
   img { display: block; }
   .iki { display: flex; gap: 9mm; align-items: flex-start; }
-  .vurgu { background: #f2f7fc; border: 1.2pt solid #1f4e79; padding: 2mm 5mm; font-size: 18pt; margin-top: 2.5mm; }
+  .vurgu { background: #F1F4F8; border-left: 2.5mm solid #1A3A6B; border-radius: 2mm; padding: 2mm 5mm; font-size: 18pt; margin-top: 2.5mm; }
   .alt { position: absolute; left: 14mm; right: 14mm; bottom: 4mm; font-size: 10.5pt; color: #666; display: flex; justify-content: space-between; }
   code { font-family: Consolas, monospace; font-size: .86em; }
   pre { font: 11pt/1.22 Consolas, monospace; background: #f4f4f4; border: 1pt solid #ccc; padding: 2.5mm 4mm; margin: 1.5mm 0; white-space: pre-wrap; }
   /* kim anlatıyor */
-  .kim { position: absolute; top: 8mm; right: 14mm; font-size: 14pt; font-weight: bold; color: #fff; padding: 1.5mm 5mm; border-radius: 3mm; text-align: center; line-height: 1.2; }
+  .kim { position: absolute; top: 9mm; right: 14mm; font-size: 15pt; font-weight: bold; color: #fff; padding: 1.2mm 6mm; border-radius: 4mm; text-align: center; line-height: 1.2; }
   .kim small { display: block; font-weight: normal; font-size: 11pt; }
-  .b { background: #1f4e79; } .g { background: #2e7d32; } .e { background: #b45309; }
+  .b { background: #1A3A6B; } .g { background: #2e7d32; } .e { background: #b45309; }
   /* kopya kutusu: slayta bakarken okunacak ipuçları */
   .kopya { position: absolute; left: 14mm; right: 14mm; bottom: 10mm; display: flex; gap: 4mm; font-size: 13.5pt; line-height: 1.28; }
   .kopya > div { flex: 1.5; background: #fff6d6; border: 1pt solid #d9b44a; padding: 1.8mm 3.5mm; }
   .kopya > div.soru { flex: 1; background: #eaf1f9; border-color: #8aa6c4; }
   .kopya b { color: #7a5a00; } .kopya .soru b { color: #1f4e79; }
   .kopya ol { margin: 0; padding-left: 5mm; } .kopya li { margin: 0; }
+  /* kapak */
+  .kapak { padding: 11mm 16mm 9mm; background: #fff; }
+  .kapak .ust { font-size: 14pt; color: #5A6472; letter-spacing: .3pt; }
+  .kapak .baslik { font-size: 40pt; font-weight: bold; color: #1A3A6B; margin-top: 3mm; line-height: 1.1; }
+  .kapak .altbaslik { font-size: 22pt; color: #222B38; margin: 1.5mm 0 4mm; }
+  .kapak img { height: 93mm; margin: 0 auto; }
+  .kapak .isimler { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; font-size: 17pt; color: #5A6472; text-align: center; border-top: 1.5pt solid #DDE8F7; padding-top: 3mm; }
 </style>
 </head>
 <body>
 
-<!-- 1 · GİRİŞ + OMURGA (yönerge: sunum doldurulmuş omurga şemasıyla başlamak zorundadır) -->
-<section class="s">
-  <h1>Satış ve stok takibi hattı — omurga</h1>
-  <div class="kim b">Baran<small>0:00–1:15 · giriş</small></div>
-  <img src="../kanit/sekil1-omurga.png" alt="Omurga şeması" style="height:100mm; margin:0 auto;">
-  <div class="kopya">
-    <div><b>Söyle:</b>
-      <ol>
-        <li>Mağaza zinciri, <b>900 olay/s</b> (tepe 2×), satış/iade/stok olayı. Soru: uyarı en geç 600 s, geç veri %5.</li>
-        <li>Olay → <b>Kafka 4.0.0</b> (3 bölüm, anahtar <code>urun_id</code>) → <b>Spark 3.5.3</b> (akış + toplu) → <b>SeaweedFS S3</b> + Delta 3.2.1 / Parquet → <b>MongoDB 7.0</b> ve Python grafikleri.</li>
-        <li>Bugün: 2 karar, canlı akış, nerede kırılır, 1 bulgu. Sıra: <b>Baran 2–4 · Görkem 5–8 · Ertuğrul 9–11</b>.</li>
-      </ol></div>
-    <div class="soru"><b>Soru gelirse:</b> Neden Spark? 3 M satır tek makineye sığar; kartın ölçeği (1095 günde 11,9 TB) için aynı kod kümeye taşınır. Pano MongoDB'den değil, S3 sonuçlarından okur.</div>
-  </div>
-  <div class="alt"><span>BSM 461 · Grup G231210032 (2A) · Ahmet Görkem Yavuz · Baran Yeşilyurt · Ertuğrul Kabaoğlu</span><span>1 / 11</span></div>
+<!-- 1 · KAPAK + OMURGA (yönerge: ilk slayt doldurulmuş omurga şeması; bu sayfa hem kapak hem omurga) -->
+<section class="s kapak">
+  <div class="ust">BSM 461 Büyük Veriye Giriş · Sakarya Üniversitesi · Dönem Projesi</div>
+  <div class="baslik">Gerçek Zamanlı Satış ve Stok Takibi Hattı</div>
+  <div class="altbaslik">Kafka · Spark · Delta Lake · MongoDB</div>
+  <img src="../kanit/sekil1-omurga.png" alt="Omurga şeması">
+  <div class="isimler">Grup G231210032 (2A) · Ahmet Görkem Yavuz · Baran Yeşilyurt · Ertuğrul Kabaoğlu</div>
 </section>
-
 <!-- 2 · BARAN: ölçek -->
 <section class="s">
   <h1>Ölçek: tepeye göre planladık</h1>
-  <div class="kim b">Baran<small>1:15–2:00</small></div>
+  <div class="kim b">Baran</div>
   <table>
     <tr><th>Kat</th><th class="r">olay/s (ort. / tepe)</th><th class="r">olay/gün</th><th class="r">ham, 1095 gün</th><th class="r">Parquet, 1095 gün</th></tr>
     <tr><td><b>1× (kart)</b></td><td class="r">900 / 1.800</td><td class="r">77.760.000</td><td class="r"><b>11,9 TB</b></td><td class="r"><b>1,4 TB</b></td></tr>
@@ -82,7 +80,7 @@
 <!-- 3 · BARAN: dosya biçimi -->
 <section class="s">
   <h1>Karar 1 — Dosya biçimi: Parquet snappy</h1>
-  <div class="kim b">Baran<small>2:00–2:45</small></div>
+  <div class="kim b">Baran</div>
   <table>
     <tr><th>Biçim (3 M satır)</th><th class="r">Boyut oranı</th><th class="r">Sorgu süresi</th></tr>
     <tr><td>JSON</td><td class="r">1,000</td><td class="r">2,85 s</td></tr>
@@ -109,7 +107,7 @@
 <!-- 4 · BARAN: Delta -->
 <section class="s">
   <h1>Karar 2 — Tablo biçimi: Delta Lake</h1>
-  <div class="kim b">Baran<small>2:45–3:30</small></div>
+  <div class="kim b">Baran</div>
   <table>
     <tr><th>Yazma sürerken <code>kill -9</code></th><th>Sonuç</th></tr>
     <tr><td><b>Delta</b></td><td>2.714.822 satır, sürüm 1: <b>değişmedi</b></td></tr>
@@ -134,7 +132,7 @@
 <!-- 5 · GÖRKEM: toplu hat -->
 <section class="s">
   <h1>Toplu hat — join kararı: broadcast</h1>
-  <div class="kim g">Görkem<small>3:30–4:15</small></div>
+  <div class="kim g">Görkem</div>
   <div class="iki">
     <div style="flex:1">
       <ul style="margin-top:0">
@@ -166,7 +164,7 @@
 <!-- 6 · GÖRKEM: watermark -->
 <section class="s">
   <h1>Karar 3 — Watermark: kayıp mı, süre mi?</h1>
-  <div class="kim g">Görkem<small>4:15–5:15</small></div>
+  <div class="kim g">Görkem</div>
   <ul style="margin-bottom:0">
     <li>Kart: uyarı ≤ <b>600 s</b> · geç veri <b>%5, ≤30 dk</b> · kayıp ≤ <b>%0,1</b>. Kayıp için watermark ≥ <b>1735 s</b> gerek → sınırlar çelişiyor.</li>
   </ul>
@@ -192,7 +190,7 @@
 <!-- 7 · GÖRKEM: stok ayrı iş -->
 <section class="s">
   <h1>Karar 4 — Stok için ayrı iş, watermark 1800 s</h1>
-  <div class="kim g">Görkem<small>5:15–6:00</small></div>
+  <div class="kim g">Görkem</div>
   <table>
     <tr><th></th><th class="r">Ciro işi (540 s)</th><th class="r">Stok işi (1800 s)</th></tr>
     <tr><td>Stok farkı (500 ürün)</td><td class="r"><b>446</b> üründe yanlış (35.233 adet)</td><td class="r"><b>0</b></td></tr>
@@ -218,7 +216,7 @@
 <!-- 8 · GÖRKEM: canlı akış -->
 <section class="s">
   <h1>Sistem çalışırken — akış hattı</h1>
-  <div class="kim g">Görkem<small>6:00–7:00 · canlı</small></div>
+  <div class="kim g">Görkem</div>
   <div class="iki">
     <div style="flex:0 0 138mm">
       <pre># 1: ham + ciro
@@ -252,7 +250,7 @@ docker compose exec araclar python \
 <!-- 9 · ERTUĞRUL: tepe yük -->
 <section class="s">
   <h1>Nerede kırılır? — tepe yük deneyi</h1>
-  <div class="kim e">Ertuğrul<small>7:00–8:00</small></div>
+  <div class="kim e">Ertuğrul</div>
   <table>
     <tr><th>Deney</th><th>Ne gördük</th></tr>
     <tr><td>2000 olay/s</td><td>Lag 4–24 bin arasında salındı, üretim bitince 15 s'de 0: <b>dayandı</b></td></tr>
@@ -277,7 +275,7 @@ docker compose exec araclar python \
 <!-- 10 · ERTUĞRUL: Kafka kapalı, geç veri -->
 <section class="s">
   <h1>Nerede kırılır? — Kafka kapalı, üretimde ne yapılır</h1>
-  <div class="kim e">Ertuğrul<small>8:00–9:00</small></div>
+  <div class="kim e">Ertuğrul</div>
   <table>
     <tr><th>Deney</th><th>Ne gördük</th><th>Üretimde</th></tr>
     <tr><td>Kafka 60 s kapalı</td><td>Üretici <b>dayandı</b>; akış işi bir koşuda öldü (elle başlatınca kayıp yok), ikincisinde yeniden deneyip sürdü</td><td>Süpervizör: düşmesi kesin değil</td></tr>
@@ -301,7 +299,7 @@ docker compose exec araclar python \
 <!-- 11 · ERTUĞRUL: bulgu -->
 <section class="s">
   <h1>Analizden bulgu — en kalabalık mağaza en verimli değil</h1>
-  <div class="kim e">Ertuğrul<small>9:00–10:00</small></div>
+  <div class="kim e">Ertuğrul</div>
   <img src="../kanit/grafik-t2-magaza-gun.png" alt="Gün ve mağaza" style="height:62mm; margin:0 auto;">
   <ul>
     <li>Cuma, Pazartesi–Perşembe ortalamasının <b>1,74 katı</b>; mağaza 6 ve 1 cironun <b>%21,4</b>'ü.</li>

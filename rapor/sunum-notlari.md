@@ -90,3 +90,11 @@ Spark tek sorguda birden çok watermark'ı küresel bir ilkeyle (varsayılan en 
 
 ## Süre uyarısı
 Slayt 6 (watermark) en yoğun slayt: tabloda yalnız "seçilen" ve "alternatif" satırlarını söyleyin; ayrıntıyı sorulursa verin. Slayt 8 için iki Spark işini sunumdan önce başlatın, canlıda yalnız üreticiyi ~45 s çalıştırın ya da ekran kaydını oynatın.
+
+## Kapak (slayt 1) — tahtaya yansıtılan temiz sayfa; bunları ezberden söyle
+Slaytta ipucu kutusu yok (kapak ve omurga şeması). Baran 1:15 içinde şunları söyler:
+1. Mağaza zinciri, 900 olay/s (tepe 2×); uyarı en geç 600 s, geç veri %5.
+2. Olay → Kafka 4.0.0 (3 bölüm, anahtar `urun_id`) → Spark 3.5.3 (akış + toplu) → SeaweedFS S3 + Delta 3.2.1 / Parquet → MongoDB 7.0 ve Python grafikleri.
+3. Bugün: iki karar, canlı akış, nerede kırılır, bir bulgu. Sıra: Baran 2–4, Görkem 5–8, Ertuğrul 9–11.
+Soru gelirse: neden Spark? 3 M satır tek makineye sığar; kartın ölçeği (1095 günde 11,9 TB) için aynı kod kümeye taşınır. Pano MongoDB'den değil S3 sonuçlarından okur.
+Yönerge ilk slaytın doldurulmuş omurga şeması olmasını şart koştuğu için kapak ve omurga tek sayfadadır.
