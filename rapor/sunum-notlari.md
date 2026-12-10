@@ -16,6 +16,7 @@ kendi cümlelerinizle söyleyebilmelisiniz. Süre kesindir: 10. dakikada sunum k
 1. Bilgisayarda yığın ayakta olsun: `docker compose --profile servis up -d`, `./dogrula.sh`.
 2. Yedek **ekran kaydı** hazırlayın (30–60 s): akış işi + üretici + Spark UI "Structured Streaming". Teslim edilmez, not almaz; canlı gösterim aksarsa kullanılır.
 3. Gösterimde `--etiket demo` kullanın (ölçüm tablolarına dokunmaz).
+4. Sıra: önce iki Spark işini başlatın, ~45–60 s bekleyin (`--baslangic latest` ise ilk olaylar kaçar), sonra üreticiyi başlatın. Ciro ve ham sorguları konsola yazmaz; sonucu göstermek için Delta tablosunu okuyan tek satırlık komutu önceden hazırlayın (README, akış demo adımı) ya da Spark UI'ı gösterin.
 
 ## Gelebilecek sorular ve dürüst cevaplar
 **Watermark'ı neden 540 s seçtiniz? Kayıp sınırını aşıyorsunuz.**
@@ -34,7 +35,7 @@ Ek ayar ve doğrulama gerektirmediği için. Bedeli ölçülü: 1095 günde ~1,4
 Bu veri tek makineye sığar (Hafta 1 eşik tablosu). Kartın ölçeği 1095 günde 11,9 TB ham; aynı kod kümeye taşınabilsin diye Spark.
 
 **Neden 3 bölüm ve `urun_id`?**
-Hız için 1 bölüm yeterdi (0,28 MB/s). 3 bölüm paralellik payı. `urun_id` stok sırasını ürün içinde korur; sıcak nokta var (%21,63), tuzlama dengeyi 2,27×→1,45× yapar ama sırayı bozar.
+Hız için 1 bölüm yeterdi (0,28 MB/s). 3 bölüm paralellik payı. `urun_id` aynı ürünün olaylarını Kafka'da aynı bölümde ve sıralı tutar (Spark'ta tekilleştirme veriyi yeniden dağıttığı için orada sıra korunmaz; stok bir toplam olduğundan buna duyarlı değil); sıcak nokta var (%21,63), tuzlama dengeyi 2,27×→1,45× yapar ama sırayı bozar.
 
 **Tam bir kez diyorsunuz; sınırı ne?**
 Ofset checkpoint'te + `MERGE`/atomik commit + tekilleştirme. Ham arşiv üretici tekrarlarını tutar; watermark'tan geç olaylar toplamlara girmez; Kafka veriyi silerse iş durur. Kanıt: `kill -9` sonrası kayıp ve ek çift yok.
@@ -55,3 +56,18 @@ Yazma sürerken `kill -9`; kesmeyi bir betik yaptı. Teslimden önce her üye bi
 500 üründen 446’sında stok ham veriden hesapla farklı (toplam 35.233 adet), 1 üründe uyarı kararı yanlış; 1800 s’de fark 0.
 Stok birikimli olduğu için hata kalıcıydı. **Karar ve uygulama:** stok ayrı bir işte 1800 s ile çalışıyor; ölçülen fark 0 (`kanit/akis-deneyi-ayri.txt`), ciro 540 s'de kaldı. Bedeli ikinci iş ve daha büyük durum (kart hızında hesapla ≈875 MB, sürücü 2 GB).
 (`kanit/bagimsiz-dogrulama-akis.txt`)
+
+**A1 mağaza başına mı, toplam mı?**
+Mağaza başına ortalama dakikada 609 bin – 1,87 milyon TL (kanit/akis-ciro-magaza-ozet.txt). "Ani düşüş" ölçütümüz (önceki dakikaya göre %20) toplamda hiç tetiklenmedi (en büyük %7,0) ama mağaza düzeyinde 560 mağaza-dakikanın 22'sinde tetiklendi: tek mağazada gürültüden ayıramıyor. Gerçek sistemde mağaza başına eşik ya da hareketli ortalama gerekir.
+
+**60 s + 540 s = 600 s; tetik 10 s değil mi?**
+Evet: watermark yalnız tetik anlarında ilerlediği için kesinleşme en çok bir tetik aralığı (10 s) geç olabilir. Bu küçük taşmayı kabul ettik; ölçmedik.
+
+**Stoku neden MongoDB'ye yazmadınız?**
+Bilinçli kapsam sınırı: toplu özetler MongoDB'de, akış sonuçları Delta'da. Her tetikte yazmak ikinci bir idempotent hedef ister; denemedik. Üretimde foreachBatch içinde anahtarla yazılır ve 200 ms sınırı o akış için de ölçülür.
+
+**VACUUM'u çalıştırsanız ne olur?**
+Saklama süresinin (varsayılan 7 gün) altında çalıştırılırsa eski sürümler silinir, zaman yolculuğu bozulur, eski sürümü okuyan sorgu hata alabilir. Bu yüzden saklama süresini düşürmeden, yalnız yetim dosyalar için çalıştırırız. Ölçmedik.
+
+**Kafka'daki sıra Spark'a taşınıyor mu?**
+Hayır: Kafka'da bölüm içinde sıralı; Spark'ta tekilleştirme (siparis_id, olay_zamani) ile yeniden dağıtır. Stok toplam olduğu için sıraya duyarlı değil; anahtar seçimi sıraya değil yerelliğe ve ölçülen 1,25× dengeye dayanır.

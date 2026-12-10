@@ -19,3 +19,5 @@ Z8  HESAP, kart hızı 900 olay/s: W=540 → 900 x 1.080 = 972.000 satır x 270 
 Z8  iki işli düzen (karar): kart hızında durum HESABI stok işi (W=1800) ≈ 875 MB → sürücü 2 GB ; ciro işi (W=540) ≈ 262 MB
 
 ybs (06.12.2026): sayima girmeyen oran = 3075 / 89803 = 0.0342 -> %3,42 (kanit/kirilma-deneyi-yeniden-baslatma-son.txt)
+
+10.12.2026 (denetim düzeltmesi): temiz hattan çıkarılan tekrar = 3.000.000 - 5.986 (karantina) - 2.988.082 (temiz tablo) = 5.932; ham veride tekrar farkı 5.940 (kanit/olcumler.csv Z10); aradaki 8 satır kusurlu kayıtların tekrarıdır, karantinada kalır.

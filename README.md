@@ -381,6 +381,8 @@ Kırılma deneyleri: çıktılar `kanit/kirilma-deneyi-*.txt` ve `kanit/akis-den
 Akış sonucu grafiği (Şekil 5): `docker compose exec spark spark-submit analiz/akis_ciro_aktar.py --etiket w540` ardından
 `docker compose exec araclar python analiz/grafik_akis.py --etiket w540` (`kanit/grafik-akis-ciro-w540.png`).
 Anlık stok grafiği (Şekil 5b): `docker compose exec spark spark-submit analiz/akis_stok_aktar.py --etiket ayri` ardından `docker compose exec araclar python analiz/grafik_akis_stok.py --etiket ayri --esik 20` (`kanit/grafik-akis-stok-ayri.png`).
+
+Mağaza başına dakikalık ciro özeti (A1; yalnız CSV okur, Docker gerekmez): `python3 analiz/akis_ciro_magaza.py > kanit/akis-ciro-magaza-ozet.txt` (girdi: `kanit/akis-ciro-w540.csv`).
 Veri desenlerinin veriden ölçümü: `docker compose exec araclar python analiz/veri_desen.py` (`kanit/veri-desen.txt`).
 Watermark 540 s koşusu: `--etiket w540 --watermark-s 540` (aynı reçete, `kanit/akis-deneyi-w540.txt`).
 
