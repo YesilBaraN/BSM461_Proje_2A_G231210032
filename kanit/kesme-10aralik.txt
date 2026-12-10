@@ -1,0 +1,71 @@
+[20:17:32] KESME DENEYI (Claude Code calistirdi, Baran'in istegiyle; kesme pkill -9 ile). Once: tablo durumu
+DELTA  okunuyor · satır 2714822 · son sürüm 1 · klasörde 139 dosya / 184068174 bayt
+  [ölçüm] Z7 · kontrol_delta_satir = 2714822 satır  (tekrar 1) sürüm 1 · 139 dosya (yetim dosyalar dahil)
+PARQUET OKUNAMADI ya da henüz yok: AnalysisException [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+  [ölçüm] Z7 · kontrol_ciplak_parquet_satir = OKUNAMADI -  (tekrar 1) AnalysisException
+  satis/_delta_log/00000000000000000000.json  108229 bayt
+  satis/_delta_log/00000000000000000001.json  2852 bayt
+  satis/_delta_log/_commits/  0 bayt
+s3://tablolar/satis/_delta_log/ · nesne 3 · toplam 111081 bayt
+[20:18:04] 21 Kasim kesmesinden KALAN cirplak Parquet klasoru (bu kosuda yeniden kopya olusturulacak):
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000000/part-00000-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  11144477 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000001/part-00001-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  11029726 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000002/part-00002-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  10709828 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000003/part-00003-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  8215269 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000004/part-00004-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  7967062 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000005/part-00005-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  7545255 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000006/part-00006-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  7487013 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000007/part-00007-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  7476440 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000008/part-00008-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  7450721 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000009/part-00009-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  7438968 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000010/part-00010-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  6805848 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/task_202611211746071388232381003014403_0013_m_000011/part-00011-8a3f7ebd-3d02-4e04-ba79-b8af463aa317-c000.snappy.parquet  5340129 bayt
+s3://islenmis/_deney/satis_ciplak_parquet/ · nesne 12 · toplam 98610736 bayt
+[20:18:05] == DELTA: yazma basladi, kill -9
+YAZIYOR goruldu; 8 sn sonra kesiliyor
+KESILDI (20:18:35)
+>>> YAZIYOR (delta, 4 kat veri) — ŞİMDİ KESİN (Ctrl+C) <<<
+[20:18:40] Delta kesme sonrasi:
+DELTA  okunuyor · satır 2714822 · son sürüm 1 · klasörde 139 dosya / 184068174 bayt
+  [ölçüm] Z7 · kontrol_delta_satir = 2714822 satır  (tekrar 1) sürüm 1 · 139 dosya (yetim dosyalar dahil)
+PARQUET OKUNAMADI ya da henüz yok: AnalysisException [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+  [ölçüm] Z7 · kontrol_ciplak_parquet_satir = OKUNAMADI -  (tekrar 1) AnalysisException
+  satis/_delta_log/00000000000000000000.json  108229 bayt
+  satis/_delta_log/00000000000000000001.json  2852 bayt
+  satis/_delta_log/_commits/  0 bayt
+s3://tablolar/satis/_delta_log/ · nesne 3 · toplam 111081 bayt
+[20:19:14] == CIPLAK PARQUET: ilk calistirma yalniz kopya olusturur
+ILK-KOPYA
+Çıplak Parquet kopyası oluşturuldu. Şimdi 'kontrol' çalıştırıp bu komutu YENİDEN verin ve kesin.
+[20:19:50] Kesmeden ONCE cirplak Parquet klasoru:
+  _deney/satis_ciplak_parquet/_SUCCESS  0 bayt
+  _deney/satis_ciplak_parquet/part-00000-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  11144477 bayt
+  _deney/satis_ciplak_parquet/part-00001-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  11029726 bayt
+  _deney/satis_ciplak_parquet/part-00002-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  10709828 bayt
+  _deney/satis_ciplak_parquet/part-00003-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  8215269 bayt
+  _deney/satis_ciplak_parquet/part-00004-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  7967062 bayt
+  _deney/satis_ciplak_parquet/part-00005-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  7545255 bayt
+  _deney/satis_ciplak_parquet/part-00006-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  7487013 bayt
+  _deney/satis_ciplak_parquet/part-00007-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  7476440 bayt
+  _deney/satis_ciplak_parquet/part-00008-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  7450721 bayt
+  _deney/satis_ciplak_parquet/part-00009-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  7438968 bayt
+  _deney/satis_ciplak_parquet/part-00010-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  6805848 bayt
+  _deney/satis_ciplak_parquet/part-00011-65595f4d-1a60-44bc-82f7-6275b5ebdbb6-c000.snappy.parquet  5340129 bayt
+s3://islenmis/_deney/satis_ciplak_parquet/ · nesne 13 · toplam 98610736 bayt
+[20:19:51] == CIPLAK PARQUET: yazma basladi, kill -9
+YAZIYOR goruldu; 8 sn sonra kesiliyor
+KESILDI (20:20:21)
+>>> YAZIYOR (parquet, 4 kat veri) — ŞİMDİ KESİN (Ctrl+C) <<<
+[20:20:26] Kesme SONRASI cirplak Parquet klasoru:
+  _deney/satis_ciplak_parquet/_temporary/0/_temporary/attempt_202612101720162150100591964902190_0013_m_000004_123/part-00004-f53e4b50-7621-41a4-bcba-126351bf4582-c000.snappy.parquet  7967062 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/_temporary/attempt_202612101720162150100591964902190_0013_m_000005_124/part-00005-f53e4b50-7621-41a4-bcba-126351bf4582-c000.snappy.parquet  7545255 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/_temporary/attempt_202612101720162150100591964902190_0013_m_000006_125/part-00006-f53e4b50-7621-41a4-bcba-126351bf4582-c000.snappy.parquet  7487013 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/_temporary/attempt_202612101720162150100591964902190_0013_m_000007_126/part-00007-f53e4b50-7621-41a4-bcba-126351bf4582-c000.snappy.parquet  7476440 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/_temporary/attempt_202612101720162150100591964902190_0013_m_000008_127/part-00008-f53e4b50-7621-41a4-bcba-126351bf4582-c000.snappy.parquet  7450721 bayt
+  _deney/satis_ciplak_parquet/_temporary/0/_temporary/attempt_202612101720162150100591964902190_0013_m_000011_130/part-00011-f53e4b50-7621-41a4-bcba-126351bf4582-c000.snappy.parquet  5340129 bayt
+s3://islenmis/_deney/satis_ciplak_parquet/ · nesne 6 · toplam 43266620 bayt
+DELTA  okunuyor · satır 2714822 · son sürüm 1 · klasörde 139 dosya / 184068174 bayt
+  [ölçüm] Z7 · kontrol_delta_satir = 2714822 satır  (tekrar 1) sürüm 1 · 139 dosya (yetim dosyalar dahil)
+PARQUET OKUNAMADI ya da henüz yok: AnalysisException [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+  [ölçüm] Z7 · kontrol_ciplak_parquet_satir = OKUNAMADI -  (tekrar 1) AnalysisException
+[20:20:54] BITTI

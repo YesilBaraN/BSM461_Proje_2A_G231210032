@@ -415,6 +415,6 @@ Yalnız bu betikler depoda vardır; 21–28 Kasım koşularının (tepe yük, wa
 
 | Betik | Ne yapar | Kanıt dosyası |
 |---|---|---|
-| `kesme.sh`, `kontrol.sh` | `delta_deney.py` yazarken `kill -9` ile keser, ardından tabloyu okur (Delta ve çıplak Parquet) | `kanit/kesme-delta.txt`, `kanit/kesme-parquet.txt` |
+| `kesme_tam.sh` (`kesme.sh`, `kontrol.sh`, `s3_listele.py` kullanır) | `delta_deney.py` yazarken `kill -9` ile keser, ardından tabloyu okur (Delta ve çıplak Parquet) | `kanit/kesme-delta.txt`, `kanit/kesme-parquet.txt` (21 Kasım), `kanit/kesme-10aralik.txt` (10 Aralık, S3 dosya listeleriyle) |
 | `yeniden_baslatma_ybs.sh` | Nihai tasarımla (ham+ciro 540 s, stok 1800 s) `kill -9`, aynı checkpoint ile yeniden başlatma ve Kafka 60 s kesintisi | `kanit/kirilma-deneyi-yeniden-baslatma-son.txt` |
 | `oom_tekrar.sh` | 6000 olay/s tepe yükü yeniden koşar ve sürücü günlüğündeki `OutOfMemoryError` satırlarını kayda alır | `kanit/kirilma-deneyi-oom-gunluk.txt` |
