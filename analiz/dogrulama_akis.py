@@ -7,8 +7,8 @@ hesaplananla karşılaştırır. Çift sayım olsaydı bir pencerede ciro tablos
 import argparse
 from pyspark.sql import SparkSession, functions as F
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--etiketler", nargs="+", required=True)
+ap = argparse.ArgumentParser(description="Akış çıktılarını ham tablodan yeniden hesaplayarak bağımsız doğrular.")
+ap.add_argument("--etiketler", nargs="+", required=True, help="Doğrulanacak akış deneyi etiketleri")
 a = ap.parse_args()
 spark = SparkSession.builder.appName("dogrulama-akis").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
@@ -17,7 +17,9 @@ baslangic = (spark.read.option("header", True).schema("urun_id INT, baslangic_st
 print("BAĞIMSIZ DOĞRULAMA — akış (ham tablosundan toplu yeniden hesap ↔ akışın yazdığı ciro ve stok)")
 for e in a.etiketler:
     kok = f"s3a://tablolar/akis_satis/{e}"
+    # Referans veri: ham tablosundan (siparis_id, olay_zamani) anahtarıyla tekilleştirilmiş tüm olaylar
     tekil = spark.read.format("delta").load(f"{kok}/ham").dropDuplicates(["siparis_id", "olay_zamani"])
+    # A1 ciro doğrulaması: 60 saniyelik pencerelerde akış çıktısı ile toplu yeniden hesabı karşılaştır
     bek = (tekil.groupBy(F.window("olay_ts", "60 seconds"), "magaza_id")
            .agg(F.count("*").alias("b_olay"),
                 F.round(F.sum(F.when(F.col("tur") == "satis", F.col("adet") * F.col("birim_fiyat")).otherwise(0)), 2).alias("b_ciro"))
@@ -29,6 +31,7 @@ for e in a.etiketler:
               F.sum((F.coalesce("olay_sayisi", F.lit(0)) == F.coalesce("b_olay", F.lit(0))).cast("int")).alias("esit"),
               F.sum((F.abs(F.coalesce("ciro", F.lit(0.0)) - F.coalesce("b_ciro", F.lit(0.0))) > 0.05).cast("int")).alias("ciro_farkli"),
               F.sum("b_olay").alias("tekil"), F.sum("olay_sayisi").alias("sayilan")).first()
+    # A2 stok doğrulaması: satış (-), iade/giriş (+) net değişimi ile başlangıç stoğunu birleştir
     d = F.when(F.col("tur") == "satis", -F.col("adet")).otherwise(F.col("adet"))
     bstok = tekil.groupBy("urun_id").agg(F.sum(d).alias("b_net"))
     stok = spark.read.format("delta").load(f"{kok}/stok")
