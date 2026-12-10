@@ -1,7 +1,7 @@
 # BSM 461 Dönem Projesi — Gerçek zamanlı satış ve stok takibi (grup G231210032, 2A)
 
 Üretici → Apache Kafka → Spark (akış ve toplu) → S3 uyumlu depoda Delta Lake / Parquet → MongoDB → Python grafikleri.
-Rapor: `rapor/BSM461_Proje_2A_G231210032.pdf` · Sunum: `rapor/BSM461_Proje_2A_G231210032_sunum.pdf` · Ölçümler: `kanit/`
+Rapor ve sunum PDF'leri SABIS'e yüklenir, depoda tutulmaz (teslim commit kimliğini kapakta taşıyan PDF kendi commit'ine giremez). Kaynakları: `rapor/rapor.html` ve `rapor/sunum.html`; PDF üretimi: `rapor/pdf_uret.ps1` · Ölçümler: `kanit/`
 
 ## Sıfırdan çalıştırma
 

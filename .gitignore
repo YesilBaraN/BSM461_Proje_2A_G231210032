@@ -9,3 +9,6 @@ _yedek/
 
 # PDF uretimi icin gecici dosyalar
 rapor/_gecici_*
+
+# Rapor ve sunum PDF'leri SABIS'e yuklenir; teslim commit kimligini tasiyan PDF kendi commit'ine giremez
+rapor/*.pdf
