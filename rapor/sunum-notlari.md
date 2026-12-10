@@ -98,3 +98,15 @@ Slaytta ipucu kutusu yok (kapak ve omurga şeması). Baran 1:15 içinde şunlar�
 3. Bugün: iki karar, canlı akış, nerede kırılır, bir bulgu. Sıra: Baran 2–4, Görkem 5–8, Ertuğrul 9–11.
 Soru gelirse: neden Spark? 3 M satır tek makineye sığar; kartın ölçeği (1095 günde 11,9 TB) için aynı kod kümeye taşınır. Pano MongoDB'den değil S3 sonuçlarından okur.
 Yönerge ilk slaytın doldurulmuş omurga şeması olmasını şart koştuğu için kapak ve omurga tek sayfadadır.
+
+## Slayt başına anlatım ipuçları (slaytlarda yok; bilgiler slaytta, konuşma burada)
+- **2 Ölçek (Baran):** ham 11,9 TB, Parquet 1,4 TB: dağıtık depolama gerekir. Tepeye göre planladık, çünkü ortalamaya göre kurulursa tepe saatinde uyarılar gecikir. 10× ve 100×: küme, daha çok bölüm, durum deposu. Tablo hesaptır, ölçüm değil. Soru: neden Spark? Aynı kod kartın ölçeğine taşınsın diye; bölüm başına 10 MB/s varsayımdır.
+- **3 Dosya biçimi (Baran):** üç kodeki aynı veride ölçtük; sorgu süreleri sonucu yazmadan (noop) alındı. "zstd daha iyi, neden snappy?" sorusunu biz de sorduk: bedelini sayıyla biliyoruz. Pushdown kazancı sütun budamadan gelir; satır grubu atlanamadı.
+- **4 Delta (Baran):** yazarken süreci öldürdük; Delta eski sürümde kaldı, çıplak Parquet açılmadı. Bedel: işlem günlüğü ve OPTIMIZE bakımı. Soru: VACUUM? Saklama süresinin altında eski sürümleri siler, ölçmedik. Kesmeyi bir betik yaptı.
+- **5 Toplu hat (Görkem):** 500 satırlık ürün tablosu herkese yayınlanır, 3 M satırlık tablo karıştırılmaz. Kirli kayıt atılmaz, karantinaya ayrılır. Soru: tablo büyürse? Sortmerge + tuzlama.
+- **6 Watermark (Görkem):** iki şart birbirini tutmuyor; süreyi seçtik, kaybı değil. Tabloda "seçilen" ve "alternatif" satırlarını oku. Soru: 60 + 540 = 600 ama tetik 10 s: 10–20 s taşabilir, ölçmedik.
+- **7 Stok (Görkem):** 540 s'de stok ham veriden hesapla tutmadı (bağımsız doğrulama); stoğu ayrı işe taşıdık, ölçülen fark 0. Soru: tek işte iki watermark? Spark küresel bir ilkeyle birleştirir (varsayılan en küçük); ayrı iş en temiz yoldu, denemedik.
+- **8 Canlı akış (Görkem):** üretici olay yazıyor, iki Spark işi okuyor. Aksarsa ekran kaydına geç. Soru: ani düşüş ölçütü toplamda hiç tetiklenmedi, mağaza bazında 22/560; tek mağazada gürültüden ayıramıyor.
+- **9 Tepe yük (Ertuğrul):** kart tepesi (1.800/s) rahat; tepenin ~3 katında bellek bitti. Sorun yalnız yük değil: çökünce birikmiş lag ikinci çöküşe yol açtı, yığın sınırı kurtardı. Soru: üretimde yığın sınırı, lag alarmı, süpervizör, küme.
+- **10 Diğer kırılmalar (Ertuğrul):** akış işinin kendiliğinden toparlanması garanti değil, bu yüzden süpervizör. Soru: bölünmede C mi A mı? Stok için C (ISR yetersizse yazmayı reddet), normalde de gecikme pahasına tutarlılık (PC/EC). "CA seçtik" deme.
+- **11 Bulgu (Ertuğrul):** her bulgunun bir sorgusu ve bir ölçümü var; desen üreticinin kodundan değil veriden gösterildi. Soru: veri sentetik; yöntem gerçek veriye aynen uygulanır.
