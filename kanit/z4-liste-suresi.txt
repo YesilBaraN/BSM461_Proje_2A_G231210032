@@ -1,0 +1,4 @@
+Z4 liste süresi (tekrar: 5, makine: BARAN-16GB)
+s3://ham/satis/  nesne=14  LIST_cagrisi=1  ortalama_ms=36.6  en_az_ms=15.1  en_cok_ms=114.2
+s3://tablolar/satis/  nesne=140  LIST_cagrisi=1  ortalama_ms=49.2  en_az_ms=35.5  en_cok_ms=58.5
+s3://tablolar/satis/_delta_log/  nesne=3  LIST_cagrisi=1  ortalama_ms=5.3  en_az_ms=3.9  en_cok_ms=6.8

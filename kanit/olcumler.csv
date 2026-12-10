@@ -241,3 +241,6 @@ tarih,bilesen,olcum,deger,birim,tekrar,veri_boyutu,makine,komut_veya_not
 2026-12-06T16:08:05,Z8,stok_izlenen_urun,500,ürün,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
 2026-12-06T16:08:06,Z8,stok_kritik_urun,24,ürün,1,,BARAN-16GB,etiket=ybs watermark=540s pencere=60s
 2026-12-06T16:08:06,Z8,stok_negatif_urun,17,ürün,1,,BARAN-16GB,"negatif stok: veri mi kusurlu, model mi? yazın"
+2026-12-10T22:07:41,Z4,s3_liste_ham_satis_ms,36.6,ms,5,14 nesne / 1 LIST çağrısı,BARAN-16GB,araclar/deney/s3_liste_suresi.py; en az 15.1 en çok 114.2; kanit/z4-liste-suresi.txt
+2026-12-10T22:07:41,Z4,s3_liste_tablolar_satis_ms,49.2,ms,5,140 nesne / 1 LIST çağrısı,BARAN-16GB,araclar/deney/s3_liste_suresi.py; en az 35.5 en çok 58.5; kanit/z4-liste-suresi.txt
+2026-12-10T22:07:41,Z4,s3_liste_delta_log_ms,5.3,ms,5,3 nesne / 1 LIST çağrısı,BARAN-16GB,araclar/deney/s3_liste_suresi.py; kanit/z4-liste-suresi.txt

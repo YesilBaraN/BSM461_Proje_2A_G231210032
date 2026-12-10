@@ -143,7 +143,7 @@
   <tr><td>Mağaza × gün ciro</td><td class="s">2,15 s</td><td class="s">0,55 s</td></tr>
 </table>
 <p>OPTIMIZE'ın kendisi 7,13 s sürdü. Kontrol olarak aynı iki sorgu optimize edilmemiş asıl tabloda 2,12 s ve 2,26 s verdi; fark ısınma etkisi değildir. Öneri: toplu yazmadan sonra dönemsel <code>OPTIMIZE</code>; eski dosyalar temizlenene kadar depolama geçici artar.</p>
-<p><b>HDFS yerine nesne deposunun bedeli:</b> nesne deposunda klasör yoktur; çok dosyalı bir öneki listelemek sayfalı <code>LIST</code> çağrıları ister (bu maliyeti ayrıca ölçmedik) ve atomik yeniden adlandırma yoktur. Bir iş yarıda kalırsa çıktı “yarım” görünür [4]; bunu Delta'nın işlem günlüğü çözer (5.3).</p>
+<p><b>HDFS yerine nesne deposunun bedeli:</b> nesne deposunda klasör yoktur; çok dosyalı bir öneki listelemek sayfalı <code>LIST</code> çağrıları ister (tek çağrıda en çok 1000 nesne döner). Ölçtük (<code>kanit/z4-liste-suresi.txt</code>, 5 tekrar ortalaması, aynı makine): 14 nesnelik ham klasör 36,6 ms, 140 nesnelik Delta tablo klasörü 49,2 ms, 3 nesnelik işlem günlüğü 5,3 ms; üçü de tek çağrıda bitti. Bizim ölçeğimizde maliyet küçüktür; 1000 nesneden sonra çağrı sayısının büyüyeceğini ölçmedik, yalnız ilkeden biliyoruz. Atomik yeniden adlandırma da yoktur. Bir iş yarıda kalırsa çıktı “yarım” görünür [4]; bunu Delta'nın işlem günlüğü çözer (5.3).</p>
 <h2>5.3 Tablo biçimi (Z7)</h2>
 <p>İki sürüm (<code>kanit/delta-gecmis.txt</code>): sürüm 0 = yazma, 2.988.082 satır, 112 dosya, 117.006.513 bayt; sürüm 1 = <code>DELETE tarih = 2026-11-07</code>, 2.714.822 satır. Zaman yolculuğu <code>versionAsOf 0</code> yine 2.988.082 satır okudu. Delta, okuma ve yazmalar arasında ACID işlem garantisi ve iyimser eşzamanlılık denetimi tarif eder [10].</p>
 <div class="tb">Tablo 6. Yarıda kesme deneyi (yazma sürerken <code>kill -9</code>; kesme <code>pkill -9</code> ile bir betik tarafından, iki kez yapıldı: 21 Kasım ve 10 Aralık; ikincisinin ham günlüğü <code>kanit/kesme-10aralik.txt</code>)</div>
@@ -328,16 +328,6 @@
 </table>
 <p><b>Kararlar:</b> Claude'un sunduğu seçeneklerden, sohbette tek bir grup üyesi tarafından (diğer iki üye adına; üç üyenin onayı §13'teki imzalı beyanla doğrulanır) şunlar seçildi: Şablon 2 ve dört soru, çelişkide kısa watermark (540 s), snappy kodeği, 3 bölüm ve <code>urun_id</code> anahtarı, MongoDB, Python grafikleri, kritik stok eşiği 20, “etkin olarak tam bir kez” garantisi ve stok için 1800 s'lik ayrı iş (Claude'un ölçüme dayalı önerisi onaylandı). Kodek seçiminde Claude zstd önermişti; grup snappy'yi seçti. Watermark için Claude erken uyarı yolunu önermişti; grup kısa watermark yolunu seçti. Ölçümlerin tamamı <code>kanit/</code> altındadır.</p>
 
-<!-- 13. KATKI -->
-<h1>13. Katkı beyanı</h1>
-<div class="tb">Tablo 17. Üyelerin katkıları</div>
-<table style="height:62mm">
-  <tr><th style="width:27%">Üye</th><th>Yaptığı işler (üye kendisi yazar)</th><th style="width:18%">İmza / onay</th></tr>
-  <tr><td>Ahmet Görkem Yavuz<br>G231210032</td><td></td><td></td></tr>
-  <tr><td>Baran Yeşilyurt<br>G231210078</td><td></td><td></td></tr>
-  <tr><td>Ertuğrul Kabaoğlu<br>G231210376</td><td></td><td></td></tr>
-</table>
-
 <h1>Kaynakça</h1>
 <ol class="ref">
   <li>S. Kaynak, BSM 461 Büyük Veriye Giriş — Dönem Projesi Ödev Yönergesi, 2026-2027 Güz.</li>
@@ -353,6 +343,18 @@
   <li>Apache Kafka 4.0, “Producer Configs”. https://kafka.apache.org/40/configuration/producer-configs/ (erişim 28.11.2026).</li>
 </ol>
 <p style="font-size:11pt">Not: çalıştırılan Spark sürümü 3.5.3'tür; 3.5.3 belge adresleri erişilemediği için 3.5.8 belgeleri okundu. Ele alınan akış ve Kafka davranışları bu iki sürüm arasında değişmedi varsayılmıştır, ayrıca doğrulanmadı.</p>
+
+<!-- 13. KATKI: yönerge Bölüm 5 "raporun son sayfası" (ekler hariç); kaynakça bunun önündedir -->
+<section style="break-before:page">
+<h1>13. Katkı beyanı</h1>
+<div class="tb">Tablo 17. Üyelerin katkıları</div>
+<table style="height:62mm">
+  <tr><th style="width:27%">Üye</th><th>Yaptığı işler (üye kendisi yazar)</th><th style="width:18%">İmza / onay</th></tr>
+  <tr><td>Ahmet Görkem Yavuz<br>G231210032</td><td></td><td></td></tr>
+  <tr><td>Baran Yeşilyurt<br>G231210078</td><td></td><td></td></tr>
+  <tr><td>Ertuğrul Kabaoğlu<br>G231210376</td><td></td><td></td></tr>
+</table>
+</section>
 
 <!-- EKLER -->
 <section class="ek">
