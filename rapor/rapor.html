@@ -317,16 +317,15 @@
 <h1>12. Yapay zekâ kullanım beyanı — Z12</h1>
 <div class="tb">Tablo 16. Kullanım</div>
 <table>
-  <tr><th style="width:17%">Araç</th><th style="width:50%">Adım</th><th>Ne kadarı</th></tr>
-  <tr><td>Claude Code (Anthropic)</td><td>Yönerge ve kit çözümlemesi, çalışma planı</td><td>Tamamı</td></tr>
-  <tr><td>Claude Code</td><td>Ortam kurulumu (WSL2 içinde Docker Engine), kit hatalarının teşhisi ve düzeltilmesi</td><td>Tamamı</td></tr>
-  <tr><td>Claude Code</td><td>Ölçüm, toplu, akış, Delta ve grafik betiklerinin yazılması (<code>is/</code>, <code>analiz/</code>, eklenen <code>araclar/</code>)</td><td>Tamamı (kit dosyaları hariç)</td></tr>
-  <tr><td>Claude Code</td><td>Deneylerin çalıştırılması, ölçümlerin okunması, ekran görüntülerinin alınması</td><td>Komutları Claude çalıştırdı</td></tr>
-  <tr><td>Claude Code</td><td>Rapor ve sunum metinleri, gerekçe cümleleri, garanti tablosu, CAP/PACELC, veri modeli ve üretim önerileri</td><td>Taslağın tamamı</td></tr>
-  <tr><td>Claude Code</td><td>Git/GitHub işlemleri (commit, gönderim, ortak ekleme), README sıfırdan kurulum denemeleri, bağımsız doğrulama betikleri (<code>analiz/dogrulama_*.py</code>), tutarlılık denetimi (<code>analiz/ters_kontrol.sh</code>) ve PDF üretim betiği</td><td>Tamamı; denemeleri Claude çalıştırdı</td></tr>
-  <tr><td>Claude Code, bağımsız ikinci Claude örneği</td><td>Kaynak ve belge okuma, rapor denetimi (ikinci örnek metni ve kanıtı gözden geçirip hata listesi çıkardı), sözlü savunma için soru-cevap ve sunum konuşma notları</td><td>Tamamı; bulguları Claude kodda doğrulayıp düzeltti</td></tr>
+  <tr><th style="width:17%">Araç</th><th style="width:39%">Adım</th><th style="width:44%">Claude Code ve ekip katkısı</th></tr>
+  <tr><td>Claude + ekip</td><td>Yönerge ve plan</td><td>Claude belge/kit incelemesi ve plan taslağı yaptı. Ekip şablonu, hedefleri ve bölüm paylaşımını belirledi.</td></tr>
+  <tr><td>Claude + Baran</td><td>Ortam ve sorunlar</td><td>Claude teknik kurulum teşhislerini yaptı. Baran bilgisayarı sağladı; ekip çalışma hedeflerini kararlaştırdı.</td></tr>
+  <tr><td>Claude + ekip</td><td>Kod ve deneyler</td><td>Betikleri Claude yazdı ve ölçümleri çalıştırdı. Ekip gereksinimleri ve mimari tercihleri belirleyip sonuçları inceledi. Ertuğrul dört akış/ölçüm betiğine yorum ve CLI yardım metni ekledi.</td></tr>
+  <tr><td>Claude + Görkem</td><td>README doğrulaması</td><td>Claude temiz klonda 11 komutluk teknik denemeyi yaptı. Görkem README'yi kendi bilgisayarında sıfırdan çalıştırdı; Baran'ın gözlemiyle hata çıkmadı.</td></tr>
+  <tr><td>Claude + ekip</td><td>Rapor ve sunum</td><td>Claude ilk taslakları yazdı. Ekip kararları verdi, metni gözden geçirip düzeltmeleri yönetti ve bölümleri eşit paylaştırdı.</td></tr>
+  <tr><td>Claude + ekip</td><td>Git ve denetimler</td><td>Claude komutları/denetimleri yürüttü. Ekip bulguları değerlendirip düzeltmeleri seçti; üyeler kendi katkı satırlarını yazıp imzaladı.</td></tr>
 </table>
-<p><b>Kararlar:</b> Claude'un sunduğu seçeneklerden, sohbette tek bir grup üyesi tarafından (diğer iki üye adına; üç üyenin onayı §13'teki imzalı beyanla doğrulanır) şunlar seçildi: Şablon 2 ve dört soru, çelişkide kısa watermark (540 s), snappy kodeği, 3 bölüm ve <code>urun_id</code> anahtarı, MongoDB, Python grafikleri, kritik stok eşiği 20, “etkin olarak tam bir kez” garantisi ve stok için 1800 s'lik ayrı iş (Claude'un ölçüme dayalı önerisi onaylandı). Kodek seçiminde Claude zstd önermişti; grup snappy'yi seçti. Watermark için Claude erken uyarı yolunu önermişti; grup kısa watermark yolunu seçti. Ölçümlerin tamamı <code>kanit/</code> altındadır.</p>
+<p><b>Kararlar:</b> Grup görüşmelerinde şablon 2, senaryo hedefleri ve mimari tercihler belirlendi. Claude Code seçenek ve ölçüm sundu; ekip kısa watermark (540 s), snappy, 3 bölüm / <code>urun_id</code>, MongoDB, Python grafikleri, eşik 20 ve stok için ayrı 1800 s iş kararlarını verdi. Claude zstd önermişti, ekip snappy'yi seçti; erken uyarı yerine kısa watermark'ı tercih etti. Baran kararları Claude Code'a aktarıp uygulamayı yönetti. Kanıtlar <code>kanit/</code> altındadır.</p>
 
 <h1>Kaynakça</h1>
 <ol class="ref">
@@ -351,7 +350,7 @@
 <div class="tb">Tablo 17. Üyelerin katkıları</div>
 <table style="height:62mm">
   <tr><th style="width:27%">Üye</th><th>Yaptığı işler (üye kendisi yazar)</th><th style="width:18%">İmza / onay</th></tr>
-  <tr><td>Ahmet Görkem Yavuz<br>G231210032</td><td>Kurulum doğrulama, toplu satış testi, MongoDB yükleme ve analiz grafiklerinin hazırlanması</td><td>Ahmet Görkem Yavuz — 10.12.2026</td></tr>
+  <tr><td>Ahmet Görkem Yavuz<br>G231210032</td><td>Gelişme bölümü (rapor s. 8–14): §7 Toplu hat, §8 Akış hattı, §9 Servis deposu ve pano. Kurulum doğrulamasını yaptı; toplu satış hattını test etti; MongoDB özetlerini yükledi ve analiz grafiklerini hazırladı. Kendi bilgisayarında README kurulumunu sıfırdan izleyip çalıştırdı; Baran yanında izledi ve hata görmedi. Grup görüşmelerinde broadcast join, ciro için 540 s watermark, stok için ayrı 1800 s işi, MongoDB servis deposu ve gömülü özet modelinin seçimine katkı verdi. Sunumda slayt 6–9'u anlatır.</td><td>Yeni metin için Görkem'in onayı bekleniyor</td></tr>
   <tr><td>Baran Yeşilyurt<br>G231210078</td><td>Giriş bölümü (rapor s. 1–7): özet, §3 Mimari (Z0), §4 Ölçek (Z1), §5 Depolama (Z2, Z4, Z7), §6 Bölümleme (Z3). Bu alanlardaki kararlara (omurga, tepeye göre ölçek, snappy, Delta, 3 bölüm ve <code>urun_id</code>) grup görüşmelerinde katıldı. Sunumda slayt 1–5'ü anlatır. Ayrıca grubu ve şablonu seçti (Şablon 2, grup kodu G231210032), GitHub deposunu kendi hesabında açıp üyeleri ekledi, deneylerin yürütüldüğü bilgisayarı sağladı (WSL2 üzerinde Docker). Kodu ve deney komutlarını Claude Code yazıp çalıştırdı (§12); Baran işleri yönlendirdi, Claude Code'un sunduğu seçenekler arasından kararları verdi (watermark 540 s ve stok için ayrı 1800 s iş, snappy, 3 bölüm ve <code>urun_id</code>, MongoDB, Python grafikleri, eşik 20), sonuçları ve rapor metnini okuyup onayladı, bağımsız yapay zekâ denetimlerinin bulgularını değerlendirip düzeltmeleri istedi ve değişiklikleri depoya gönderdi.</td><td>Baran Yeşilyurt — 11.12.2026</td></tr>
   <tr><td>Ertuğrul Kabaoğlu<br>G231210376</td><td>Sonuç bölümü (rapor s. 15–22): §10 Veri kalitesi ve bulgular (Z10), §11 Kırılma (Z11), §12 YZ beyanı, kaynakça, katkı ve ekler. Bu alanlardaki kararlara (veri kalitesi kuralları, kırılma deneyleri ve çıkarımları) grup görüşmelerinde katıldı. Akış hattı ve ölçüm betiklerine açıklayıcı yorumlar ve yardım metinleri yazdı (<code>akis_lag.py</code>, <code>akis_satis.py</code>, <code>akis_olc.py</code>, <code>dogrulama_akis.py</code>; 07 ve 10.12.2026, git geçmişinde Wujin0). Sunumda slayt 10–12'i anlatır.</td><td>Ertuğrul Kabaoğlu — 11.12.2026</td></tr>
 </table>
